@@ -15,6 +15,8 @@ COURS.registre.chapitre({
     fonction: { section: 'decider-si-un-prix-est-interessant', texte: 'écris toi-même la fonction qui juge une annonce.' }
   },
   html: String.raw`
+<h2>Le problème de départ</h2>
+<p>Le projet aide à revendre des cartes Pokémon sur le marché français. Les sites de prix existants mélangent souvent les langues, les états et les versions. PokéBot construit donc <b>son propre historique de ventes</b>, pour répondre à trois questions :</p><ul><li>combien vaut une carte ?</li><li>où sont les bonnes affaires ?</li><li>que possèdes-tu, et que te reste-t-il à trouver ?</li></ul>
 <h2>Les pièces du projet</h2>
 <pre>eBay, Vinted, TCGdex
         │  annonces, ventes, catalogue
@@ -60,7 +62,13 @@ COURS.registre.chapitre({
 <li>Une nouvelle annonce Vinted arrive. Son prix est comparé à la cote.</li><li>Si elle correspond à une alerte, un message part sur Discord.</li></ol>
 <p>Ces étapes se font toutes seules, sans que personne clique. On les appelle des <a href="#/notion/tache-de-fond">tâches de fond</a>.</p>
 <h2>Décider si un prix est intéressant</h2>
-<p>PokéBot compare le prix demandé à la cote. Sous 85 % de la cote, l’annonce est signalée comme une bonne affaire. Au-dessus de 115 %, elle est trop chère. Entre les deux, le prix est normal. C’est une <a href="#/notion/condition">condition</a>, que tu vas écrire toi-même.</p>`,
+<p>PokéBot compare le prix demandé à la cote. Sous 85 % de la cote, l’annonce est signalée comme une bonne affaire. Au-dessus de 115 %, elle est trop chère. Entre les deux, le prix est normal. C’est une <a href="#/notion/condition">condition</a>, que tu vas écrire toi-même.</p>
+<h2>Les écrans du site</h2>
+<table><tr><th>Section</th><th>On y trouve</th></tr><tr><td>Accueil</td><td>les objectifs, les ventes récentes, l’état général</td></tr><tr><td>Cartes</td><td>l’analyse d’une carte, les cotes, le catalogue, les hausses et les baisses, le calcul du prix d’un lot</td></tr><tr><td>Veille</td><td>les cartes suivies, les ventes détectées, les annonces sous la cote, les alertes, les retours en stock dans les boutiques</td></tr><tr><td>Mes cartes</td><td>les objectifs de collection, le stock, les ventes</td></tr><tr><td>Réglages</td><td>la santé des tâches, le serveur, les comptes, Discord</td></tr></table>
+<h2>Les fichiers du projet</h2>
+<table><tr><th>Fichier ou dossier</th><th>Rôle</th></tr><tr><td><code>server.js</code></td><td>le serveur : adresses du site, tâches de fond, bot</td></tr><tr><td><code>cote.js</code></td><td>le calcul du prix</td></tr><tr><td><code>image-match.js</code></td><td>la comparaison de photos</td></tr><tr><td><code>cardmarket.js</code></td><td>des prix affichés pour comparer</td></tr><tr><td><code>rapports-series.js</code></td><td>le rapport de la semaine, série par série</td></tr><tr><td><code>public/</code></td><td>les pages vues dans le navigateur</td></tr><tr><td><code>deploy/</code></td><td>les scripts pour installer, mettre à jour, sauvegarder et déménager</td></tr><tr><td><code>package.json</code></td><td>la carte d’identité du projet et ses bibliothèques</td></tr></table><p>Les <b>données</b> et les <b>secrets</b> n’en font pas partie. La base, les réglages et les mots de passe restent sur la machine du site. Le code peut donc être public sans rien dévoiler.</p>
+<h2>Les règles que le projet s’est données</h2>
+<ul><li>Aucun contournement des protections d’un site : pas de faux visiteur, pas d’adresse cachée.</li><li>Une machine ménagée : une seule demande à eBay à la fois, et un travail étalé sur la journée.</li><li>Une seule machine à la fois fait tourner PokéBot.</li><li>Une cote aux règles fixes : ventes réelles, cartes françaises, bon état, médiane.</li></ul><p>Ces règles sont écrites dans le projet. Quand un choix difficile se présente, elles tranchent.</p>`,
   ateliers: [{
     id: 'verdict', type: 'javascript', titre: 'Écrire le verdict d’une annonce',
     consigne: '<p>Cette <a href="#/notion/fonction">fonction</a> est une version simplifiée, écrite pour le cours. Complète-la pour qu’elle renvoie <code>"bonne affaire"</code> quand le prix est inférieur à 85 % de la cote, et <code>"normal"</code> sinon. 85 % de la cote s’écrit <code>cote * 0.85</code> (<code>*</code> est la multiplication).</p>',
@@ -73,6 +81,7 @@ COURS.registre.chapitre({
     { id: 'centre', q: 'Quelle pièce parle à la fois au navigateur, à eBay et à Discord ?', choix: ['Le serveur', 'La base de données', 'Le front'], bonne: 0, explication: 'Tout passe par lui. Le navigateur ne contacte pas eBay directement.' },
     { id: 'cle', q: 'Où doit rester la clé de l’API eBay ?', choix: ['Dans le JavaScript du front', 'Côté serveur', 'Dans la page HTML'], bonne: 1, explication: 'Tout ce qui est dans le front est envoyé au visiteur, qui pourrait la lire.' },
     { id: 'port', q: 'Que vaut <code>PORT</code> si la machine n’a aucun réglage ?', choix: ['0', '3333', 'Rien du tout'], bonne: 1, explication: '<code>|| 3333</code> donne la valeur à utiliser quand le réglage manque.' },
-    { id: 'disparue', q: 'Pourquoi PokéBot revient-il voir d’anciennes annonces ?', choix: ['Pour les supprimer du site d’origine', 'Pour repérer celles qui ont disparu, sans doute vendues', 'Pour changer leur prix'], bonne: 1, explication: 'Une annonce disparue est un indice de vente. Ces ventes servent ensuite à calculer la cote.' }
+    { id: 'disparue', q: 'Pourquoi PokéBot revient-il voir d’anciennes annonces ?', choix: ['Pour les supprimer du site d’origine', 'Pour repérer celles qui ont disparu, sans doute vendues', 'Pour changer leur prix'], bonne: 1, explication: 'Une annonce disparue est un indice de vente. Ces ventes servent ensuite à calculer la cote.' },
+    { id: 'donnees', q: 'Pourquoi le code de PokéBot peut-il être public ?', choix: ['Parce qu’il est très long', 'Parce que personne ne le lit', 'Parce que les données et les secrets n’y sont pas'], bonne: 2, explication: 'Ils restent sur la machine du site.' }
   ]
 });

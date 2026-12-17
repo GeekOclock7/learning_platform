@@ -15,6 +15,8 @@ COURS.registre.chapitre({
     fonction: { section: 'deciding-whether-a-price-is-worth-it', texte: 'write the function that judges a listing yourself.' }
   },
   html: String.raw`
+<h2>The starting problem</h2>
+<p>The project helps resell Pokémon cards on the French market. Existing price sites often mix languages, conditions and versions. So PokéBot builds <b>its own sales history</b> to answer three questions:</p><ul><li>how much is a card worth?</li><li>where are the good deals?</li><li>what do you own, and what is left to find?</li></ul>
 <h2>The parts of the project</h2>
 <pre>eBay, Vinted, TCGdex
         │  listings, sales, catalog
@@ -60,7 +62,13 @@ COURS.registre.chapitre({
 <li>A new Vinted listing arrives. Its price is compared with the market value.</li><li>If it matches an alert, a message is sent to Discord.</li></ol>
 <p>These steps all happen on their own, without anyone clicking. They’re called <a href="#/notion/tache-de-fond">background tasks</a>.</p>
 <h2>Deciding whether a price is worth it</h2>
-<p>PokéBot compares the asking price with the market value. Below 85% of the market value, the listing is flagged as a good deal. Above 115%, it’s too expensive. Between the two, the price is normal. That’s a <a href="#/notion/condition">condition</a>, which you’re going to write yourself.</p>`,
+<p>PokéBot compares the asking price with the market value. Below 85% of the market value, the listing is flagged as a good deal. Above 115%, it’s too expensive. Between the two, the price is normal. That’s a <a href="#/notion/condition">condition</a>, which you’re going to write yourself.</p>
+<h2>The site’s screens</h2>
+<table><tr><th>Section</th><th>What you find there</th></tr><tr><td>Home</td><td>goals, recent sales, overall status</td></tr><tr><td>Cards</td><td>the analysis of a card, market values, the catalog, rises and drops, the price of a lot</td></tr><tr><td>Watch</td><td>tracked cards, detected sales, listings below market value, alerts, restocks in stores</td></tr><tr><td>My cards</td><td>collection goals, inventory, sales</td></tr><tr><td>Settings</td><td>task health, server, accounts, Discord</td></tr></table>
+<h2>The project’s files</h2>
+<table><tr><th>File or folder</th><th>Role</th></tr><tr><td><code>server.js</code></td><td>the server: site addresses, background tasks, bot</td></tr><tr><td><code>cote.js</code></td><td>the price calculation</td></tr><tr><td><code>image-match.js</code></td><td>photo comparison</td></tr><tr><td><code>cardmarket.js</code></td><td>prices shown for comparison</td></tr><tr><td><code>rapports-series.js</code></td><td>the weekly report, set by set</td></tr><tr><td><code>public/</code></td><td>the pages seen in the browser</td></tr><tr><td><code>deploy/</code></td><td>scripts to install, update, back up and move</td></tr><tr><td><code>package.json</code></td><td>the project’s ID card and its libraries</td></tr></table><p><b>Data</b> and <b>secrets</b> are not part of it. The database, the settings and the passwords stay on the site’s machine. So the code can be public without revealing anything.</p>
+<h2>The rules the project set for itself</h2>
+<ul><li>Never get around a site’s protections: no fake visitor, no hidden address.</li><li>Go easy on the machine: one request to eBay at a time, and work spread over the day.</li><li>Only one machine runs PokéBot at a time.</li><li>A market value with fixed rules: real sales, French cards, good condition, median.</li></ul><p>These rules are written in the project. When a hard choice comes up, they settle it.</p>`,
   ateliers: [{
     id: 'verdict', type: 'javascript', titre: 'Write the verdict for a listing',
     consigne: '<p>This <a href="#/notion/fonction">function</a> is a simplified version, written for the lesson. Complete it so that it returns <code>"good deal"</code> when the price is below 85% of the market value, and <code>"normal"</code> otherwise. 85% of the market value is written <code>value * 0.85</code> (<code>*</code> is multiplication).</p>',
@@ -73,6 +81,7 @@ COURS.registre.chapitre({
     { id: 'centre', q: 'Which part talks to the browser, to eBay and to Discord all at once?', choix: ['The server', 'The database', 'The front end'], bonne: 0, explication: 'Everything goes through it. The browser doesn’t contact eBay directly.' },
     { id: 'cle', q: 'Where must the eBay API key stay?', choix: ['In the front end’s JavaScript', 'On the server side', 'In the HTML page'], bonne: 1, explication: 'Everything in the front end is sent to the visitor, who could read it.' },
     { id: 'port', q: 'What is <code>PORT</code> if the machine has no setting?', choix: ['0', '3333', 'Nothing at all'], bonne: 1, explication: '<code>|| 3333</code> gives the value to use when the setting is missing.' },
-    { id: 'disparue', q: 'Why does PokéBot go back to look at old listings?', choix: ['To delete them from the original site', 'To spot the ones that have disappeared, probably sold', 'To change their price'], bonne: 1, explication: 'A disappeared listing is a hint of a sale. These sales are then used to calculate the market value.' }
+    { id: 'disparue', q: 'Why does PokéBot go back to look at old listings?', choix: ['To delete them from the original site', 'To spot the ones that have disappeared, probably sold', 'To change their price'], bonne: 1, explication: 'A disappeared listing is a hint of a sale. These sales are then used to calculate the market value.' },
+    { id: 'donnees', q: 'Why can PokéBot’s code be public?', choix: ['Because it is very long', 'Because nobody reads it', 'Because the data and the secrets aren’t in it'], bonne: 2, explication: 'They stay on the site’s machine.' }
   ]
 });

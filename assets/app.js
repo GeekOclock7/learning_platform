@@ -195,6 +195,14 @@
     });
   }
 
+  // Ponctuation française : une espace insécable évite qu'un « ; » se retrouve seul en début de ligne.
+  function espaces(el) {
+    var w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) if (!n.parentElement.closest('pre, code, textarea')) {
+      var t = n.data.replace(/ ([;:?!»%])/g, '\u00a0$1').replace(/(«) /g, '$1\u00a0');
+      if (t !== n.data) n.data = t;
+    }
+  }
   function afficher() {
     var r = route(), h, titre, page = null, donnees = null, p, c, n;
     if (!r[0]) { h = pageAccueil(); titre = T('Accueil'); }
@@ -207,6 +215,7 @@
     else if (r[0] === 'progression') { h = pageProgression(); titre = T('Ma progression'); }
     else { h = '<h1>' + T('Cette page n’est pas disponible') + '</h1><p>' + T('Le lien est peut-être ancien, ou un fichier manque dans le dossier des cours.') + '</p><p><a href="#/">' + T('Retour à l’accueil') + '</a></p>'; titre = T('Page introuvable'); }
     contenu.innerHTML = '<div class="page">' + h + '</div>';
+    if (C.langue === 'fr') espaces(contenu);
     document.title = titre + ' · ' + T('Cours');
     document.body.classList.toggle('accueil', !r[0]);
     dessinerOnglets(r); dessinerSommaire(r); fermerMenu();

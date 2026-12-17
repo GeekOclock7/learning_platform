@@ -17,7 +17,7 @@
     'Chargement des cours…': 'Loading the courses…',
     // Barre du haut et sommaire
     'Accueil': 'Home', 'Notions': 'Concepts', 'Projets': 'Projects', 'Glossaire': 'Glossary', 'Ma progression': 'My progress',
-    'Tous les projets': 'All projects', 'Présentation': 'Overview',
+    'Tous les projets': 'All projects', 'Présentation': 'Introduction',
     // Accueil
     'Comprendre l’informatique à partir de vrais projets': 'Understand computing through real projects',
     'Ce site t’apprend ce qui se cache derrière un site web ou un programme. Il part de zéro : aucune connaissance n’est nécessaire, et chaque mot technique est expliqué.': 'This site teaches you what is hidden behind a website or a program. It starts from zero: you don’t need any prior knowledge, and every technical word is explained.',

@@ -18,6 +18,11 @@ COURS.registre.projet({
     { texte: 'Explain how sales become a reliable price.', notions: ['mediane', 'liste', 'boucle'] },
     { texte: 'Describe how a site protects an account and data.', notions: ['authentification', 'hachage', 'session-cookie', 'injection'] },
     { texte: 'Describe the path of a change, from the branch to the live site.', notions: ['branche', 'github', 'deploiement'] },
-    { texte: 'Restore a backup and troubleshoot a site methodically.', notions: ['sauvegarde', 'service', 'depannage'] }
+    { texte: 'Restore a backup and troubleshoot a site methodically.', notions: ['sauvegarde', 'service', 'depannage'] },
+    { texte: 'Change a database over time and keep it healthy.', notions: ['evolution-base', 'ecritures-simultanees'] },
+    { texte: 'Judge whether a number is reliable, and say so.', notions: ['dispersion', 'mediane'] },
+    { texte: 'Collect data respectfully, at the right pace.', notions: ['scraping', 'file-attente', 'api'] },
+    { texte: 'Keep a site fast during long work.', notions: ['asynchrone', 'fils-travail', 'cache'] },
+    { texte: 'Keep an eye on a program and stop it without damaging anything.', notions: ['surveillance', 'arret-propre', 'memoire-pleine'] }
   ]
 });

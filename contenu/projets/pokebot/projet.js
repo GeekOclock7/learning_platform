@@ -18,6 +18,11 @@ COURS.registre.projet({
     { texte: 'Expliquer comment des ventes deviennent un prix fiable.', notions: ['mediane', 'liste', 'boucle'] },
     { texte: 'Dire comment un site protège un compte et des données.', notions: ['authentification', 'hachage', 'session-cookie', 'injection'] },
     { texte: 'Décrire le chemin d’une modification, de la branche au site en ligne.', notions: ['branche', 'github', 'deploiement'] },
-    { texte: 'Restaurer une sauvegarde et dépanner un site avec méthode.', notions: ['sauvegarde', 'service', 'depannage'] }
+    { texte: 'Restaurer une sauvegarde et dépanner un site avec méthode.', notions: ['sauvegarde', 'service', 'depannage'] },
+    { texte: 'Faire évoluer une base et la garder saine.', notions: ['evolution-base', 'ecritures-simultanees'] },
+    { texte: 'Juger si un chiffre est fiable, et le dire.', notions: ['dispersion', 'mediane'] },
+    { texte: 'Récolter des données avec respect, au bon rythme.', notions: ['scraping', 'file-attente', 'api'] },
+    { texte: 'Garder un site rapide pendant un long travail.', notions: ['asynchrone', 'fils-travail', 'cache'] },
+    { texte: 'Surveiller un programme et l’arrêter sans rien abîmer.', notions: ['surveillance', 'arret-propre', 'memoire-pleine'] }
   ]
 });
