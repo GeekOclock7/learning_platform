@@ -11,6 +11,7 @@ COURS.registre.notion({
 <pre>const worker = new Worker("compute.js");
 worker.postMessage([12, 45, 7]);
 worker.onmessage = (e) =&gt; console.log("Result:", e.data);</pre>
+<p>This is how you write it in the browser. In Node.js, it changes slightly: the worker comes from the <code>worker_threads</code> module, and you write <code>worker.on("message", …)</code>. The idea is the same.</p>
 <p>The main program sends the work, keeps responding, and receives the result later.</p>
 <h2>Limits to plan for</h2>
 <ul><li>Each thread takes memory: creating a hundred slows everything down;</li><li>a calculation may never end: you set a <b>maximum time</b>, then stop the worker;</li><li>if requests arrive too fast, you put them in a queue.</li></ul>

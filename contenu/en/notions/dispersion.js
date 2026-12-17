@@ -1,9 +1,9 @@
 COURS.registre.notion({
-  id: 'dispersion', titre: 'Can you trust these numbers?', synonymes: ['spread', 'deviation', 'trend', 'percentage', 'MAD', 'interquartile range'],
+  id: 'dispersion', titre: 'Can you trust these numbers?', synonymes: ['spread', 'deviation', 'trend', 'percentage', 'MAD'],
   theme: 'donnees', niveau: 'intermédiaire', duree: '9 min', avant: ['mediane'],
   resume: 'You’ll be able to say whether a result is solid, set aside a doubtful number and calculate a change.',
   html: String.raw`
-<p>Two items have the same median price, 20 dollars. The first sold for 19, 20 and 21. The second for 5, 20 and 60. The same number isn’t worth the same: for the second one, you can predict almost nothing.</p>
+<p>Two items have the same median price, 20 dollars. The first sold for 19, 20 and 21. The second for 5, 20 and 60. The same number doesn’t carry the same weight: for the second one, you can predict almost nothing.</p>
 <h2>Measuring the usual gap</h2>
 <p>The <b>spread</b> says whether values are close together or scattered. A simple way:</p>
 <ol><li>calculate the median;</li><li>note each value’s distance from that median;</li><li>take the median of those distances.</li></ol>

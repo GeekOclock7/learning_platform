@@ -8,7 +8,7 @@ COURS.registre.notion({
 <p>Le premier caractère est <code>d</code> pour un dossier, <code>-</code> pour un fichier. Viennent ensuite trois groupes de trois lettres :</p>
 <table><tr><th>rw-</th><th>r--</th><th>r--</th></tr><tr><td>le propriétaire</td><td>son groupe</td><td>tous les autres</td></tr></table>
 <ul><li><code>r</code> (<i>read</i>) : lire ;</li><li><code>w</code> (<i>write</i>) : modifier ;</li><li><code>x</code> (<i>execute</i>) : lancer comme un programme ;</li><li><code>-</code> : pas ce droit.</li></ul>
-<div class="analogie"><p>Dans une maison, tu as toutes les clés, ta famille a celle de l’entrée, et les passants n’en ont aucune.</p></div>
+<div class="analogie"><p>Dans une maison, tu as toutes les clés, ta famille a celle de l’entrée, et les passants peuvent, au mieux, regarder par la fenêtre.</p></div>
 <h2>Changer les droits</h2>
 <p><code>chmod +x script.sh</code> ajoute le droit de lancer le fichier.</p>
 <p>On peut aussi donner trois chiffres, un par groupe. Chaque chiffre est une addition : <b>4</b> pour lire, <b>2</b> pour modifier, <b>1</b> pour lancer.</p>

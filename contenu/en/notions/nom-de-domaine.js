@@ -12,6 +12,7 @@ COURS.registre.notion({
 <p>A name is read <b>from right to left</b>. Take <code>courses.example.com</code>:</p>
 <ul><li><code>com</code> is the ending, chosen from a list: <code>org</code>, <code>net</code>…;</li><li><code>example</code> is the name chosen by the owner;</li>
 <li><code>courses</code> is a <b>subdomain</b>. The owner of <code>example.com</code> can create as many as they like, without buying them.</li></ul>
+<p>The DNS can also answer with <b>another name</b> instead of an IP address. This alias is called a <b>CNAME</b>. It’s like a post office forwarding mail: if the final address changes, the alias still works.</p>
 <p>A domain name is rented, usually by the year, from a specialized company. If it isn’t renewed, someone else can take it.</p>`,
   ateliers: [],
   pieges: String.raw`<ul><li><b>Fake sites.</b> <code>mybank.example.com</code> belongs to <code>example.com</code>, not to your bank. Always look at the end of the name, just before the first <code>/</code>.</li>

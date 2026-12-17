@@ -8,7 +8,7 @@ COURS.registre.notion({
 <h2>The guest list: CSP</h2>
 <p>The <b>Content-Security-Policy</b>, or <b>CSP</b>, says where the page may load each thing from. Everything else is refused.</p>
 <pre>Content-Security-Policy: default-src 'self'; img-src 'self' https://images.example.com</pre>
-<ul><li><code>default-src 'self'</code>: by default, only this site;</li><li><code>img-src</code>: for images, this site and one more address.</li></ul>
+<ul><li><code>default-src 'self'</code>: by default, only this site;</li><li><code>img-src</code>: for images, this site and one more address;</li><li><code>script-src</code> does the same for scripts. If it’s missing, as here, <code>default-src</code> applies.</li></ul>
 <p>If an attacker manages to slip in a script from elsewhere, the browser doesn’t load it. So the CSP is a <b>second barrier</b>, behind the escaping of text.</p>
 <h2>Other useful instructions</h2>
 <table><tr><th>Header</th><th>What it prevents</th></tr><tr><td><code>X-Frame-Options: DENY</code></td><td>another site showing yours in an invisible frame to trap clicks</td></tr><tr><td><code>X-Content-Type-Options: nosniff</code></td><td>the browser guessing a file’s type and running fake text</td></tr><tr><td><code>Strict-Transport-Security</code></td><td>going back to HTTP, without encryption</td></tr><tr><td><code>Referrer-Policy</code></td><td>telling other sites which page you were reading</td></tr><tr><td><code>Permissions-Policy</code></td><td>using the camera or microphone for no reason</td></tr></table>`,

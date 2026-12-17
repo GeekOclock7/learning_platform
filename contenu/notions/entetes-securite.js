@@ -8,7 +8,7 @@ COURS.registre.notion({
 <h2>La liste des invités : la CSP</h2>
 <p>La <b>Content-Security-Policy</b>, ou <b>CSP</b>, dit d’où la page a le droit de charger chaque chose. Tout le reste est refusé.</p>
 <pre>Content-Security-Policy: default-src 'self'; img-src 'self' https://images.exemple.fr</pre>
-<ul><li><code>default-src 'self'</code> : par défaut, seulement ce site ;</li><li><code>img-src</code> : pour les images, ce site et une adresse de plus.</li></ul>
+<ul><li><code>default-src 'self'</code> : par défaut, seulement ce site ;</li><li><code>img-src</code> : pour les images, ce site et une adresse de plus ;</li><li><code>script-src</code> fait la même chose pour les scripts. S’il manque, comme ici, c’est <code>default-src</code> qui compte.</li></ul>
 <p>Si un attaquant réussit à glisser un script venu d’ailleurs, le navigateur ne le charge pas. La CSP est donc une <b>deuxième barrière</b>, derrière l’échappement des textes.</p>
 <h2>D’autres consignes utiles</h2>
 <table><tr><th>En-tête</th><th>Ce qu’il évite</th></tr><tr><td><code>X-Frame-Options: DENY</code></td><td>qu’un autre site affiche le tien dans un cadre invisible, pour piéger les clics</td></tr><tr><td><code>X-Content-Type-Options: nosniff</code></td><td>que le navigateur devine le type d’un fichier et exécute un faux texte</td></tr><tr><td><code>Strict-Transport-Security</code></td><td>un retour en HTTP, sans chiffrement</td></tr><tr><td><code>Referrer-Policy</code></td><td>de dire aux autres sites quelle page tu lisais</td></tr><tr><td><code>Permissions-Policy</code></td><td>l’usage de la caméra ou du micro sans raison</td></tr></table>`,

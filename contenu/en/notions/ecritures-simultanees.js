@@ -9,7 +9,7 @@ COURS.registre.notion({
 <div class="analogie"><p>At the office, new mail goes into a tray. Meanwhile, anyone can consult the binder. In the evening, someone files the tray into the binder.</p></div>
 <p>You can then read and write <b>at the same time</b>. There is still only one write at a time: the next one waits its turn. You set how long it waits before giving up with the error <i>database is locked</i>.</p>
 <h2>What it means for copies</h2>
-<p>The database now lives in three files: <code>notes.db</code>, <code>notes.db-wal</code> and <code>notes.db-shm</code>. Copying only the first one misses the latest writes.</p>
+<p>While it is open, the database lives in three files: <code>notes.db</code>, <code>notes.db-wal</code> and <code>notes.db-shm</code>. Copying only the first one misses the latest writes.</p>
 <h2>Cleaning up</h2>
 <p>When you delete rows, the file doesn’t shrink: it keeps holes for later. The <code>VACUUM</code> command rewrites the database without the holes. It needs free space, because it builds a copy before replacing the old one.</p>
 <h2>Is it healthy?</h2>

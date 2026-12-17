@@ -17,12 +17,8 @@ COURS.registre.notion({
 <p>Une <b>classe</b> est une étiquette que tu choisis. En CSS, un point la désigne. Tu peux la mettre sur autant d’éléments que tu veux.</p>
 <h2>L’espace autour</h2>
 <p>Chaque élément est une boîte. <code>padding</code> est l’espace <b>à l’intérieur</b>, entre le contenu et le bord. <code>margin</code> est l’espace <b>à l’extérieur</b>, entre la boîte et ses voisines. On les compte souvent en <b>pixels</b> (<code>px</code>), de petits points de l’écran.</p>
-<h2>S’adapter au téléphone</h2>
-<pre>@media (max-width: 600px) {
-  h1 { font-size: 22px; }
-}</pre>
-<p>Cette règle s’applique seulement si l’écran fait 600 pixels de large ou moins.</p>
-<p>Le CSS se place dans un fichier à part, ou dans la page entre <code>&lt;style&gt;</code> et <code>&lt;/style&gt;</code>.</p>`,
+<h2>Où l’écrire ?</h2>
+<p>Le CSS se place dans un fichier à part, ou dans la page entre <code>&lt;style&gt;</code> et <code>&lt;/style&gt;</code>. La notion <a href="#/notion/css-adaptable">S’adapter à l’écran et au thème</a> montre comment le régler pour un téléphone.</p>`,
   ateliers: [{ id: 'alerte', type: 'page', titre: 'Habiller un message', consigne: '<p>Donne au message de classe <code>alerte</code> un texte <b>rouge</b> (<code>red</code>) et <b>20px</b> d’espace intérieur. L’autre paragraphe ne doit pas changer.</p>',
     indice: 'Ajoute une règle qui commence par un point : <code>.alerte { color: red; padding: 20px; }</code>',
     depart: '<style>\n  p { color: black; }\n</style>\n\n<p class="alerte">Plus que 2 places !</p>\n<p>Le concert commence à 20 h.</p>', solution: '<style>\n  p { color: black; }\n  .alerte { color: red; padding: 20px; }\n</style>\n\n<p class="alerte">Plus que 2 places !</p>\n<p>Le concert commence à 20 h.</p>',
@@ -32,7 +28,7 @@ COURS.registre.notion({
   questions: [
     { id: 'classe', q: 'Comment viser les éléments de classe <code>prix</code> ?', choix: ['<code>prix { }</code>', '<code>.prix { }</code>', '<code>&lt;prix&gt;</code>'], bonne: 1, explication: 'Le point désigne une classe.' },
     { id: 'espace', q: 'Tu veux écarter deux boîtes l’une de l’autre. Tu règles…', choix: ['<code>margin</code>', '<code>padding</code>', '<code>color</code>'], bonne: 0, explication: '<code>margin</code> est l’espace extérieur, <code>padding</code> l’espace intérieur.' },
-    { id: 'media', q: '<code>@media (max-width: 600px)</code> sert à adapter la page aux écrans étroits.', vf: true, explication: 'Les règles à l’intérieur ne s’appliquent que jusqu’à 600 pixels de large.' }
+    { id: 'partage', q: 'Plusieurs éléments peuvent porter la même classe.', vf: true, explication: 'C’est son intérêt : une seule règle les change tous.' }
   ],
   retenir: ['Un sélecteur choisit les éléments, les propriétés règlent leur apparence.', 'Un point désigne une classe.', '<code>padding</code> : dedans ; <code>margin</code> : dehors.']
 });

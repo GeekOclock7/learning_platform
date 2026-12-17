@@ -11,6 +11,7 @@ COURS.registre.notion({
 <pre>const worker = new Worker("calcul.js");
 worker.postMessage([12, 45, 7]);
 worker.onmessage = (e) =&gt; console.log("Résultat :", e.data);</pre>
+<p>C’est l’écriture du navigateur. Dans Node.js, elle change un peu : le worker vient du module <code>worker_threads</code>, et on écrit <code>worker.on("message", …)</code>. L’idée est la même.</p>
 <p>Le programme principal envoie le travail, continue à répondre, et reçoit le résultat plus tard.</p>
 <h2>Les limites à prévoir</h2>
 <ul><li>Chaque fil prend de la mémoire : en créer cent ralentit tout ;</li><li>un calcul peut ne jamais finir : on fixe un <b>délai maximal</b>, puis on arrête le worker ;</li><li>si les demandes arrivent trop vite, on les met en file.</li></ul>

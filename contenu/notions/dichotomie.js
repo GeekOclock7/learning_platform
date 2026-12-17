@@ -14,7 +14,7 @@ while (bas &lt; haut) {
   else haut = milieu;
 }
 // bas contient la réponse</pre>
-<p>À chaque tour, l’intervalle entre <code>bas</code> et <code>haut</code> est divisé par deux.</p>
+<p><code>Math.floor</code> arrondit au nombre entier du dessous : 50,5 devient 50. À chaque tour, l’intervalle entre <code>bas</code> et <code>haut</code> est divisé par deux.</p>
 <h2>À quoi ça sert ?</h2>
 <ul><li>Retrouver un mot dans une liste <b>triée</b>, comme dans un dictionnaire ;</li><li>trouver <b>quelle valeur</b> donne un résultat voulu, quand le calcul inverse est compliqué ;</li><li>trouver <b>quelle modification</b> a introduit une panne : on essaie celle du milieu.</li></ul>`,
   ateliers: [

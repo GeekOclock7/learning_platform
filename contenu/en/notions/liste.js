@@ -12,7 +12,7 @@ fruits.length    // 3</pre>
 <p>The number of a position is called its <b>index</b>. <code>length</code> gives the length of the list. After <code>//</code> comes a <b>comment</b>: a note for humans, which the computer ignores.</p>
 <h2>Common actions</h2>
 <table><tr><th>You write</th><th>Effect</th></tr><tr><td><code>fruits.push("strawberry")</code></td><td>adds to the end</td></tr><tr><td><code>fruits.includes("kiwi")</code></td><td>answers <code>true</code> if the value is in it</td></tr>
-<tr><td><code>prices.filter(p =&gt; p &lt; 10)</code></td><td>gives a new list, with only what meets the condition</td></tr><tr><td><code>prices.map(p =&gt; p * 2)</code></td><td>gives a new list, where every value is transformed</td></tr></table>
+<tr><td><code>prices.filter(p =&gt; p &lt; 10)</code></td><td>gives a new list, with only what meets the condition</td></tr><tr><td><code>prices.map(p =&gt; p * 2)</code></td><td>gives a new list, where every value is transformed</td></tr><tr><td><code>prices.find(p =&gt; p &lt; 10)</code></td><td>gives only the first value that fits, or <code>undefined</code> if there is none</td></tr></table>
 <p><code>filter</code> and <code>map</code> receive a small <a href="#/notion/fonction">function</a>, applied to each element. <code>p =&gt; p &lt; 10</code> reads: “for each price <code>p</code>, is it less than 10?”</p>`,
   ateliers: [
     { id: 'indice', type: 'javascript', titre: 'Pick the right element', consigne: '<p>Display <code>Wednesday</code> by fetching it from the list.</p>', indice: 'You count from 0: Monday is 0, Tuesday 1, Wednesday 2.',

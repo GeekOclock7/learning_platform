@@ -9,7 +9,7 @@ COURS.registre.notion({
 const message = "Hello " + name + "!";</pre>
 <p>Between two strings, the <code>+</code> sign doesn’t calculate: it <b>glues</b>. People also say <i>concatenate</i>.</p>
 <h2>Text with blanks</h2>
-<p>With many pieces, the <code>+</code> signs become hard to read. JavaScript has another way, between <b>backticks</b>:</p>
+<p>With many pieces, the <code>+</code> signs become hard to read. JavaScript has another way, the <b>template literal</b>, written between <b>backticks</b>:</p>
 <pre>const message = &#96;Hello $&#123;name&#125;!&#96;;</pre>
 <p>Each <code>$&#123;…&#125;</code> is a blank, filled in with the value. On a US keyboard, the backtick is the key <b>to the left of 1</b>, above Tab.</p>
 <div class="analogie"><p>It’s a form letter: “Hello …, your package arrives on …”. The template stays the same, only the blanks get filled in.</p></div>

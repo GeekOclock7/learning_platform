@@ -9,6 +9,11 @@ COURS.registre.notion({
 <table><tr><th>Commande</th><th>Effet</th></tr><tr><td><code>git clone adresse</code></td><td>copie un dépôt en ligne sur ton ordinateur</td></tr><tr><td><code>git push</code></td><td>envoie tes commits en ligne</td></tr><tr><td><code>git pull</code></td><td>récupère les commits des autres</td></tr></table>
 <p>La première fois que tu envoies une nouvelle branche, il faut la nommer : <code>git push -u origin ma-branche</code>. <code>origin</code> désigne le dépôt en ligne. Ensuite, <code>git push</code> suffit.</p>
 <p>Si quelqu’un a envoyé du travail avant toi, <code>push</code> est refusé. C’est une protection : fais d’abord <code>git pull</code>, puis recommence.</p>
+<h2>Mettre en ligne un dossier existant</h2>
+<p>Crée d’abord un dépôt <b>vide</b> sur le site de GitHub. Puis relie ton dossier à ce dépôt, une seule fois :</p>
+<pre>git remote add origin ADRESSE-DU-DEPOT
+git push -u origin main</pre>
+<p><code>remote add</code> enregistre l’adresse sous le nom <code>origin</code>. Avant d’envoyer, vérifie que <code>.gitignore</code> écarte bien les secrets.</p>
 <h2>Proposer un changement</h2>
 <p>Sur un projet partagé, on ne modifie pas directement <code>main</code>. On envoie une branche, puis on ouvre une <b>pull request</b>, « demande d’intégration ». Les autres voient les lignes changées, discutent, puis acceptent ou non.</p>
 <h2>Public ou privé</h2>

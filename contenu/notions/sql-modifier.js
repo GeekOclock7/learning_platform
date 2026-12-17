@@ -11,6 +11,8 @@ DELETE FROM taches WHERE id = 3;</pre>
 <li><code>UPDATE</code> <b>modifie</b> : ici, la tâche 3 devient finie ;</li><li><code>DELETE</code> <b>supprime</b> : ici, la tâche 3.</li></ul>
 <div class="analogie"><p>Un cahier d’élèves : <code>INSERT</code> inscrit un nouvel élève, <code>UPDATE</code> corrige une ligne au crayon, <code>DELETE</code> la gomme.</p></div>
 <div class="attention"><p>Sans <code>WHERE</code>, <code>UPDATE</code> et <code>DELETE</code> agissent sur <b>toutes</b> les lignes. <code>DELETE FROM taches;</code> vide la table entière, sans demander confirmation.</p></div>
+<h2>Ajouter ou mettre à jour</h2>
+<p>Parfois, tu ne sais pas si la ligne existe déjà. SQLite propose <code>INSERT OR REPLACE</code> : il ajoute la ligne, ou remplace celle qui a la même clé primaire. Cette idée s’appelle un <b>upsert</b>, mélange de <i>update</i> et <i>insert</i>. Attention : la ligne est remplacée <b>en entier</b>, pas complétée.</p>
 <h2>Le bon réflexe</h2>
 <p>Écris d’abord un <code>SELECT</code> avec la même condition. S’il montre exactement les lignes voulues, remplace-le par <code>DELETE</code> :</p>
 <pre>SELECT * FROM taches WHERE fini = 1;

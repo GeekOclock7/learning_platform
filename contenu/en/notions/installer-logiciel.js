@@ -11,7 +11,7 @@ COURS.registre.notion({
 sudo apt install curl    # install the software</pre>
 <p><code>apt update</code> installs nothing: it refreshes the <b>list</b> of what exists. Without it, <code>apt</code> may look for a version that is gone. <code>sudo</code> is needed because installing changes the whole system.</p>
 <h2>After the installation</h2>
-<p>Check by asking for the version, for example <code>git --version</code>. If the terminal says the command was not found, close it and open it again: it then reads the list of folders where programs live. This list is called the <b>PATH</b>.</p>
+<p>Check by asking for the version, for example <code>git --version</code>. If it isn’t found, first check its spelling and the install message. On Windows, also close the terminal and open it again: it then reads the list of folders where programs live. This list is called the <b>PATH</b>.</p>
 <h2>What about npm?</h2>
 <p><code>apt</code> and <code>winget</code> install software for the computer. <code>npm</code> installs libraries for a JavaScript project. They are two different catalogs.</p>`,
   ateliers: [],
@@ -20,7 +20,7 @@ sudo apt install curl    # install the software</pre>
   questions: [
     { id: 'source', q: 'Where does software installed with <code>apt</code> come from?', choix: ['An online catalog', 'A USB drive', 'The browser'], bonne: 0, explication: 'The system knows the address of these catalogs and checks what it receives.' },
     { id: 'apt', q: 'What does <code>sudo apt update</code> do?', choix: ['It installs all software', 'It refreshes the list of available software', 'It restarts the machine'], bonne: 1, explication: 'Installing comes next, with <code>apt install</code>.' },
-    { id: 'introuvable', q: 'Right after installing, the command is “not found”. What do you try first?', choix: ['Reinstall the system', 'Delete the software', 'Close the terminal and open it again'], bonne: 2, explication: 'The terminal then reads again the folders where programs live.' }
+    { id: 'introuvable', q: 'On Windows, right after a successful install, the command is “not found”. What do you try first?', choix: ['Reinstall the system', 'Delete the software', 'Close the terminal and open it again'], bonne: 2, explication: 'The terminal then reads again the folders where programs live.' }
   ],
   retenir: ['A package manager installs software by name.', '<code>apt</code> for Debian and Ubuntu, <code>winget</code> for Windows.', 'Then check with the command that shows the version.']
 });

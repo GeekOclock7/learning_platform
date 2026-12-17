@@ -11,7 +11,7 @@ COURS.registre.notion({
 <p>If the drive is unplugged, the folder <code>/mnt/usb</code> <b>still exists</b>. But it’s empty, and it lives on the main disk. A script copying files there will see no error: it will fill the wrong disk. So a good script checks that the drive is really mounted.</p>
 <h2>Checking the space left</h2>
 <pre>df -h</pre>
-<p><code>df</code> lists the disks and how full they are; <code>-h</code> shows readable sizes, in GB. A full disk causes strange failures: nothing can be written to the database, or even to the log.</p>
+<p><code>df</code> lists the disks and how full they are; <code>-h</code> shows readable sizes, in MB or GB. A full disk causes strange failures: nothing can be written to the database, or even to the log.</p>
 <h2>What should you delete?</h2>
 <p>First, what <b>recreates itself</b>: old logs, temporary files, installation copies. Never the database, nor a file whose role you don’t know.</p>`,
   ateliers: [

@@ -11,6 +11,8 @@ DELETE FROM tasks WHERE id = 3;</pre>
 <li><code>UPDATE</code> <b>changes</b>: here, task 3 becomes done;</li><li><code>DELETE</code> <b>removes</b>: here, task 3.</li></ul>
 <div class="analogie"><p>A class roster: <code>INSERT</code> writes in a new student, <code>UPDATE</code> corrects a line in pencil, <code>DELETE</code> erases it.</p></div>
 <div class="attention"><p>Without <code>WHERE</code>, <code>UPDATE</code> and <code>DELETE</code> act on <b>all</b> the rows. <code>DELETE FROM tasks;</code> empties the whole table, without asking for confirmation.</p></div>
+<h2>Adding or updating</h2>
+<p>Sometimes you don’t know whether the row already exists. SQLite offers <code>INSERT OR REPLACE</code>: it adds the row, or replaces the one with the same primary key. This idea is called an <b>upsert</b>, a mix of <i>update</i> and <i>insert</i>. Careful: the row is replaced <b>entirely</b>, not filled in.</p>
 <h2>The right habit</h2>
 <p>First write a <code>SELECT</code> with the same condition. If it shows exactly the rows you want, replace it with <code>DELETE</code>:</p>
 <pre>SELECT * FROM tasks WHERE done = 1;

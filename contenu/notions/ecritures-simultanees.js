@@ -9,7 +9,7 @@ COURS.registre.notion({
 <div class="analogie"><p>Au bureau, les nouveaux courriers vont dans une corbeille. Chacun peut consulter le classeur pendant ce temps. Le soir, quelqu’un range la corbeille dans le classeur.</p></div>
 <p>On peut alors lire et écrire <b>en même temps</b>. Il n’y a toujours qu’une écriture à la fois : la suivante attend son tour. On fixe combien de temps elle patiente avant d’abandonner avec l’erreur <i>database is locked</i>.</p>
 <h2>La conséquence pour les copies</h2>
-<p>La base tient maintenant dans trois fichiers : <code>notes.db</code>, <code>notes.db-wal</code> et <code>notes.db-shm</code>. Copier seulement le premier oublie les dernières écritures.</p>
+<p>Pendant qu’elle est ouverte, la base tient dans trois fichiers : <code>notes.db</code>, <code>notes.db-wal</code> et <code>notes.db-shm</code>. Copier seulement le premier oublie les dernières écritures.</p>
 <h2>Faire le ménage</h2>
 <p>Quand on supprime des lignes, le fichier ne rétrécit pas : il garde des trous pour la suite. La commande <code>VACUUM</code> réécrit la base sans les trous. Elle a besoin de place libre, car elle fabrique une copie avant de remplacer l’ancienne.</p>
 <h2>Est-elle en bonne santé ?</h2>

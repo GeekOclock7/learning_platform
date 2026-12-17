@@ -12,7 +12,7 @@ fruits.length    // 3</pre>
 <p>Le numéro d’une place s’appelle son <b>indice</b>. <code>length</code> donne la longueur de la liste. Après <code>//</code>, c’est un <b>commentaire</b> : une note pour les humains, que l’ordinateur ignore.</p>
 <h2>Les actions courantes</h2>
 <table><tr><th>On écrit</th><th>Effet</th></tr><tr><td><code>fruits.push("fraise")</code></td><td>ajoute à la fin</td></tr><tr><td><code>fruits.includes("kiwi")</code></td><td>répond <code>true</code> si la valeur s’y trouve</td></tr>
-<tr><td><code>prix.filter(p =&gt; p &lt; 10)</code></td><td>donne une nouvelle liste, avec seulement ce qui respecte la condition</td></tr><tr><td><code>prix.map(p =&gt; p * 2)</code></td><td>donne une nouvelle liste, où chaque valeur est transformée</td></tr></table>
+<tr><td><code>prix.filter(p =&gt; p &lt; 10)</code></td><td>donne une nouvelle liste, avec seulement ce qui respecte la condition</td></tr><tr><td><code>prix.map(p =&gt; p * 2)</code></td><td>donne une nouvelle liste, où chaque valeur est transformée</td></tr><tr><td><code>prix.find(p =&gt; p &lt; 10)</code></td><td>donne seulement la première valeur qui convient, ou <code>undefined</code> s’il n’y en a pas</td></tr></table>
 <p><code>filter</code> et <code>map</code> reçoivent une petite <a href="#/notion/fonction">fonction</a>, appliquée à chaque élément. <code>p =&gt; p &lt; 10</code> se lit : « pour chaque prix <code>p</code>, est-il plus petit que 10 ? »</p>`,
   ateliers: [
     { id: 'indice', type: 'javascript', titre: 'Prendre le bon élément', consigne: '<p>Affiche <code>mercredi</code> en allant le chercher dans la liste.</p>', indice: 'On compte à partir de 0 : lundi est 0, mardi 1, mercredi 2.',

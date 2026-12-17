@@ -9,11 +9,16 @@ COURS.registre.notion({
 <table><tr><th>Command</th><th>Effect</th></tr><tr><td><code>git clone address</code></td><td>copies an online repository to your computer</td></tr><tr><td><code>git push</code></td><td>sends your commits online</td></tr><tr><td><code>git pull</code></td><td>gets other people’s commits</td></tr></table>
 <p>The first time you push a new branch, you have to name it: <code>git push -u origin my-branch</code>. <code>origin</code> means the online repository. After that, <code>git push</code> is enough.</p>
 <p>If someone pushed work before you, <code>push</code> is refused. That’s a safeguard: do <code>git pull</code> first, then try again.</p>
+<h2>Putting an existing folder online</h2>
+<p>First create an <b>empty</b> repository on GitHub’s website. Then link your folder to it, only once:</p>
+<pre>git remote add origin REPOSITORY-ADDRESS
+git push -u origin main</pre>
+<p><code>remote add</code> saves the address under the name <code>origin</code>. Before pushing, check that <code>.gitignore</code> keeps the secrets out.</p>
 <h2>Proposing a change</h2>
 <p>On a shared project, you don’t modify <code>main</code> directly. You push a branch, then open a <b>pull request</b>, a request to merge your changes. Others see the changed lines, discuss them, then accept or not.</p>
 <h2>Public or private</h2>
 <p>A <b>public</b> repository is visible to everyone, history included. A <b>private</b> repository is reserved for invited people. “Public” doesn’t mean “free to use”: it’s the <b>license</b> that says what others may do with the code.</p>`,
-  ateliers: [{ id: 'pousser', type: 'terminal', systeme: 'linux', schema: true, titre: 'A refused push', consigne: '<p>You have a commit to push. Try <code>git push</code>: it is refused, because Lea pushed work in the meantime. Get her work, then push yours.</p>',
+  ateliers: [{ id: 'pousser', type: 'terminal', systeme: 'linux', schema: true, titre: 'A refused push', consigne: '<p>You have a commit to push. Try <code>git push</code>: it is refused, because Lea pushed work in the meantime. Get that work, then push yours.</p>',
     indice: 'First <code>git pull</code>, which brings the two pieces of work together, then <code>git push</code> again.',
     git: { distant: true, commits: [{ message: 'Create the project', fichiers: { 'list.txt': 'bread\n' } }], avance: { message: 'Lea adds her ideas', fichiers: { 'lea-ideas.txt': 'cake\n' } } }, fichiers: { 'notes.txt': 'to review\n' },
     solution: ['git add notes.txt', 'git commit -m "Add my notes"', 'git push', 'git pull', 'git push'], peutEchouer: true, attendu: [{ envoye: true }, { suivi: 'notes.txt' }, { suivi: 'lea-ideas.txt' }], bravo: 'The online repository now contains your work and Lea’s.' }],

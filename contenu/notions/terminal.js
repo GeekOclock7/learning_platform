@@ -18,6 +18,8 @@ eleve@cours:~$</pre>
 <p><code>echo</code> est une commande très simple : elle affiche le texte que tu lui donnes.</p>
 <h2>Deux familles</h2>
 <p>Sous Linux, le programme qui comprend tes commandes s’appelle le plus souvent <b>bash</b>. Sous Windows, c’est <b>PowerShell</b>. L’idée est la même, mais certaines commandes changent. Tu verras les deux.</p>
+<h2>En ouvrir un vrai</h2>
+<ul><li><b>Windows</b> : ouvre le menu Démarrer, tape « PowerShell », puis Entrée. Pour installer ou régler le système, il faut parfois choisir « Exécuter en tant qu’administrateur ». Ne le fais que si c’est demandé.</li><li><b>Linux</b> et <b>macOS</b> : cherche « Terminal » parmi les applications.</li></ul>
 <div class="note"><p>Les terminaux de ces cours sont <b>simulés</b>. Ils imitent un vrai terminal, avec de faux fichiers. Tu peux tout essayer, même supprimer : ton ordinateur ne risque rien.</p></div>`,
   ateliers: [{
     id: 'premiere', type: 'terminal', systeme: 'linux', titre: 'Ta première commande',

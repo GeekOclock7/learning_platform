@@ -12,6 +12,9 @@ body { background: var(--fond); color: var(--texte); }</pre>
 <p>Un nom qui commence par <code>--</code> est une <b>variable CSS</b>. <code>var(--fond)</code> prend sa valeur. Si la balise <code>html</code> reçoit la classe <code>sombre</code>, les valeurs changent, et toute la page suit. Sans variables, il faudrait corriger chaque couleur, partout.</p>
 <p><code>#18181b</code> est une couleur : deux signes pour le rouge, deux pour le vert, deux pour le bleu, de <code>00</code> (rien) à <code>ff</code> (maximum).</p>
 <h2>Une règle pour les petits écrans</h2>
+<p>Un téléphone fait d’abord semblant d’avoir un grand écran, pour les vieux sites. Dis-lui d’utiliser sa vraie largeur, avec cette ligne au début de la page, entre <code>&lt;head&gt;</code> et <code>&lt;/head&gt;</code> :</p>
+<pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</pre>
+<p>Tu peux ensuite écrire une règle réservée aux écrans étroits :</p>
 <pre>.menu { display: flex; }
 
 @media (max-width: 600px) {
@@ -24,6 +27,7 @@ body { background: var(--fond); color: var(--texte); }</pre>
     { id: 'sombre', type: 'page', titre: 'Un thème sombre', consigne: '<p>Les couleurs du mode sombre manquent. Dans <code>html.sombre</code>, donne <code>#000000</code> à <code>--fond</code> et <code>#ffffff</code> à <code>--texte</code>. Le bouton fait le reste.</p>', indice: '<code>html.sombre { --fond: #000000; --texte: #ffffff; }</code>', depart: '<style>\nhtml { --fond: #ffffff; --texte: #000000; }\nhtml.sombre { }\nbody { background: var(--fond); color: var(--texte); }\n</style>\n<button id="theme">Changer de thème</button>\n<p>Un texte lisible jour et nuit.</p>\n\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  document.documentElement.classList.toggle("sombre");\n});\n</script>', solution: '<style>\nhtml { --fond: #ffffff; --texte: #000000; }\nhtml.sombre { --fond: #000000; --texte: #ffffff; }\nbody { background: var(--fond); color: var(--texte); }\n</style>\n<button id="theme">Changer de thème</button>\n<p>Un texte lisible jour et nuit.</p>\n\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  document.documentElement.classList.toggle("sombre");\n});\n</script>', attendu: { tests: [{ expression: '(() => { document.documentElement.className = "sombre"; return getComputedStyle(document.body).backgroundColor; })()', vaut: 'rgb(0, 0, 0)', message: 'En mode sombre, le fond devrait être noir.' }, { expression: '(() => { document.documentElement.className = "sombre"; return getComputedStyle(document.body).color; })()', vaut: 'rgb(255, 255, 255)', message: 'En mode sombre, le texte devrait être blanc.' }, { expression: '(() => { document.documentElement.className = ""; return getComputedStyle(document.body).backgroundColor; })()', vaut: 'rgb(255, 255, 255)', message: 'En mode clair, le fond doit rester blanc.' }] } }
   ],
   pieges: String.raw`<ul><li><b>Fixer une largeur en pixels.</b> <code>width: 900px</code> déborde d’un téléphone. Préfère <code>max-width: 900px</code>.</li>
+<li><b>Oublier la ligne <code>viewport</code>.</b> La règle marche quand tu réduis la fenêtre du PC, mais pas sur un vrai téléphone.</li>
 <li><b>Un texte trop pâle.</b> Vérifie que le texte reste lisible dans les deux thèmes.</li></ul>`,
   questions: [
     { id: 'variable', q: 'Quel est l’avantage d’une variable CSS ?', choix: ['Changer une valeur à un seul endroit', 'Accélérer le site', 'Cacher une couleur'], bonne: 0, explication: 'Tous les éléments qui l’utilisent suivent.' },

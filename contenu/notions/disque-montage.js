@@ -11,7 +11,7 @@ COURS.registre.notion({
 <p>Si la clé est débranchée, le dossier <code>/mnt/cle</code> <b>existe toujours</b>. Mais il est vide, et se trouve sur le disque principal. Un script qui y copie des fichiers ne verra aucune erreur : il remplira le mauvais disque. Un bon script vérifie donc que la clé est bien montée.</p>
 <h2>Voir la place qui reste</h2>
 <pre>df -h</pre>
-<p><code>df</code> liste les disques et leur remplissage ; <code>-h</code> affiche des tailles lisibles, en Go. Un disque plein provoque des pannes étranges : impossible d’écrire dans la base, ni même dans le journal.</p>
+<p><code>df</code> liste les disques et leur remplissage ; <code>-h</code> affiche des tailles lisibles, en Mo ou en Go. Un disque plein provoque des pannes étranges : impossible d’écrire dans la base, ni même dans le journal.</p>
 <h2>Que supprimer ?</h2>
 <p>D’abord ce qui se <b>recrée tout seul</b> : vieux journaux, fichiers temporaires, copies d’installation. Jamais la base, ni un fichier dont tu ignores le rôle.</p>`,
   ateliers: [

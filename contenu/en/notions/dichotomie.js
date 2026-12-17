@@ -14,7 +14,7 @@ while (low &lt; high) {
   else high = middle;
 }
 // low holds the answer</pre>
-<p>On each pass, the range between <code>low</code> and <code>high</code> is cut in half.</p>
+<p><code>Math.floor</code> rounds down to a whole number: 50.5 becomes 50. On each pass, the range between <code>low</code> and <code>high</code> is cut in half.</p>
 <h2>What is it for?</h2>
 <ul><li>Finding a word in a <b>sorted</b> list, as in a dictionary;</li><li>finding <b>which value</b> gives a wanted result, when calculating backward is complicated;</li><li>finding <b>which change</b> introduced a failure: you try the middle one.</li></ul>`,
   ateliers: [

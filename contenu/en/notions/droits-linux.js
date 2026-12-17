@@ -8,7 +8,7 @@ COURS.registre.notion({
 <p>The first character is <code>d</code> for a folder, <code>-</code> for a file. Then come three groups of three letters:</p>
 <table><tr><th>rw-</th><th>r--</th><th>r--</th></tr><tr><td>the owner</td><td>its group</td><td>everyone else</td></tr></table>
 <ul><li><code>r</code> (<i>read</i>): read;</li><li><code>w</code> (<i>write</i>): modify;</li><li><code>x</code> (<i>execute</i>): run as a program;</li><li><code>-</code>: no such permission.</li></ul>
-<div class="analogie"><p>In a house, you have every key, your family has the front door key, and passersby have none.</p></div>
+<div class="analogie"><p>In a house, you have every key, your family has the front door key, and passersby can, at best, look through the window.</p></div>
 <h2>Changing permissions</h2>
 <p><code>chmod +x script.sh</code> adds the permission to run the file.</p>
 <p>You can also give three digits, one per group. Each digit is a sum: <b>4</b> for read, <b>2</b> for write, <b>1</b> for execute.</p>

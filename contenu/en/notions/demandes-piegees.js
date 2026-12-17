@@ -1,5 +1,5 @@
 COURS.registre.notion({
-  id: 'demandes-piegees', titre: 'Beware of trapped requests', synonymes: ['csrf', 'ssrf', 'session fixation', 'account enumeration'],
+  id: 'demandes-piegees', titre: 'Beware of tricked requests', synonymes: ['csrf', 'ssrf', 'session fixation', 'account enumeration'],
   theme: 'securite', niveau: 'avancé', duree: '8 min', avant: ['session-cookie', 'http', 'limiter-essais'],
   resume: 'You’ll be able to recognize the traps that turn an honest browser or server against you.',
   html: String.raw`
@@ -13,7 +13,7 @@ COURS.registre.notion({
 <h2>Lending you a session number</h2>
 <p>The attacker makes you use a session number they already know. You log in, and they are logged in too. The defense: the server gives a <b>new number</b> at every login.</p>
 <h2>Learning by watching</h2>
-<p>“This account doesn’t exist” reveals which accounts exist. A faster response gives it away too. Hence a rule: same message and same duration in every case. The technical details of an error stay in the log.</p>`,
+<p>“This account doesn’t exist” reveals which accounts exist. A faster response gives it away too. Hence a rule: same message and same duration in every case, as in <a href="#/notion/limiter-essais">Limiting attempts</a>. The technical details of an error stay in the log.</p>`,
   ateliers: [
     { id: 'interne', type: 'javascript', titre: 'Refuse an internal address', consigne: '<p>Complete <code>isAcceptable</code>: only <code>https:</code> addresses that don’t target <code>localhost</code> are accepted. <code>new URL</code> splits the address for you.</p>', indice: '<code>return u.protocol === "https:" &amp;&amp; u.hostname !== "localhost";</code>', depart: 'function isAcceptable(address) {\n  const u = new URL(address);\n  return true;\n}\n\nconsole.log(isAcceptable("https://example.com/photo.png"));\nconsole.log(isAcceptable("http://localhost/admin"));', solution: 'function isAcceptable(address) {\n  const u = new URL(address);\n  return u.protocol === "https:" && u.hostname !== "localhost";\n}\n\nconsole.log(isAcceptable("https://example.com/photo.png"));\nconsole.log(isAcceptable("http://localhost/admin"));', attendu: { tests: [{ expression: 'isAcceptable("https://example.com/photo.png")', vaut: true, message: 'A public HTTPS image should be accepted.' }, { expression: 'isAcceptable("https://localhost/admin")', vaut: false, message: 'localhost must be refused, even over HTTPS.' }, { expression: 'isAcceptable("http://example.com/photo.png")', vaut: false, message: 'A plain HTTP address must be refused.' }] }, bravo: 'A real check goes further: it also refuses private network addresses and checks every redirect.' }
   ],

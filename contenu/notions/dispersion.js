@@ -1,5 +1,5 @@
 COURS.registre.notion({
-  id: 'dispersion', titre: 'Peut-on se fier à ces chiffres ?', synonymes: ['dispersion', 'écart', 'tendance', 'pourcentage', 'MAD', 'écart interquartile'],
+  id: 'dispersion', titre: 'Peut-on se fier à ces chiffres ?', synonymes: ['dispersion', 'écart', 'tendance', 'pourcentage', 'MAD'],
   theme: 'donnees', niveau: 'intermédiaire', duree: '9 min', avant: ['mediane'],
   resume: 'Tu sauras dire si un résultat est solide, écarter un chiffre douteux et calculer une évolution.',
   html: String.raw`

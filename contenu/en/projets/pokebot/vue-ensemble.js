@@ -56,7 +56,7 @@ COURS.registre.chapitre({
 <li><b>Vinted</b> is read through its web pages.</li></ul>
 <p>The project set itself a rule: respect the sites’ protections and spread the requests across the day, instead of asking for everything at once.</p>
 <h2>One card, from start to finish</h2>
-<ol><li>The server asks eBay for the listings of a series of cards.</li><li>It stores the ones it finds in the database.</li>
+<ol><li>The server asks eBay for the listings for a set of cards.</li><li>It stores the ones it finds in the database.</li>
 <li>Later, it checks those listings. If one has disappeared, the card was probably sold: it records the sale.</li>
 <li>The market value calculation takes the recent sales, sets aside abnormal prices and keeps the middle value, the <a href="#/notion/mediane">median</a>.</li>
 <li>A new Vinted listing arrives. Its price is compared with the market value.</li><li>If it matches an alert, a message is sent to Discord.</li></ol>

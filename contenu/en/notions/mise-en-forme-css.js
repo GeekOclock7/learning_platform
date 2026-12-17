@@ -17,12 +17,8 @@ COURS.registre.notion({
 <p>A <b>class</b> is a label that you choose. In CSS, a dot targets it. You can put it on as many elements as you like.</p>
 <h2>The space around</h2>
 <p>Every element is a box. <code>padding</code> is the space <b>inside</b>, between the content and the edge. <code>margin</code> is the space <b>outside</b>, between the box and its neighbors. They’re often counted in <b>pixels</b> (<code>px</code>), tiny dots of the screen.</p>
-<h2>Adapting to the phone</h2>
-<pre>@media (max-width: 600px) {
-  h1 { font-size: 22px; }
-}</pre>
-<p>This rule only applies if the screen is 600 pixels wide or less.</p>
-<p>CSS goes in a separate file, or in the page between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code>.</p>`,
+<h2>Where do you write it?</h2>
+<p>CSS goes in a separate file, or in the page between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code>. The concept <a href="#/notion/css-adaptable">Adapting to the screen and the theme</a> shows how to adjust it for a phone.</p>`,
   ateliers: [{ id: 'alerte', type: 'page', titre: 'Dress up a message', consigne: '<p>Give the message with the class <code>alert</code> <b>red</b> text (<code>red</code>) and <b>20px</b> of inner space. The other paragraph must not change.</p>',
     indice: 'Add a rule that starts with a dot: <code>.alert { color: red; padding: 20px; }</code>',
     depart: '<style>\n  p { color: black; }\n</style>\n\n<p class="alert">Only 2 seats left!</p>\n<p>The concert starts at 8 pm.</p>', solution: '<style>\n  p { color: black; }\n  .alert { color: red; padding: 20px; }\n</style>\n\n<p class="alert">Only 2 seats left!</p>\n<p>The concert starts at 8 pm.</p>',
@@ -32,7 +28,7 @@ COURS.registre.notion({
   questions: [
     { id: 'classe', q: 'How do you target the elements with the class <code>price</code>?', choix: ['<code>price { }</code>', '<code>.price { }</code>', '<code>&lt;price&gt;</code>'], bonne: 1, explication: 'The dot targets a class.' },
     { id: 'espace', q: 'You want to push two boxes away from each other. You set…', choix: ['<code>margin</code>', '<code>padding</code>', '<code>color</code>'], bonne: 0, explication: '<code>margin</code> is the outer space, <code>padding</code> the inner space.' },
-    { id: 'media', q: '<code>@media (max-width: 600px)</code> is used to adapt the page to narrow screens.', vf: true, explication: 'The rules inside only apply up to 600 pixels wide.' }
+    { id: 'partage', q: 'Several elements can have the same class.', vf: true, explication: 'That’s the whole point: a single rule changes them all.' }
   ],
   retenir: ['A selector chooses the elements, properties set how they look.', 'A dot targets a class.', '<code>padding</code>: inside; <code>margin</code>: outside.']
 });

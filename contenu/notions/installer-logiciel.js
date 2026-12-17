@@ -11,7 +11,7 @@ COURS.registre.notion({
 sudo apt install curl    # installer le logiciel</pre>
 <p><code>apt update</code> n’installe rien : il met à jour la <b>liste</b> de ce qui existe. Sans lui, <code>apt</code> peut chercher une version disparue. <code>sudo</code> est nécessaire, car installer modifie tout le système.</p>
 <h2>Après l’installation</h2>
-<p>Vérifie en demandant la version, par exemple <code>git --version</code>. Si le terminal répond que la commande est introuvable, ferme-le et rouvre-le : il relit alors la liste des dossiers où chercher les programmes. Cette liste s’appelle le <b>PATH</b>.</p>
+<p>Vérifie en demandant la version, par exemple <code>git --version</code>. Si elle est introuvable, vérifie d’abord son orthographe et le message de l’installation. Sous Windows, ferme aussi le terminal et rouvre-le : il relit alors la liste des dossiers où chercher les programmes. Cette liste s’appelle le <b>PATH</b>.</p>
 <h2>Et npm ?</h2>
 <p><code>apt</code> et <code>winget</code> installent des logiciels pour l’ordinateur. <code>npm</code> installe des bibliothèques pour un projet JavaScript. Ce sont deux catalogues différents.</p>`,
   ateliers: [],
@@ -20,7 +20,7 @@ sudo apt install curl    # installer le logiciel</pre>
   questions: [
     { id: 'source', q: 'D’où vient un logiciel installé avec <code>apt</code> ?', choix: ['D’un catalogue en ligne', 'D’une clé USB', 'Du navigateur'], bonne: 0, explication: 'Le système connaît l’adresse de ces catalogues et vérifie ce qu’il reçoit.' },
     { id: 'apt', q: 'Que fait <code>sudo apt update</code> ?', choix: ['Il installe tous les logiciels', 'Il met à jour la liste des logiciels disponibles', 'Il redémarre la machine'], bonne: 1, explication: 'L’installation vient ensuite, avec <code>apt install</code>.' },
-    { id: 'introuvable', q: 'Juste après l’installation, la commande est « introuvable ». Que faire d’abord ?', choix: ['Réinstaller le système', 'Supprimer le logiciel', 'Fermer puis rouvrir le terminal'], bonne: 2, explication: 'Le terminal relit alors les dossiers où chercher les programmes.' }
+    { id: 'introuvable', q: 'Sous Windows, juste après une installation réussie, la commande est « introuvable ». Que faire d’abord ?', choix: ['Réinstaller le système', 'Supprimer le logiciel', 'Fermer puis rouvrir le terminal'], bonne: 2, explication: 'Le terminal relit alors les dossiers où chercher les programmes.' }
   ],
   retenir: ['Un gestionnaire de paquets installe un logiciel par son nom.', '<code>apt</code> pour Debian et Ubuntu, <code>winget</code> pour Windows.', 'Vérifie ensuite avec la commande qui donne la version.']
 });

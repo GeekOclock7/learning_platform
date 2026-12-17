@@ -10,7 +10,7 @@ COURS.registre.notion({
 <p>A processor often has several <b>cores</b>. Each one can work at the same time as the others, like several cooks. A program only benefits if it is written to share the work.</p>
 <h2>Two families of processors</h2>
 <p>PCs mostly use the <b>x86</b> family. Phones and small computers often use the <b>ARM</b> family, which needs less power. They don’t understand the same instructions.</p>
-<p>A program already translated for a processor is called <b>compiled</b>, or <b>native</b>. It only works on the family it was made for. A JavaScript program is text: it works anywhere Node.js or a browser is installed.</p>
+<p>A program already translated for a processor is called <b>compiled</b>, or <b>native</b>. It only works on the family it was made for. Other programs stay as text. A piece of software translates them when they start, so the same text works on both families. That’s the case of JavaScript, which you’ll see later.</p>
 <h2>Not all disks are equal</h2>
 <p>An <b>SSD</b> is fast and sturdy. A <b>memory card</b> is fine for photos, but it is slow and wears out if you write to it nonstop. If the power goes out during a write, a file may be left half written.</p>`,
   ateliers: [],

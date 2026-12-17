@@ -12,6 +12,7 @@ COURS.registre.notion({
 <p>Un nom se lit <b>de droite à gauche</b>. Prenons <code>cours.exemple.fr</code> :</p>
 <ul><li><code>fr</code> est la terminaison, choisie dans une liste : <code>com</code>, <code>org</code>… ;</li><li><code>exemple</code> est le nom choisi par le propriétaire ;</li>
 <li><code>cours</code> est un <b>sous-domaine</b>. Le propriétaire de <code>exemple.fr</code> peut en créer autant qu’il veut, sans les acheter.</li></ul>
+<p>Le DNS peut aussi répondre par un <b>autre nom</b> au lieu d’une adresse IP. Cet alias s’appelle un <b>CNAME</b>. C’est comme une poste qui fait suivre le courrier : si l’adresse finale change, l’alias reste valable.</p>
 <p>Un nom de domaine se loue, en général à l’année, auprès d’une entreprise spécialisée. S’il n’est pas renouvelé, quelqu’un d’autre peut le prendre.</p>`,
   ateliers: [],
   pieges: String.raw`<ul><li><b>Les faux sites.</b> <code>mabanque.exemple.fr</code> appartient à <code>exemple.fr</code>, pas à ta banque. Regarde toujours la fin du nom, juste avant le premier <code>/</code>.</li>
