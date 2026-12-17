@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cours</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<header class="topbar">
+  <button type="button" id="btn-menu" class="btn" aria-expanded="false" aria-controls="sommaire">Menu</button>
+  <a class="marque" href="#/">Cours</a>
+  <nav id="onglets" aria-label="Onglets"></nav>
+  <div class="recherche">
+    <input id="recherche" type="search" placeholder="Rechercher" autocomplete="off" aria-label="Rechercher dans les cours">
+    <div id="resultats" hidden></div>
+  </div>
+  <button type="button" id="btn-theme" class="btn">Thème</button>
+  <button type="button" id="btn-langue" class="btn" lang="en" aria-label="Afficher le site en anglais" title="Afficher le site en anglais"><span class="long" aria-hidden="true">English</span><span class="court" aria-hidden="true">EN</span></button>
+</header>
+<div class="cadre">
+  <nav id="sommaire" aria-label="Sommaire"></nav>
+  <main id="contenu" tabindex="-1"><p>Chargement des cours…</p></main>
+</div>
+<div id="voile"></div>
+<noscript>Ces cours ont besoin de JavaScript : active-le dans ton navigateur. / These courses need JavaScript: turn it on in your browser.</noscript>
+<!-- Chemins relatifs et aucune adresse externe : le site s'ouvre d'un double-clic, sans connexion.
+     Le contenu (plan, glossaire, fiches) est chargé par assets/app.js, dans la langue choisie : contenu/ en français, contenu/en/ en anglais. -->
+<script src="assets/langue.js"></script>
+<script src="assets/langues/en.js"></script>
+<script src="assets/langues/en-terminal.js"></script>
+<script src="assets/registre.js"></script>
+<script src="assets/progression.js"></script>
+<script src="assets/recherche.js"></script>
+<script src="assets/quiz.js"></script>
+<script src="assets/terminal/fichiers.js"></script>
+<script src="assets/terminal/analyse.js"></script>
+<script src="assets/terminal/git.js"></script>
+<script src="assets/terminal/machine.js"></script>
+<script src="assets/terminal/linux.js"></script>
+<script src="assets/terminal/powershell.js"></script>
+<script src="assets/terminal/terminal.js"></script>
+<script src="assets/terminal/correction.js"></script>
+<script src="assets/ateliers/atelier.js"></script>
+<script src="assets/ateliers/terminal-vue.js"></script>
+<script src="assets/ateliers/javascript.js"></script>
+<script src="assets/ateliers/sql.js"></script>
+<script src="assets/ateliers/page.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

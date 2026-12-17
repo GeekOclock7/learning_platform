@@ -1,0 +1,51 @@
+COURS.registre.chapitre({
+  id: 'interface', projet: 'pokebot', titre: 'L’interface du site',
+  resume: 'Tu sauras ce qui se passe entre un clic sur un onglet et l’affichage de ton stock.',
+  notions: ['page-html', 'mise-en-forme-css', 'evenement', 'demander-donnees', 'asynchrone'],
+  exemples: {
+    'page-html': { section: 'une-seule-page', texte: 'tout le site tient dans un seul fichier HTML.' },
+    'mise-en-forme-css': { section: 'deux-themes-un-seul-style', texte: 'changer une classe suffit pour passer en thème sombre.' },
+    evenement: { section: 'changer-d-onglet', texte: 'le code qui cache un onglet et montre l’autre.' },
+    'demander-donnees': { section: 'remplir-l-onglet', texte: 'la vraie demande qui charge « Mon stock ».' },
+    asynchrone: { section: 'remplir-l-onglet', texte: 'la page affiche « Chargement… » en attendant le serveur.' }
+  },
+  html: String.raw`
+<h2>Une seule page</h2>
+<p>PokéBot n’a qu’une page, <code>index.html</code>. Elle contient l’en-tête, les boutons et une grande zone vide. JavaScript remplit cette zone selon ce que tu choisis. On appelle cela une <b>application d’une seule page</b> : rien n’est rechargé quand tu changes d’onglet.</p>
+<p>Le JavaScript est découpé en un fichier par onglet : <code>stock.js</code>, <code>goals.js</code>, <code>vinted.js</code>… Un fichier commun, <code>common.js</code>, contient les outils partagés.</p>
+<h2>Changer d’onglet</h2>
+<pre>function switchTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p =&gt; p.classList.remove('active'));
+  document.getElementById('tab-' + id)?.classList.add('active');
+  …
+}</pre>
+<ul><li><code>querySelectorAll('.tab-pane')</code> trouve tous les panneaux, et <code>forEach</code> agit sur chacun : la classe <code>active</code> est retirée partout ;</li><li>la ligne suivante la pose sur le panneau choisi ;</li><li>le CSS montre seulement celui qui porte cette classe.</li></ul>
+<p>Les données d’un onglet sont demandées à sa première ouverture, pas au démarrage. C’est le <b>chargement paresseux</b> : on ne travaille que si c’est utile.</p>
+<h2>Remplir l’onglet</h2>
+<pre>async function loadStockTab() {
+  const el = document.getElementById('stockContent');
+  el.innerHTML = '&lt;div class="no-res"&gt;Chargement…&lt;/div&gt;';
+  const d = await fetch('/api/stock', { credentials: 'include' })
+    .then(r =&gt; r.json()).catch(() =&gt; ({}));
+  if (!d.success) { el.innerHTML = '…Impossible de charger le stock…'; return; }
+  …
+}</pre>
+<ol><li>La page affiche d’abord « Chargement… ».</li><li>Elle demande <code>/api/stock</code>. <code>credentials: 'include'</code> joint le cookie qui prouve que tu es connecté.</li><li><code>catch</code> évite que la page se bloque si le serveur ne répond pas.</li><li>Si la réponse n’annonce pas une réussite, un message l’explique.</li></ol>
+<h2>Afficher le texte d’un inconnu</h2>
+<p>Les titres d’annonces sont écrits par des vendeurs. Avant de les afficher, le site remplace les signes spéciaux du HTML grâce à une fonction nommée <code>escHtml</code>. Le chapitre <a href="#/projet/pokebot/securite">Comptes et sécurité</a> explique pourquoi.</p>
+<h2>Deux thèmes, un seul style</h2>
+<p>Les couleurs ont des noms, rangés dans des variables CSS :</p>
+<pre>html.light { --bg: #F6F6F7; --t1: #18181B; }
+html.dark  { --bg: #0B0B0D; --t1: #E4E4E7; }</pre>
+<p>Le reste du style utilise seulement ces noms. Pour changer de thème, le site remplace la classe <code>light</code> par <code>dark</code> : toutes les couleurs suivent. Ton choix est gardé dans le navigateur, dans une petite mémoire nommée <code>localStorage</code>. C’est pour cela que ton téléphone peut avoir un autre thème que ton PC.</p>
+<h2>Voir l’ancienne version</h2>
+<p>Le navigateur garde des copies des fichiers pour aller plus vite : c’est le <a href="#/glossaire/cache">cache</a>. Après une mise à jour, il risquait de montrer l’ancien code. PokéBot ajoute donc à chaque adresse une empreinte du contenu, comme <code>common.js?v=3fa9…</code>. Si le fichier change, son adresse change aussi, et le navigateur doit le télécharger.</p>`,
+  ateliers: [{ id: 'theme', type: 'page', titre: 'Un thème sombre en une ligne', consigne: '<p>Au clic, la page doit passer en sombre. Les couleurs sont prêtes : il suffit d’ajouter la classe <code>dark</code> à <code>document.body</code>.</p>', indice: 'La commande est <code>document.body.classList.add("dark");</code>',
+    depart: '<style>\n  body { --fond: white; --texte: black; }\n  body.dark { --fond: black; --texte: white; }\n  body { background: var(--fond); color: var(--texte); }\n</style>\n<p>Ma collection</p>\n<button id="theme">Thème sombre</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  // À compléter\n});\n</script>', solution: '<style>\n  body { --fond: white; --texte: black; }\n  body.dark { --fond: black; --texte: white; }\n  body { background: var(--fond); color: var(--texte); }\n</style>\n<p>Ma collection</p>\n<button id="theme">Thème sombre</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  document.body.classList.add("dark");\n});\n</script>',
+    attendu: { tests: [{ expression: 'getComputedStyle(document.body).backgroundColor', vaut: 'rgb(255, 255, 255)', message: 'Au départ, le fond doit être blanc.' }, { expression: '(() => { document.querySelector("#theme").click(); return getComputedStyle(document.body).backgroundColor; })()', vaut: 'rgb(0, 0, 0)', message: 'Après le clic, le fond devrait être noir.' }] } }],
+  questions: [
+    { id: 'paresseux', q: 'Pourquoi charger un onglet seulement quand on l’ouvre ?', choix: ['Pour que le site démarre plus vite', 'Pour cacher les données', 'C’est obligatoire'], bonne: 0, explication: 'Inutile de demander des données que tu ne regarderas peut-être pas.' },
+    { id: 'empreinte', q: 'À quoi sert <code>?v=…</code> dans <code>common.js?v=3fa9</code> ?', choix: ['À compter les visites', 'À forcer le navigateur à prendre la nouvelle version', 'À protéger le fichier'], bonne: 1, explication: 'Une nouvelle adresse n’est pas dans le cache.' },
+    { id: 'appareil', q: 'Le thème choisi sur ton PC s’applique aussi à ton téléphone.', vf: false, explication: 'Il est gardé dans le navigateur de chaque appareil, pas sur le serveur.' }
+  ]
+});
