@@ -9,7 +9,12 @@ COURS.registre.notion({
 <p>En JavaScript, elle s’écrit entre deux barres <code>/</code>. <code>test</code> répond vrai ou faux. Ici, <code>\d+</code> veut dire « un ou plusieurs chiffres ».</p>
 <table><tr><th>Signe</th><th>Veut dire</th></tr><tr><td><code>\d</code></td><td>un chiffre</td></tr><tr><td><code>+</code></td><td>une fois ou plus</td></tr><tr><td><code>?</code></td><td>peut-être là, peut-être pas : <code>lots?</code> trouve « lot » et « lots »</td></tr>
 <tr><td><code>|</code></td><td>ou : <code>chat|chien</code></td></tr><tr><td><code>[2-9]</code></td><td>un caractère de 2 à 9</td></tr><tr><td><code>\b</code></td><td>le bord d’un mot : <code>\blot\b</code> ignore « pilote »</td></tr><tr><td><code>i</code> à la fin</td><td>ignore les majuscules : <code>/lot/i</code></td></tr></table>
-<p>Personne ne connaît tous les signes par cœur. On lit une regex morceau par morceau, et on l’essaie sur des exemples.</p>`,
+<p>Personne ne connaît tous les signes par cœur. On lit une regex morceau par morceau, et on l’essaie sur des exemples.</p>
+<h2>Vérifier le texte entier</h2>
+<p>Sans précision, un motif peut se trouver n’importe où dans le texte. Deux signes l’obligent à correspondre du début à la fin :</p>
+<pre>/\d{4}/.test("abc2026xyz")     // true
+/^\d{4}$/.test("abc2026xyz")   // false</pre>
+<ul><li><code>^</code> est le début du texte, <code>$</code> est la fin ;</li><li><code>{4}</code> veut dire « exactement 4 fois », et <code>{3,20}</code> « de 3 à 20 fois » ;</li><li><code>[A-Za-z0-9]</code> est une lettre sans accent ou un chiffre.</li></ul>`,
   ateliers: [{ id: 'lot', type: 'javascript', titre: 'Repérer les lots', consigne: '<p>La fonction doit répondre <code>true</code> pour « lot » ou « lots », en mot entier, avec ou sans majuscule. Elle se trompe sur « pilote » et sur « Lots ». Corrige le motif.</p>',
     indice: 'Entoure le mot avec <code>\\b</code>, rends le s facultatif avec <code>?</code>, et ajoute <code>i</code> après la dernière barre : <code>/\\blots?\\b/i</code>.',
     depart: 'const estLot = titre => /lot/.test(titre);\n\nconsole.log(estLot("Lots de billes"));\nconsole.log(estLot("pilote en bois"));', solution: 'const estLot = titre => /\\blots?\\b/i.test(titre);\n\nconsole.log(estLot("Lots de billes"));\nconsole.log(estLot("pilote en bois"));',

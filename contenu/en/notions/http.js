@@ -18,7 +18,9 @@ COURS.registre.notion({
 <tr><td>4…</td><td>there’s a problem with the request</td><td><code>403</code>: forbidden; <code>404</code>: not found</td></tr>
 <tr><td>5…</td><td>the server has a problem</td><td><code>500</code>: error in the program</td></tr></table>
 <h2>The S in HTTPS</h2>
-<p>With plain HTTP, messages travel in the clear: someone along the way could read them. <b>HTTPS</b> <b>encrypts</b> them, that is, makes them unreadable to everyone except you and the server. It’s like going from a postcard to a sealed envelope.</p>`,
+<p>With plain HTTP, messages travel in the clear: someone along the way could read them. <b>HTTPS</b> <b>encrypts</b> them, that is, makes them unreadable to everyone except you and the server. It’s like going from a postcard to a sealed envelope.</p>
+<h2>Other useful codes</h2>
+<ul><li><code>302</code> or <code>307</code>: the page is elsewhere <b>for now</b>; <code>301</code> or <code>308</code>, forever;</li><li><code>401</code>: “I don’t know who you are”; <code>403</code>: “I know, but you’re not allowed”;</li><li><code>429</code>: too many requests in a short time;</li><li><code>503</code>: the service is stopped or overloaded for the moment.</li></ul>`,
   ateliers: [{
     id: 'journal', type: 'terminal', systeme: 'linux', titre: 'Find the broken page',
     consigne: '<p>Some visitors see a server error. In <code>visits.txt</code>, display only the lines with the code <code>500</code>.</p>',

@@ -12,7 +12,13 @@ COURS.registre.notion({
 <table><tr><th>Name</th><th>Role</th></tr><tr><td><code>package.json</code></td><td>the list of libraries you want</td></tr><tr><td><code>package-lock.json</code></td><td>the exact versions that were installed</td></tr><tr><td><code>node_modules</code></td><td>the folder where they are downloaded</td></tr></table>
 <p>To repeat the same installation on another machine, you use <code>npm ci</code>: it takes exactly the versions that were recorded.</p>
 <h2>Reading a version</h2>
-<p>In <code>4.2.1</code>, the first number changes when the library is no longer compatible with your old code, the second for a new feature, the third for a fix. The <code>^</code> sign in <code>^4.2.1</code> accepts newer compatible versions.</p>`,
+<p>In <code>4.2.1</code>, the first number changes when the library is no longer compatible with your old code, the second for a new feature, the third for a fix. The <code>^</code> sign in <code>^4.2.1</code> accepts newer compatible versions.</p>
+<h2>Command shortcuts</h2>
+<p>The <code>package.json</code> file can also give a command a name:</p>
+<pre>"scripts": { "start-site": "node server.js", "test": "node --test" }</pre>
+<p><code>npm run start-site</code> then runs the first one. <code>npm test</code> is a shortcut for the script named <code>test</code>.</p>
+<h2>Already included with Node.js</h2>
+<p>Before adding a library, check whether Node.js already has what you need. Its name starts with <code>node:</code>, like <code>node:fs</code> for files, <code>node:test</code> for tests or <code>node:sqlite</code> for a database, which you’ll see later. Fewer libraries means fewer updates to follow.</p>`,
   ateliers: [],
   pieges: String.raw`<ul><li><b>Saving <code>node_modules</code> with the project.</b> This folder is huge, and <code>npm ci</code> recreates it.</li>
 <li><b>Installing without looking.</b> A library runs code on your machine. Check the spelling of its name and that it’s well known and maintained.</li></ul>`,

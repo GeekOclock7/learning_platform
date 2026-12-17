@@ -13,7 +13,11 @@ a3f9c21 Fix the price
 <table><tr><th>Situation</th><th>Command</th></tr><tr><td>I damaged a file, not recorded yet</td><td><code>git restore file</code></td></tr><tr><td>I staged a file by mistake</td><td><code>git restore --staged file</code></td></tr><tr><td>The commit is done, and it was bad</td><td><code>git revert --no-edit id</code></td></tr></table>
 <p><code>git revert</code> erases nothing: it creates a <b>new</b> commit that does the opposite. The history stays complete and honest. <code>--no-edit</code> keeps the suggested message.</p>
 <div class="note"><p>Without <code>--no-edit</code>, or if you forget <code>-m</code> in a commit, a real Git opens a text editor. If you find yourself in <b>Vim</b>, an editor with no buttons, type <code>:wq</code> then Enter to save and exit.</p></div>
-<div class="analogie"><p>In an accounting ledger, you don’t tear out a page. You add a line that corrects the mistake.</p></div>`,
+<div class="analogie"><p>In an accounting ledger, you don’t tear out a page. You add a line that corrects the mistake.</p></div>
+<h2>Reading a difference</h2>
+<pre>- const LIMIT = 5;
++ const LIMIT = 10;</pre>
+<p>A line starting with <code>-</code> was removed, a line starting with <code>+</code> was added. Git doesn’t write “modified”: it shows the old line, then the new one. Rereading these lines before accepting a change prevents many mistakes.</p>`,
   ateliers: [
     { id: 'restaurer', type: 'terminal', systeme: 'linux', titre: 'Repair a damaged file', consigne: '<p><code>menu.txt</code> was overwritten by mistake, but not recorded yet. Look at the difference with <code>git diff</code>, then put the file back the way it was.</p>',
       indice: 'The command is <code>git restore menu.txt</code>.', git: { commits: [{ message: 'Add the menu', fichiers: { 'menu.txt': 'Soup\nPie\n' } }] }, fichiers: { 'menu.txt': 'oops\n' },

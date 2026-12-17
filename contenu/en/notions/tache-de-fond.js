@@ -12,7 +12,13 @@ COURS.registre.notion({
 <p>For “every day at 5 a.m.”, you usually hand the task to the system instead: a <i>timer</i> or <i>cron</i> on Linux, Task Scheduler on Windows. It runs even if the main program is stopped.</p>
 <h2>Three good habits</h2>
 <ul><li><b>Small steps.</b> Check one product on each run, rather than a thousand at once.</li><li><b>Never two at the same time.</b> If the previous run isn’t finished, skip your turn. For this you use a <b>lock</b>, like the latch on an occupied restroom door.</li>
-<li><b>Leave a trace.</b> Record the time of the last run and any errors. A background task that stops doesn’t warn anyone.</li></ul>`,
+<li><b>Leave a trace.</b> Record the time of the last run and any errors. A background task that stops doesn’t warn anyone.</li></ul>
+<h2>Reading a cron line</h2>
+<p>On Linux, a <b>cron</b> line has five boxes, then the command: minute, hour, day of the month, month, day of the week. A star means “any”.</p>
+<pre>30 3 * * *      every day at 3:30 a.m.
+*/15 * * * *    every 15 minutes
+0 9 * * 1       Mondays at 9 a.m.</pre>
+<p>The time is the server’s, which may be set to another time zone than yours.</p>`,
   ateliers: [{ id: 'verrou', type: 'javascript', titre: 'Don’t work twice at the same time', consigne: '<p>Add a condition at the start of <code>run</code>: if <code>busy</code> is true, the function must return <code>"skipping my turn"</code>.</p>',
     indice: 'Right at the start of the function: <code>if (busy) { return "skipping my turn"; }</code>',
     depart: 'let busy = false;\n\nfunction run() {\n  busy = true;\n  return "working";\n}\n\nconst first = run();\nconst second = run();\nconsole.log(first, "/", second);', solution: 'let busy = false;\n\nfunction run() {\n  if (busy) { return "skipping my turn"; }\n  busy = true;\n  return "working";\n}\n\nconst first = run();\nconst second = run();\nconsole.log(first, "/", second);',

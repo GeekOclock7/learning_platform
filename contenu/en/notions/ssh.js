@@ -11,7 +11,12 @@ COURS.registre.notion({
 <p>The prompt tells you. It changes from <code>student@course:~$</code> to <code>student@server:~$</code>. Look at it before every important command: deleting a file on the wrong machine is a classic mistake. <code>exit</code> brings you back home.</p>
 <h2>Password or key</h2>
 <p>SSH accepts a password, but a <b>key pair</b> is better. The <b>public key</b> is placed on the server, like a lock. The <b>private key</b> stays on your computer and opens it. You never share the private key.</p>
-<p><code>scp file.txt student@server:</code> copies a file to the other machine, over the same secure path.</p>`,
+<p><code>scp file.txt student@server:</code> copies a file to the other machine, over the same secure path.</p>
+<h2>Creating your key pair</h2>
+<pre>ssh-keygen -t ed25519</pre>
+<p>This command creates two files in your computer’s <code>.ssh</code> folder. The one ending in <code>.pub</code> is the public key. You add its content on the server, in <code>~/.ssh/authorized_keys</code>. The other one never leaves your machine.</p>
+<h2>Copying only what changed</h2>
+<p><code>scp</code> copies everything each time. <code>rsync</code> compares the two folders and only sends the differences. With the <code>--delete</code> option, it also deletes at the destination what no longer exists at the source: check the direction before running it.</p>`,
   ateliers: [{ id: 'distance', type: 'terminal', systeme: 'linux', titre: 'Troubleshoot remotely', consigne: '<p>Connect to <code>server</code> with the user <code>student</code>. There, restart the <code>site</code> service, which has crashed. Then come back to your own machine.</p>',
     indice: '<code>ssh student@server</code>, then <code>sudo systemctl restart site</code>, then <code>exit</code>. Watch the prompt change.',
     fichiers: { 'at-home.txt': 'This file is on your machine\n' }, machine: { distantes: { server: { fichiers: { 'over-there.txt': 'This file is on the server\n' }, machine: { services: { site: { etat: 'failed', port: 3000, reponse: 'Welcome', journal: ['Error: network missing at startup'] } } } } } },

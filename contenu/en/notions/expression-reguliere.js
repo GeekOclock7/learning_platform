@@ -9,7 +9,12 @@ COURS.registre.notion({
 <p>In JavaScript, it’s written between two slashes <code>/</code>. <code>test</code> answers true or false. Here, <code>\d+</code> means “one or more digits”.</p>
 <table><tr><th>Sign</th><th>Means</th></tr><tr><td><code>\d</code></td><td>a digit</td></tr><tr><td><code>+</code></td><td>once or more</td></tr><tr><td><code>?</code></td><td>maybe there, maybe not: <code>lots?</code> finds “lot” and “lots”</td></tr>
 <tr><td><code>|</code></td><td>or: <code>cat|dog</code></td></tr><tr><td><code>[2-9]</code></td><td>one character from 2 to 9</td></tr><tr><td><code>\b</code></td><td>the edge of a word: <code>\blot\b</code> ignores “pilot”</td></tr><tr><td><code>i</code> at the end</td><td>ignores capital letters: <code>/lot/i</code></td></tr></table>
-<p>Nobody knows all the signs by heart. You read a regex piece by piece, and you try it on examples.</p>`,
+<p>Nobody knows all the signs by heart. You read a regex piece by piece, and you try it on examples.</p>
+<h2>Checking the whole text</h2>
+<p>By default, a pattern can be found anywhere in the text. Two signs force it to match from start to end:</p>
+<pre>/\d{4}/.test("abc2026xyz")     // true
+/^\d{4}$/.test("abc2026xyz")   // false</pre>
+<ul><li><code>^</code> is the start of the text, <code>$</code> is the end;</li><li><code>{4}</code> means “exactly 4 times”, and <code>{3,20}</code> “from 3 to 20 times”;</li><li><code>[A-Za-z0-9]</code> is an unaccented letter or a digit.</li></ul>`,
   ateliers: [{ id: 'lot', type: 'javascript', titre: 'Spot the lots', consigne: '<p>The function must answer <code>true</code> for “lot” or “lots”, as a whole word, with or without a capital letter. It gets “pilot” and “Lots” wrong. Fix the pattern.</p>',
     indice: 'Surround the word with <code>\\b</code>, make the s optional with <code>?</code>, and add <code>i</code> after the last slash: <code>/\\blots?\\b/i</code>.',
     depart: 'const isLot = title => /lot/.test(title);\n\nconsole.log(isLot("Lots of marbles"));\nconsole.log(isLot("Wooden pilot"));', solution: 'const isLot = title => /\\blots?\\b/i.test(title);\n\nconsole.log(isLot("Lots of marbles"));\nconsole.log(isLot("Wooden pilot"));',

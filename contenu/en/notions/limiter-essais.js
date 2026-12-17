@@ -6,12 +6,16 @@ COURS.registre.notion({
 <p>A program can try thousands of passwords per minute. This is a <b>brute force</b> attack. A site slows it down by counting attempts.</p>
 <div class="analogie"><p>Your bank card is blocked after three wrong codes. The thief can’t try all 10,000 possibilities.</p></div>
 <h2>Counting over a period</h2>
-<p>The rule has two parts: a <b>number</b> and a <b>duration</b>. For example, 5 attempts per 10 minutes. Beyond that, the server answers <code>429</code>, “too many requests,” without even checking the password.</p>
+<p>The rule has two parts: a <b>number</b> and a <b>duration</b>. For example, 6 attempts per 20 minutes. Beyond that, the server answers <code>429</code>, “too many requests,” without even checking the password.</p>
 <p>You can count by IP address, by account name, or both. Counting only by address isn’t enough: an attacker can use many of them.</p>
 <h2>Reveal nothing</h2>
 <p>The message “incorrect password” confirms that the account exists. “Incorrect credentials” says nothing more. The less a message tells, the better.</p>
 <h2>Your part</h2>
-<p>Choose a <b>long</b> password that is <b>different for every site</b>. A password manager remembers them for you. That way, a leak on one site doesn’t give access to the others.</p>`,
+<p>Choose a <b>long</b> password that is <b>different for every site</b>. A password manager remembers them for you. That way, a leak on one site doesn’t give access to the others.</p>
+<h2>A sliding window</h2>
+<p>How do you count “6 attempts per 20 minutes”? You keep the time of each attempt. At each new request, you throw away the times that are too old, then count the ones left. That’s a <b>sliding window</b>.</p>
+<p>You count the attempt <b>before</b> checking the password. Otherwise, a hundred requests sent at the same instant would all get through. The <code>Retry-After</code> header can tell visitors how many seconds to wait.</p>
+<p>Beware of limits that are too low: in a school, many people share the same address.</p>`,
   ateliers: [{ id: 'compteur', type: 'javascript', titre: 'Block after 3 failures', consigne: '<p>Complete <code>attempt</code>: if <code>failures</code> is already 3 or more, it returns <code>"blocked"</code>, <b>even with the right password</b>.</p>',
     indice: 'The check must come first: <code>if (failures &gt;= 3) { return "blocked"; }</code>',
     depart: 'let failures = 0;\n\nfunction attempt(password) {\n  if (password === "right") { return "in"; }\n  failures = failures + 1;\n  return "denied";\n}\n\nconst r = [attempt("a"), attempt("b"), attempt("c"), attempt("right")];\nconsole.log(r);', solution: 'let failures = 0;\n\nfunction attempt(password) {\n  if (failures >= 3) { return "blocked"; }\n  if (password === "right") { return "in"; }\n  failures = failures + 1;\n  return "denied";\n}\n\nconst r = [attempt("a"), attempt("b"), attempt("c"), attempt("right")];\nconsole.log(r);',

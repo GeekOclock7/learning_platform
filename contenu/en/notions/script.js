@@ -14,7 +14,16 @@ echo "Copy done"</pre>
 <table><tr><th></th><th>Linux</th><th>Windows</th></tr><tr><td>Extension</td><td><code>.sh</code></td><td><code>.ps1</code></td></tr><tr><td>Run</td><td><code>bash save.sh</code></td><td><code>.\save.ps1</code></td></tr></table>
 <p>The two languages are different: a Linux script doesn’t work as is in PowerShell. Also, Windows often blocks downloaded scripts. That’s a protection: read the script before you allow it.</p>
 <h2>A careful script</h2>
-<ul><li>It <b>checks before acting</b>: does the folder exist? is there enough space?</li><li>it <b>stops at the first error</b> instead of carrying on from a bad state (in bash, with <code>set -e</code>);</li><li>it <b>says what it does</b> with <code>echo</code>;</li><li>if it is risky, it first offers a <b>dry run</b>, which shows everything and changes nothing.</li></ul>`,
+<ul><li>It <b>checks before acting</b>: does the folder exist? is there enough space?</li><li>it <b>stops at the first error</b> instead of carrying on from a bad state (in bash, with <code>set -e</code>);</li><li>it <b>says what it does</b> with <code>echo</code>;</li><li>if it is risky, it first offers a <b>dry run</b>, which shows everything and changes nothing.</li></ul>
+<h2>A double-click on Windows</h2>
+<p>A <code>.bat</code> file contains Windows commands. A double-click is enough to run it:</p>
+<pre>@echo off
+rem Copies the photos
+xcopy "%~dp0photos" "D:\copies\photos" /E /I
+pause</pre>
+<ul><li><code>rem</code> starts a comment;</li><li><code>%~dp0</code> is the folder where the file is located;</li><li><code>pause</code> keeps the window open so you can read the result.</li></ul>
+<h2>Running it again safely</h2>
+<p>A script is <b>idempotent</b> if you can run it ten times and get the same result as running it once. <code>mkdir -p copies</code> is: if the folder exists, nothing happens. That’s precious when a script stops halfway.</p>`,
   ateliers: [
     { id: 'ecrire', type: 'terminal', systeme: 'linux', titre: 'Your first script', consigne: '<p>Create the file <code>save.sh</code> with two lines: <code>mkdir -p copies</code>, then <code>cp notes.txt copies</code>. Then display it to check it.</p>', indice: '<code>echo "mkdir -p copies" &gt; save.sh</code> creates the first line. <code>&gt;&gt;</code> adds the second. Then <code>cat save.sh</code>.', fichiers: { 'notes.txt': 'My notes\n' }, solution: ['echo "mkdir -p copies" > save.sh', 'echo "cp notes.txt copies" >> save.sh', 'cat save.sh'], attendu: [{ contient: ['save.sh', 'mkdir -p copies\ncp notes.txt copies'] }, { affiche: 'cp notes.txt copies' }], bravo: 'On a real Linux, “bash save.sh” would run these two lines. Here, the simulator can only write and read them.' }
   ],

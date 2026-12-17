@@ -10,7 +10,9 @@ COURS.registre.notion({
 <h2>La calculer</h2>
 <ol><li>Trie les nombres.</li><li>S’il y en a un nombre impair, prends celui du milieu.</li><li>S’il y en a un nombre pair, prends la moyenne des deux du milieu. Pour 10, 12, 14, 20, c’est 13.</li></ol>
 <h2>Les valeurs aberrantes</h2>
-<p>Une valeur très éloignée des autres est dite <b>aberrante</b>. Elle peut venir d’une erreur de saisie, ou être vraie mais exceptionnelle. Avant de l’écarter, on se demande toujours d’où elle vient.</p>`,
+<p>Une valeur très éloignée des autres est dite <b>aberrante</b>. Elle peut venir d’une erreur de saisie, ou être vraie mais exceptionnelle. Avant de l’écarter, on se demande toujours d’où elle vient.</p>
+<h2>Quand tout ne compte pas pareil</h2>
+<p>Une <b>moyenne pondérée</b> donne plus d’importance à certaines valeurs. Un examen compte triple, un devoir compte simple : avec 9 à l’examen et 5 au devoir, on calcule <code>(9 × 3 + 5 × 1) / (3 + 1)</code>, soit 8. Ces multiplicateurs sont les <b>poids</b>.</p>`,
   ateliers: [{ id: 'calcul', type: 'javascript', titre: 'Trouver la valeur du milieu', consigne: '<p>La liste est déjà triée et contient 5 prix. Affiche celui du milieu. En JavaScript, <b>on compte à partir de 0</b> : le premier prix est <code>prix[0]</code>, le deuxième <code>prix[1]</code>.</p>',
     indice: 'Compte sur tes doigts : positions 0, 1, 2, 3, 4. Celle du milieu est la 2.',
     depart: 'const prix = [8, 9, 11, 12, 90];\nconsole.log(prix[0]);', solution: 'const prix = [8, 9, 11, 12, 90];\nconsole.log(prix[2]);', attendu: { sortie: '11' }, bravo: 'La moyenne serait de 26 : le prix de 90 la fausse, mais pas la médiane.' }],

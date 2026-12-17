@@ -14,7 +14,12 @@ const hier = maintenant - UN_JOUR;</pre>
 <pre>new Date().toLocaleDateString("fr-FR", { timeZone: "America/Los_Angeles" })</pre>
 <p>Cette ligne donne la date du jour en Californie, écrite à la française.</p>
 <h2>La bonne habitude</h2>
-<ul><li><b>Garde</b> les dates en UTC ou en millisecondes ;</li><li><b>affiche</b>-les dans le fuseau du lecteur ;</li><li>pour un tri, écris l’année d’abord : <code>2026-03-09</code> se range bien, <code>09/03/2026</code> non.</li></ul>`,
+<ul><li><b>Garde</b> les dates en UTC ou en millisecondes ;</li><li><b>affiche</b>-les dans le fuseau du lecteur ;</li><li>pour un tri, écris l’année d’abord : <code>2026-03-09</code> se range bien, <code>09/03/2026</code> non.</li></ul>
+<h2>Une date qui n’existe pas</h2>
+<p>La forme <code>2026-03-09</code> vient d’une norme, <b>ISO 8601</b>. Un <code>Z</code> à la fin, comme dans <code>2026-03-09T14:00:00Z</code>, veut dire UTC.</p>
+<p>Une date bien écrite peut être impossible, comme le 31 février. JavaScript ne refuse pas toujours : il glisse au 3 mars. Pour le repérer, on recrée la date, puis on compare :</p>
+<pre>const d = new Date("2026-02-31T12:00:00Z");
+d.toISOString().slice(0, 10)   // "2026-03-03", différent : date refusée</pre>`,
   ateliers: [
     { id: 'recent', type: 'javascript', titre: 'Moins de sept jours', consigne: '<p><code>estRecent</code> doit dire si une date a <b>moins de 7 jours</b>. Les deux valeurs sont en millisecondes.</p>', indice: 'La durée écoulée est <code>maintenant - date</code>. Compare-la à <code>7 * UN_JOUR</code>.', depart: 'const UN_JOUR = 24 * 60 * 60 * 1000;\n\nfunction estRecent(date, maintenant) {\n  return true;\n}\n\nconsole.log(estRecent(Date.now() - 2 * UN_JOUR, Date.now()));', solution: 'const UN_JOUR = 24 * 60 * 60 * 1000;\n\nfunction estRecent(date, maintenant) {\n  return maintenant - date < 7 * UN_JOUR;\n}\n\nconsole.log(estRecent(Date.now() - 2 * UN_JOUR, Date.now()));', attendu: { tests: [{ expression: 'estRecent(0, 2 * 24 * 60 * 60 * 1000)', vaut: true, message: 'Une date d’il y a 2 jours est récente.' }, { expression: 'estRecent(0, 10 * 24 * 60 * 60 * 1000)', vaut: false, message: 'Une date d’il y a 10 jours n’est pas récente.' }] } }
   ],

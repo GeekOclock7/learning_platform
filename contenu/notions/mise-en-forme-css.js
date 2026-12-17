@@ -18,7 +18,9 @@ COURS.registre.notion({
 <h2>L’espace autour</h2>
 <p>Chaque élément est une boîte. <code>padding</code> est l’espace <b>à l’intérieur</b>, entre le contenu et le bord. <code>margin</code> est l’espace <b>à l’extérieur</b>, entre la boîte et ses voisines. On les compte souvent en <b>pixels</b> (<code>px</code>), de petits points de l’écran.</p>
 <h2>Où l’écrire ?</h2>
-<p>Le CSS se place dans un fichier à part, ou dans la page entre <code>&lt;style&gt;</code> et <code>&lt;/style&gt;</code>. La notion <a href="#/notion/css-adaptable">S’adapter à l’écran et au thème</a> montre comment le régler pour un téléphone.</p>`,
+<p>Le CSS se place dans un fichier à part, ou dans la page entre <code>&lt;style&gt;</code> et <code>&lt;/style&gt;</code>. La notion <a href="#/notion/css-adaptable">S’adapter à l’écran et au thème</a> montre comment le régler pour un téléphone.</p>
+<h2>Des classes toutes prêtes</h2>
+<p>Un outil comme <b>Tailwind</b> fournit des centaines de petites classes : <code>text-sm</code> pour un texte petit, <code>rounded</code> pour des coins arrondis. On compose l’apparence directement dans le HTML. C’est rapide, mais il faut apprendre leurs noms, et connaître le CSS reste utile pour comprendre ce qu’elles font.</p>`,
   ateliers: [{ id: 'alerte', type: 'page', titre: 'Habiller un message', consigne: '<p>Donne au message de classe <code>alerte</code> un texte <b>rouge</b> (<code>red</code>) et <b>20px</b> d’espace intérieur. L’autre paragraphe ne doit pas changer.</p>',
     indice: 'Ajoute une règle qui commence par un point : <code>.alerte { color: red; padding: 20px; }</code>',
     depart: '<style>\n  p { color: black; }\n</style>\n\n<p class="alerte">Plus que 2 places !</p>\n<p>Le concert commence à 20 h.</p>', solution: '<style>\n  p { color: black; }\n  .alerte { color: red; padding: 20px; }\n</style>\n\n<p class="alerte">Plus que 2 places !</p>\n<p>Le concert commence à 20 h.</p>',

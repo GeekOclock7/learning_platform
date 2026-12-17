@@ -14,7 +14,10 @@ COURS.registre.notion({
 <h2>Prévenir sans fatiguer</h2>
 <ul><li>Une alerte doit demander une <b>action</b>. Sinon, c’est une simple information ;</li><li>ne répète pas la même toutes les minutes : une fois par heure, ou par jour, suffit ;</li><li>surveille aussi les <b>résultats</b> : « zéro élément trouvé » peut cacher une panne.</li></ul>
 <h2>Vérifier vraiment</h2>
-<p>« Le service tourne » ne veut pas dire « le site marche ». Un bon contrôle fait comme un visiteur : il ouvre la page et vérifie ce qu’il reçoit.</p>`,
+<p>« Le service tourne » ne veut pas dire « le site marche ». Un bon contrôle fait comme un visiteur : il ouvre la page et vérifie ce qu’il reçoit.</p>
+<h2>Regarder depuis l’extérieur</h2>
+<p>Si le serveur s’éteint, il ne peut pas prévenir. Une <b>autre</b> machine ouvre donc la page régulièrement, comme un visiteur :</p>
+<ol><li>un échec isolé arrive : on attend le deuxième de suite avant d’alerter ;</li><li>on vérifie d’abord sa propre connexion : la panne est peut-être de ce côté ;</li><li>au retour, un message donne la <b>durée</b> de la panne.</li></ol>`,
   ateliers: [
     { id: 'retard', type: 'javascript', titre: 'Repérer le silence', consigne: '<p><code>enRetard</code> reçoit des tâches et l’heure actuelle. Elle doit renvoyer les <b>noms</b> de celles dont le dernier succès date de <b>plus de 48 heures</b>.</p>', indice: '<code>taches.filter(t =&gt; maintenant - t.succes &gt; 48).map(t =&gt; t.nom)</code>', depart: 'const taches = [\n  { nom: "sauvegarde", succes: 20 },\n  { nom: "ménage", succes: 95 }\n];\n\nfunction enRetard(taches, maintenant) {\n  return [];\n}\n\nconsole.log(enRetard(taches, 100));', solution: 'const taches = [\n  { nom: "sauvegarde", succes: 20 },\n  { nom: "ménage", succes: 95 }\n];\n\nfunction enRetard(taches, maintenant) {\n  return taches.filter(t => maintenant - t.succes > 48).map(t => t.nom);\n}\n\nconsole.log(enRetard(taches, 100));', attendu: { tests: [{ expression: 'enRetard(taches, 100).join()', vaut: 'sauvegarde', message: 'À l’heure 100, seule la sauvegarde est en retard.' }, { expression: 'enRetard(taches, 60).length', vaut: 0, message: 'À l’heure 60, aucune tâche n’est en retard.' }] } }
   ],

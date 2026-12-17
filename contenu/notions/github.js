@@ -17,7 +17,9 @@ git push -u origin main</pre>
 <h2>Proposer un changement</h2>
 <p>Sur un projet partagé, on ne modifie pas directement <code>main</code>. On envoie une branche, puis on ouvre une <b>pull request</b>, « demande d’intégration ». Les autres voient les lignes changées, discutent, puis acceptent ou non.</p>
 <h2>Public ou privé</h2>
-<p>Un dépôt <b>public</b> est visible par tout le monde, historique compris. Un dépôt <b>privé</b> est réservé aux personnes invitées. « Public » ne veut pas dire « libre de droits » : c’est la <b>licence</b> qui dit ce que les autres peuvent faire du code.</p>`,
+<p>Un dépôt <b>public</b> est visible par tout le monde, historique compris. Un dépôt <b>privé</b> est réservé aux personnes invitées. « Public » ne veut pas dire « libre de droits » : c’est la <b>licence</b> qui dit ce que les autres peuvent faire du code.</p>
+<h2>Le README</h2>
+<p>Le fichier <code>README.md</code> est la première page que voit un visiteur. Il dit à quoi sert le projet, comment le lancer et où trouver le reste. Écris-le pour quelqu’un qui ne connaît rien : dans six mois, ce sera peut-être toi.</p>`,
   ateliers: [{ id: 'pousser', type: 'terminal', systeme: 'linux', schema: true, titre: 'Un envoi refusé', consigne: '<p>Tu as un commit à envoyer. Essaie <code>git push</code> : il est refusé, car Léa a envoyé du travail entre-temps. Récupère-le, puis envoie le tien.</p>',
     indice: 'D’abord <code>git pull</code>, qui réunit les deux travaux, puis de nouveau <code>git push</code>.',
     git: { distant: true, commits: [{ message: 'Crée le projet', fichiers: { 'liste.txt': 'pain\n' } }], avance: { message: 'Léa ajoute ses idées', fichiers: { 'idees-lea.txt': 'gâteau\n' } } }, fichiers: { 'notes.txt': 'à relire\n' },

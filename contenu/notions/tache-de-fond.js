@@ -12,7 +12,13 @@ COURS.registre.notion({
 <p>Pour « tous les jours à 5 h », on confie plutôt la tâche au système : un <i>timer</i> ou <i>cron</i> sous Linux, le Planificateur de tâches sous Windows. Elle est lancée même si le programme principal est arrêté.</p>
 <h2>Trois bonnes habitudes</h2>
 <ul><li><b>De petites étapes.</b> Vérifier un produit à chaque passage, plutôt que mille d’un coup.</li><li><b>Pas deux en même temps.</b> Si la précédente n’est pas finie, on passe son tour. On utilise pour cela un <b>verrou</b>, comme le loquet d’une porte occupée.</li>
-<li><b>Laisser une trace.</b> Noter l’heure du dernier passage et les erreurs. Une tâche de fond qui s’arrête ne prévient personne.</li></ul>`,
+<li><b>Laisser une trace.</b> Noter l’heure du dernier passage et les erreurs. Une tâche de fond qui s’arrête ne prévient personne.</li></ul>
+<h2>Lire une ligne cron</h2>
+<p>Sous Linux, une ligne <b>cron</b> a cinq cases, puis la commande : minute, heure, jour du mois, mois, jour de la semaine. Une étoile veut dire « n’importe lequel ».</p>
+<pre>30 3 * * *      tous les jours à 3 h 30
+*/15 * * * *    toutes les 15 minutes
+0 9 * * 1       le lundi à 9 h</pre>
+<p>L’heure est celle du serveur, qui peut être réglé sur un autre fuseau que le tien.</p>`,
   ateliers: [{ id: 'verrou', type: 'javascript', titre: 'Ne pas travailler deux fois en même temps', consigne: '<p>Ajoute une condition au début de <code>passer</code> : si <code>occupe</code> est vrai, la fonction doit renvoyer <code>"je passe mon tour"</code>.</p>',
     indice: 'Au tout début de la fonction : <code>if (occupe) { return "je passe mon tour"; }</code>',
     depart: 'let occupe = false;\n\nfunction passer() {\n  occupe = true;\n  return "je travaille";\n}\n\nconst premier = passer();\nconst deuxieme = passer();\nconsole.log(premier, "/", deuxieme);', solution: 'let occupe = false;\n\nfunction passer() {\n  if (occupe) { return "je passe mon tour"; }\n  occupe = true;\n  return "je travaille";\n}\n\nconst premier = passer();\nconst deuxieme = passer();\nconsole.log(premier, "/", deuxieme);',

@@ -10,7 +10,11 @@ COURS.registre.notion({
 <p>La dernière étape est la plus oubliée. « Aucune erreur affichée » ne veut pas dire « ça marche » : ouvre le site et essaie.</p>
 <h2>Prévoir le retour</h2>
 <p>Avant de commencer, il faut savoir comment revenir à la version précédente. C’est le <b>retour en arrière</b>, en anglais <i>rollback</i>. Avec Git, l’ancienne version est toujours là.</p>
-<p>On rassemble souvent toutes ces étapes dans un script : elles sont alors faites dans le même ordre, sans oubli.</p>`,
+<p>On rassemble souvent toutes ces étapes dans un script : elles sont alors faites dans le même ordre, sans oubli.</p>
+<h2>Préparer à côté</h2>
+<p>Certains sites doivent être <b>fabriqués</b> avant d’être servis. Si on le fait à la place de l’ancien, une erreur coupe le site. On prépare donc la nouvelle version dans un autre dossier :</p>
+<ol><li>lancer les tests : au moindre échec, on s’arrête ;</li><li>fabriquer à côté, pendant que l’ancienne version continue ;</li><li>sauvegarder la base ;</li><li>échanger les deux dossiers et redémarrer ;</li><li>ouvrir le site comme un visiteur. S’il ne répond pas, remettre l’ancien tout seul.</li></ol>
+<p>Ainsi, dans la plupart des cas, un échec ne change rien pour les visiteurs.</p>`,
   ateliers: [{ id: 'correctif', type: 'terminal', systeme: 'linux', titre: 'Déployer un correctif', consigne: '<p>Le site est en panne à cause d’un mauvais réglage. La correction est prête dans le dépôt en ligne. Récupère-la, redémarre le service <code>site</code>, puis vérifie avec <code>curl http://localhost:3000</code>.</p>',
     indice: '<code>git pull</code>, puis <code>sudo systemctl restart site</code>, puis <code>curl http://localhost:3000</code>.',
     git: { distant: true, commits: [{ message: 'Change le port', fichiers: { 'reglages.txt': 'port = trois mille\n' } }], avance: { message: 'Corrige le port', fichiers: { 'reglages.txt': 'port = 3000\n' } } },

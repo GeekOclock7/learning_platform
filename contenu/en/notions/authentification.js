@@ -10,7 +10,9 @@ COURS.registre.notion({
 <h2>The check happens on the server</h2>
 <p>Hiding a button from visitors makes the page clearer, but it protects nothing. Anyone can send the request straight to the server, without going through the button. So it’s the <b>server</b> that must check, on every request.</p>
 <h2>A second proof</h2>
-<p>A password can be stolen. <b>Two-factor authentication</b> asks for a second proof, such as a code shown on your phone. Turn it on for your important accounts, starting with your email.</p>`,
+<p>A password can be stolen. <b>Two-factor authentication</b> asks for a second proof, such as a code shown on your phone. Turn it on for your important accounts, starting with your email.</p>
+<h2>Several barriers, few rights</h2>
+<p>Two principles come up everywhere. <b>Defense in depth</b>: you check at the site’s entrance <b>and</b> in every action, because one barrier can be forgotten. <b>Least privilege</b>: everyone gets only the rights they need. A stolen account then does less damage.</p>`,
   ateliers: [{ id: 'garde', type: 'javascript', titre: 'Write a gatekeeper', consigne: '<p>The page is reserved for administrators. <code>visitor</code> is <code>null</code> if the person isn’t logged in. Return <code>401</code> if they aren’t logged in, <code>403</code> if their <code>role</code> isn’t <code>"admin"</code>, and <code>200</code> otherwise.</p>',
     indice: 'Ask the questions in order: <code>if (visitor === null) { return 401; }</code>, then <code>if (visitor.role !== "admin") { return 403; }</code>.',
     depart: 'function check(visitor) {\n  return 200;\n}\n\nconsole.log(check(null));\nconsole.log(check({ name: "Lea", role: "member" }));\nconsole.log(check({ name: "Noah", role: "admin" }));', solution: 'function check(visitor) {\n  if (visitor === null) { return 401; }\n  if (visitor.role !== "admin") { return 403; }\n  return 200;\n}\n\nconsole.log(check(null));\nconsole.log(check({ name: "Lea", role: "member" }));\nconsole.log(check({ name: "Noah", role: "admin" }));',

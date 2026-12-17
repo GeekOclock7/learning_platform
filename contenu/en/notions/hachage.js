@@ -12,7 +12,9 @@ COURS.registre.notion({
 <h2>Slowing down thieves</h2>
 <p>A thief can compute the hash of millions of common passwords and compare. To prevent this, sites use methods that are deliberately <b>slow</b>, such as <b>bcrypt</b> or <b>Argon2</b>. They also add a <b>salt</b>, a bit of random text, different for each account: two people with the same password then have different hashes.</p>
 <h2>Another use</h2>
-<p>The hash of a file changes with the slightest change to its content. It is used to check that a download isn’t corrupted, or to recognize a version.</p>`,
+<p>The hash of a file changes with the slightest change to its content. It is used to check that a download isn’t corrupted, or to recognize a version.</p>
+<h2>Comparing without giving clues</h2>
+<p>An ordinary comparison stops at the first difference. By measuring the response time, an attacker could guess they’re getting closer. So you use a <b>constant-time</b> comparison, which takes just as long in every case. bcrypt and <b>scrypt</b>, another slow method included with Node.js, come with tools for this.</p>`,
   ateliers: [{ id: 'comparer', type: 'javascript', titre: 'Compare hashes', consigne: '<p>Here, <code>hash</code> is a tiny hash function <b>for practice</b>, far too weak for a real site. Fix <code>login</code>: it must compare the hash of what was typed with the stored hash.</p>',
     indice: 'Don’t compare <code>typed</code> directly: compare <code>hash(typed)</code> with <code>stored</code>.',
     depart: '// Practice hash, never use it for real\nfunction hash(text) {\n  let h = 7;\n  for (const c of text) { h = (h * 31 + c.charCodeAt(0)) % 1000003; }\n  return h;\n}\n\nconst stored = hash("sunshine42");\nconst login = (typed) => typed === stored;\n\nconsole.log(stored);\nconsole.log(login("sunshine42"), login("sunshine43"));', solution: 'function hash(text) {\n  let h = 7;\n  for (const c of text) { h = (h * 31 + c.charCodeAt(0)) % 1000003; }\n  return h;\n}\n\nconst stored = hash("sunshine42");\nconst login = (typed) => hash(typed) === stored;\n\nconsole.log(stored);\nconsole.log(login("sunshine42"), login("sunshine43"));',

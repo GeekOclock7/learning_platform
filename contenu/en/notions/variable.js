@@ -18,7 +18,9 @@ score = score + 5;</pre>
 <p>Text goes in quotation marks, a number doesn’t:</p>
 <pre>const firstName = "Emma";
 const age = 30;</pre>
-<p>This changes the meaning of <code>+</code>: <code>2 + 3</code> gives <code>5</code>, but <code>"2" + "3"</code> sticks the two texts together and gives <code>"23"</code>.</p>`,
+<p>This changes the meaning of <code>+</code>: <code>2 + 3</code> gives <code>5</code>, but <code>"2" + "3"</code> sticks the two texts together and gives <code>"23"</code>.</p>
+<h2>A surprise with decimal numbers</h2>
+<p><code>0.1 + 0.2</code> gives <code>0.30000000000000004</code>. Computers count with 0s and 1s, and some numbers don’t come out even, like one third for us. For money, count in cents instead, with whole numbers. <code>Math.round(7.6)</code> gives <code>8</code>: <code>Math</code> is JavaScript’s toolbox for calculations.</p>`,
   ateliers: [{
     id: 'panier', type: 'javascript', titre: 'Calculate a total',
     consigne: '<p>Bread costs 2 dollars and cheese costs 6 dollars. Complete the line so that <code>total</code> holds their sum, using the two variables.</p>',

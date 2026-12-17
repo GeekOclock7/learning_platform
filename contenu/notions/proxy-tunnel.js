@@ -7,9 +7,10 @@ COURS.registre.notion({
 <h2>Ouvrir un port</h2>
 <p>On peut demander à la box de laisser entrer les visites vers une machine. C’est simple, mais l’adresse de la maison devient visible et la machine reçoit directement toutes les attaques.</p>
 <h2>Passer par un intermédiaire</h2>
-<p>Un <b>proxy</b> est un intermédiaire. Placé devant un site, on l’appelle <i>reverse proxy</i>. Les visiteurs parlent au proxy, qui transmet au site et rapporte la réponse.</p>
+<p>Un <b>proxy</b> est un intermédiaire. Placé devant un site, on l’appelle <b>proxy inverse</b>, <i>reverse proxy</i> en anglais. Les visiteurs parlent au proxy, qui transmet au site et rapporte la réponse.</p>
 <div class="analogie"><p>Dans un hôtel, tu demandes la personne de la chambre 12 à la réception. La réception l’appelle et te répond. Tu ne sais pas où est la chambre, et les importuns restent à l’accueil.</p></div>
 <p>Il peut aussi garder des copies des fichiers souvent demandés, filtrer les attaques et s’occuper de HTTPS.</p>
+<p>Pour le site, toutes les visites semblent alors venir du proxy. Celui-ci ajoute donc l’adresse du visiteur dans un en-tête, souvent nommé <code>X-Forwarded-For</code>. Le site ne doit le croire que s’il est vraiment derrière ce proxy : sinon, n’importe qui pourrait l’écrire.</p>
 <h2>Le tunnel</h2>
 <p>Reste la box, qui bloque les entrées. L’astuce : c’est la machine de la maison qui <b>appelle</b> l’intermédiaire et garde la ligne ouverte. Comme l’appel part de l’intérieur, la box l’accepte. Les visites passent ensuite par cette ligne : c’est un <b>tunnel</b>. Cloudflare propose ce service.</p>
 <pre>Visiteur → intermédiaire ⇄ tunnel ⇄ machine à la maison</pre>

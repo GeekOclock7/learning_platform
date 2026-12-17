@@ -12,7 +12,13 @@ COURS.registre.notion({
 <table><tr><th>Nom</th><th>Rôle</th></tr><tr><td><code>package.json</code></td><td>la liste des bibliothèques voulues</td></tr><tr><td><code>package-lock.json</code></td><td>les versions exactes installées</td></tr><tr><td><code>node_modules</code></td><td>le dossier où elles sont téléchargées</td></tr></table>
 <p>Pour refaire la même installation sur une autre machine, on utilise <code>npm ci</code> : il reprend exactement les versions notées.</p>
 <h2>Lire une version</h2>
-<p>Dans <code>4.2.1</code>, le premier nombre change quand la bibliothèque n’est plus compatible avec ton ancien code, le deuxième pour une nouveauté, le troisième pour une correction. Le signe <code>^</code> dans <code>^4.2.1</code> accepte les versions compatibles plus récentes.</p>`,
+<p>Dans <code>4.2.1</code>, le premier nombre change quand la bibliothèque n’est plus compatible avec ton ancien code, le deuxième pour une nouveauté, le troisième pour une correction. Le signe <code>^</code> dans <code>^4.2.1</code> accepte les versions compatibles plus récentes.</p>
+<h2>Des raccourcis de commandes</h2>
+<p>Le fichier <code>package.json</code> peut aussi donner un nom à une commande :</p>
+<pre>"scripts": { "demarrer": "node serveur.js", "test": "node --test" }</pre>
+<p><code>npm run demarrer</code> lance alors la première. <code>npm test</code> est un raccourci pour le script nommé <code>test</code>.</p>
+<h2>Déjà fourni avec Node.js</h2>
+<p>Avant d’ajouter une bibliothèque, regarde si Node.js n’a pas déjà ce qu’il faut. Son nom commence par <code>node:</code>, comme <code>node:fs</code> pour les fichiers, <code>node:test</code> pour les tests ou <code>node:sqlite</code> pour une base de données, que tu verras plus loin. Moins de bibliothèques, c’est moins de mises à jour à suivre.</p>`,
   ateliers: [],
   pieges: String.raw`<ul><li><b>Enregistrer <code>node_modules</code> avec le projet.</b> Ce dossier est énorme, et <code>npm ci</code> le recrée.</li>
 <li><b>Installer sans regarder.</b> Une bibliothèque exécute du code chez toi. Vérifie l’orthographe de son nom et qu’elle est connue et entretenue.</li></ul>`,

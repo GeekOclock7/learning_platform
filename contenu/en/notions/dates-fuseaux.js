@@ -14,7 +14,12 @@ const yesterday = now - ONE_DAY;</pre>
 <pre>new Date().toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" })</pre>
 <p>This line gives today’s date in California, written the American way.</p>
 <h2>The good habit</h2>
-<ul><li><b>Store</b> dates in UTC or in milliseconds;</li><li><b>display</b> them in the reader’s time zone;</li><li>for sorting, write the year first: <code>2026-03-09</code> sorts well, <code>03/09/2026</code> doesn’t.</li></ul>`,
+<ul><li><b>Store</b> dates in UTC or in milliseconds;</li><li><b>display</b> them in the reader’s time zone;</li><li>for sorting, write the year first: <code>2026-03-09</code> sorts well, <code>03/09/2026</code> doesn’t.</li></ul>
+<h2>A date that doesn’t exist</h2>
+<p>The form <code>2026-03-09</code> comes from a standard, <b>ISO 8601</b>. A <code>Z</code> at the end, as in <code>2026-03-09T14:00:00Z</code>, means UTC.</p>
+<p>A well-written date can be impossible, like February 31. JavaScript doesn’t always refuse it: it slides to March 3. To spot this, you recreate the date, then compare:</p>
+<pre>const d = new Date("2026-02-31T12:00:00Z");
+d.toISOString().slice(0, 10)   // "2026-03-03", different: date refused</pre>`,
   ateliers: [
     { id: 'recent', type: 'javascript', titre: 'Less than seven days', consigne: '<p><code>isRecent</code> must say whether a date is <b>less than 7 days old</b>. Both values are in milliseconds.</p>', indice: 'The elapsed time is <code>now - date</code>. Compare it to <code>7 * ONE_DAY</code>.', depart: 'const ONE_DAY = 24 * 60 * 60 * 1000;\n\nfunction isRecent(date, now) {\n  return true;\n}\n\nconsole.log(isRecent(Date.now() - 2 * ONE_DAY, Date.now()));', solution: 'const ONE_DAY = 24 * 60 * 60 * 1000;\n\nfunction isRecent(date, now) {\n  return now - date < 7 * ONE_DAY;\n}\n\nconsole.log(isRecent(Date.now() - 2 * ONE_DAY, Date.now()));', attendu: { tests: [{ expression: 'isRecent(0, 2 * 24 * 60 * 60 * 1000)', vaut: true, message: 'A date from 2 days ago is recent.' }, { expression: 'isRecent(0, 10 * 24 * 60 * 60 * 1000)', vaut: false, message: 'A date from 10 days ago is not recent.' }] } }
   ],

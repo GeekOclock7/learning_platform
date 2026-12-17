@@ -13,7 +13,12 @@ fruits.length    // 3</pre>
 <h2>Common actions</h2>
 <table><tr><th>You write</th><th>Effect</th></tr><tr><td><code>fruits.push("strawberry")</code></td><td>adds to the end</td></tr><tr><td><code>fruits.includes("kiwi")</code></td><td>answers <code>true</code> if the value is in it</td></tr>
 <tr><td><code>prices.filter(p =&gt; p &lt; 10)</code></td><td>gives a new list, with only what meets the condition</td></tr><tr><td><code>prices.map(p =&gt; p * 2)</code></td><td>gives a new list, where every value is transformed</td></tr><tr><td><code>prices.find(p =&gt; p &lt; 10)</code></td><td>gives only the first value that fits, or <code>undefined</code> if there is none</td></tr></table>
-<p><code>filter</code> and <code>map</code> receive a small <a href="#/notion/fonction">function</a>, applied to each element. <code>p =&gt; p &lt; 10</code> reads: “for each price <code>p</code>, is it less than 10?”</p>`,
+<p><code>filter</code> and <code>map</code> receive a small <a href="#/notion/fonction">function</a>, applied to each element. <code>p =&gt; p &lt; 10</code> reads: “for each price <code>p</code>, is it less than 10?”</p>
+<h2>Reducing a list to one value</h2>
+<pre>const grades = [8, 7, 9];
+const total = grades.reduce((sum, n) =&gt; sum + n, 0);   // 24
+const average = total / grades.length;                  // 8</pre>
+<p><code>reduce</code> goes through the list while keeping a running result. Here, <code>sum</code> starts at <code>0</code>, then each grade is added to it.</p>`,
   ateliers: [
     { id: 'indice', type: 'javascript', titre: 'Pick the right element', consigne: '<p>Display <code>Wednesday</code> by fetching it from the list.</p>', indice: 'You count from 0: Monday is 0, Tuesday 1, Wednesday 2.',
       depart: 'const days = ["Monday", "Tuesday", "Wednesday", "Thursday"];\nconsole.log(days[3]);', solution: 'const days = ["Monday", "Tuesday", "Wednesday", "Thursday"];\nconsole.log(days[2]);', attendu: { sortie: 'Wednesday' } },

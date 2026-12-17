@@ -18,7 +18,9 @@ COURS.registre.notion({
 <h2>The space around</h2>
 <p>Every element is a box. <code>padding</code> is the space <b>inside</b>, between the content and the edge. <code>margin</code> is the space <b>outside</b>, between the box and its neighbors. They’re often counted in <b>pixels</b> (<code>px</code>), tiny dots of the screen.</p>
 <h2>Where do you write it?</h2>
-<p>CSS goes in a separate file, or in the page between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code>. The concept <a href="#/notion/css-adaptable">Adapting to the screen and the theme</a> shows how to adjust it for a phone.</p>`,
+<p>CSS goes in a separate file, or in the page between <code>&lt;style&gt;</code> and <code>&lt;/style&gt;</code>. The concept <a href="#/notion/css-adaptable">Adapting to the screen and the theme</a> shows how to adjust it for a phone.</p>
+<h2>Ready-made classes</h2>
+<p>A tool like <b>Tailwind</b> provides hundreds of small classes: <code>text-sm</code> for small text, <code>rounded</code> for rounded corners. You build the look right in the HTML. It’s fast, but you have to learn their names, and knowing CSS still helps you understand what they do.</p>`,
   ateliers: [{ id: 'alerte', type: 'page', titre: 'Dress up a message', consigne: '<p>Give the message with the class <code>alert</code> <b>red</b> text (<code>red</code>) and <b>20px</b> of inner space. The other paragraph must not change.</p>',
     indice: 'Add a rule that starts with a dot: <code>.alert { color: red; padding: 20px; }</code>',
     depart: '<style>\n  p { color: black; }\n</style>\n\n<p class="alert">Only 2 seats left!</p>\n<p>The concert starts at 8 pm.</p>', solution: '<style>\n  p { color: black; }\n  .alert { color: red; padding: 20px; }\n</style>\n\n<p class="alert">Only 2 seats left!</p>\n<p>The concert starts at 8 pm.</p>',

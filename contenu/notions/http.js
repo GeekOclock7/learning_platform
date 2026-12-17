@@ -18,7 +18,9 @@ COURS.registre.notion({
 <tr><td>4…</td><td>la demande pose problème</td><td><code>403</code> : interdit ; <code>404</code> : introuvable</td></tr>
 <tr><td>5…</td><td>le serveur a un problème</td><td><code>500</code> : erreur dans le programme</td></tr></table>
 <h2>Le S de HTTPS</h2>
-<p>Avec HTTP seul, les messages passent en clair : une personne placée sur le trajet pourrait les lire. <b>HTTPS</b> les <b>chiffre</b>, c’est-à-dire les rend illisibles pour tous, sauf pour toi et le serveur. C’est comme passer d’une carte postale à une enveloppe fermée.</p>`,
+<p>Avec HTTP seul, les messages passent en clair : une personne placée sur le trajet pourrait les lire. <b>HTTPS</b> les <b>chiffre</b>, c’est-à-dire les rend illisibles pour tous, sauf pour toi et le serveur. C’est comme passer d’une carte postale à une enveloppe fermée.</p>
+<h2>D’autres codes utiles</h2>
+<ul><li><code>302</code> ou <code>307</code> : la page est ailleurs <b>pour l’instant</b> ; <code>301</code> ou <code>308</code>, pour toujours ;</li><li><code>401</code> : « je ne sais pas qui tu es » ; <code>403</code> : « je sais, mais tu n’as pas le droit » ;</li><li><code>429</code> : trop de demandes en peu de temps ;</li><li><code>503</code> : le service est arrêté ou débordé pour le moment.</li></ul>`,
   ateliers: [{
     id: 'journal', type: 'terminal', systeme: 'linux', titre: 'Trouver la page cassée',
     consigne: '<p>Des visiteurs voient une erreur du serveur. Dans <code>visites.txt</code>, affiche seulement les lignes avec le code <code>500</code>.</p>',

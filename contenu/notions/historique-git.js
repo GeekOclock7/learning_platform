@@ -13,7 +13,11 @@ a3f9c21 Corrige le prix
 <table><tr><th>Situation</th><th>Commande</th></tr><tr><td>J’ai abîmé un fichier, pas encore enregistré</td><td><code>git restore fichier</code></td></tr><tr><td>J’ai préparé un fichier par erreur</td><td><code>git restore --staged fichier</code></td></tr><tr><td>Le commit est fait, et il était mauvais</td><td><code>git revert --no-edit identifiant</code></td></tr></table>
 <p><code>git revert</code> n’efface rien : il crée un <b>nouveau</b> commit, qui fait l’inverse. L’histoire reste complète et honnête. <code>--no-edit</code> garde le message proposé.</p>
 <div class="note"><p>Sans <code>--no-edit</code>, ou si tu oublies <code>-m</code> dans un commit, un vrai Git ouvre un éditeur de texte. Si tu te retrouves dans <b>Vim</b>, un éditeur sans bouton, tape <code>:wq</code> puis Entrée pour enregistrer et sortir.</p></div>
-<div class="analogie"><p>Dans un livre de comptes, on n’arrache pas une page. On ajoute une ligne qui corrige l’erreur.</p></div>`,
+<div class="analogie"><p>Dans un livre de comptes, on n’arrache pas une page. On ajoute une ligne qui corrige l’erreur.</p></div>
+<h2>Lire une différence</h2>
+<pre>- const LIMITE = 5;
++ const LIMITE = 10;</pre>
+<p>Une ligne qui commence par <code>-</code> a été retirée, une ligne qui commence par <code>+</code> a été ajoutée. Git n’écrit pas « modifié » : il montre l’ancienne ligne, puis la nouvelle. Relire ces lignes avant d’accepter un changement évite beaucoup d’erreurs.</p>`,
   ateliers: [
     { id: 'restaurer', type: 'terminal', systeme: 'linux', titre: 'Réparer un fichier abîmé', consigne: '<p><code>menu.txt</code> a été écrasé par erreur, mais pas encore enregistré. Regarde la différence avec <code>git diff</code>, puis remets le fichier comme avant.</p>',
       indice: 'La commande est <code>git restore menu.txt</code>.', git: { commits: [{ message: 'Ajoute le menu', fichiers: { 'menu.txt': 'Soupe\nTarte\n' } }] }, fichiers: { 'menu.txt': 'oups\n' },

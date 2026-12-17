@@ -17,7 +17,9 @@ git push -u origin main</pre>
 <h2>Proposing a change</h2>
 <p>On a shared project, you don’t modify <code>main</code> directly. You push a branch, then open a <b>pull request</b>, a request to merge your changes. Others see the changed lines, discuss them, then accept or not.</p>
 <h2>Public or private</h2>
-<p>A <b>public</b> repository is visible to everyone, history included. A <b>private</b> repository is reserved for invited people. “Public” doesn’t mean “free to use”: it’s the <b>license</b> that says what others may do with the code.</p>`,
+<p>A <b>public</b> repository is visible to everyone, history included. A <b>private</b> repository is reserved for invited people. “Public” doesn’t mean “free to use”: it’s the <b>license</b> that says what others may do with the code.</p>
+<h2>The README</h2>
+<p>The <code>README.md</code> file is the first page a visitor sees. It says what the project is for, how to run it and where to find the rest. Write it for someone who knows nothing about it: in six months, that may be you.</p>`,
   ateliers: [{ id: 'pousser', type: 'terminal', systeme: 'linux', schema: true, titre: 'A refused push', consigne: '<p>You have a commit to push. Try <code>git push</code>: it is refused, because Lea pushed work in the meantime. Get that work, then push yours.</p>',
     indice: 'First <code>git pull</code>, which brings the two pieces of work together, then <code>git push</code> again.',
     git: { distant: true, commits: [{ message: 'Create the project', fichiers: { 'list.txt': 'bread\n' } }], avance: { message: 'Lea adds her ideas', fichiers: { 'lea-ideas.txt': 'cake\n' } } }, fichiers: { 'notes.txt': 'to review\n' },

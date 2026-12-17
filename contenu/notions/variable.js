@@ -18,7 +18,9 @@ score = score + 5;</pre>
 <p>Un texte se met entre guillemets, un nombre non :</p>
 <pre>const prenom = "Léa";
 const age = 30;</pre>
-<p>Cela change le sens de <code>+</code> : <code>2 + 3</code> donne <code>5</code>, mais <code>"2" + "3"</code> colle les deux textes et donne <code>"23"</code>.</p>`,
+<p>Cela change le sens de <code>+</code> : <code>2 + 3</code> donne <code>5</code>, mais <code>"2" + "3"</code> colle les deux textes et donne <code>"23"</code>.</p>
+<h2>Une surprise avec les nombres à virgule</h2>
+<p><code>0.1 + 0.2</code> donne <code>0.30000000000000004</code>. L’ordinateur compte avec des 0 et des 1, et certains nombres n’y tombent pas juste, comme un tiers chez nous. Pour de l’argent, compte plutôt en centimes, avec des nombres entiers. <code>Math.round(7.6)</code> donne <code>8</code> : <code>Math</code> est la boîte à outils de JavaScript pour les calculs.</p>`,
   ateliers: [{
     id: 'panier', type: 'javascript', titre: 'Calculer un total',
     consigne: '<p>Le pain coûte 2 euros et le fromage 6 euros. Complète la ligne pour que <code>total</code> contienne leur somme, en utilisant les deux variables.</p>',

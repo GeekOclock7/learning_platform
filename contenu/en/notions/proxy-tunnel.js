@@ -10,6 +10,7 @@ COURS.registre.notion({
 <p>A <b>proxy</b> is an intermediary. Placed in front of a site, it’s called a <i>reverse proxy</i>. Visitors talk to the proxy, which passes the request to the site and brings back the response.</p>
 <div class="analogie"><p>In a hotel, you ask the front desk for the person in room 12. The desk calls them and answers you. You don’t know where the room is, and troublemakers stay at the lobby.</p></div>
 <p>It can also keep copies of frequently requested files, filter attacks, and handle HTTPS.</p>
+<p>To the site, every visit then seems to come from the proxy. So the proxy adds the visitor’s address in a header, often named <code>X-Forwarded-For</code>. The site must only trust it if it really is behind that proxy: otherwise, anyone could write it.</p>
 <h2>The tunnel</h2>
 <p>That leaves the router, which blocks incoming connections. The trick: the machine at home <b>calls</b> the intermediary and keeps the line open. Since the call starts from the inside, the router accepts it. Visits then travel over this line: that’s a <b>tunnel</b>. Cloudflare offers this service.</p>
 <pre>Visitor → intermediary ⇄ tunnel ⇄ machine at home</pre>

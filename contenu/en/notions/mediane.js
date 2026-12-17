@@ -10,7 +10,9 @@ COURS.registre.notion({
 <h2>Calculating it</h2>
 <ol><li>Sort the numbers.</li><li>If there’s an odd number of them, take the one in the middle.</li><li>If there’s an even number of them, take the average of the two in the middle. For 10, 12, 14, 20, that’s 13.</li></ol>
 <h2>Outliers</h2>
-<p>A value very far from the others is called an <b>outlier</b>. It can come from a typing mistake, or be true but exceptional. Before setting it aside, always ask where it comes from.</p>`,
+<p>A value very far from the others is called an <b>outlier</b>. It can come from a typing mistake, or be true but exceptional. Before setting it aside, always ask where it comes from.</p>
+<h2>When not everything counts the same</h2>
+<p>A <b>weighted average</b> gives some values more importance. An exam counts triple, homework counts once: with 9 on the exam and 5 on the homework, you calculate <code>(9 × 3 + 5 × 1) / (3 + 1)</code>, which is 8. These multipliers are the <b>weights</b>.</p>`,
   ateliers: [{ id: 'calcul', type: 'javascript', titre: 'Find the middle value', consigne: '<p>The list is already sorted and contains 5 prices. Display the one in the middle. In JavaScript, <b>you count from 0</b>: the first price is <code>prices[0]</code>, the second <code>prices[1]</code>.</p>',
     indice: 'Count on your fingers: positions 0, 1, 2, 3, 4. The middle one is 2.',
     depart: 'const prices = [8, 9, 11, 12, 90];\nconsole.log(prices[0]);', solution: 'const prices = [8, 9, 11, 12, 90];\nconsole.log(prices[2]);', attendu: { sortie: '11' }, bravo: 'The average would be 26: the price of 90 skews it, but not the median.' }],

@@ -14,7 +14,10 @@ COURS.registre.notion({
 <h2>Warning without wearing people out</h2>
 <ul><li>An alert should call for <b>action</b>. Otherwise, it’s just information;</li><li>don’t repeat the same one every minute: once an hour, or once a day, is enough;</li><li>watch the <b>results</b> too: “zero items found” can hide a failure.</li></ul>
 <h2>Really checking</h2>
-<p>“The service is running” doesn’t mean “the site works”. A good check acts like a visitor: it opens the page and verifies what it receives.</p>`,
+<p>“The service is running” doesn’t mean “the site works”. A good check acts like a visitor: it opens the page and verifies what it receives.</p>
+<h2>Looking from outside</h2>
+<p>If the server turns off, it can’t warn anyone. So <b>another</b> machine opens the page regularly, like a visitor:</p>
+<ol><li>an isolated failure happens: wait for a second one in a row before alerting;</li><li>check your own connection first: the failure may be on that side;</li><li>when the site is back, a message gives the <b>duration</b> of the outage.</li></ol>`,
   ateliers: [
     { id: 'retard', type: 'javascript', titre: 'Spot the silence', consigne: '<p><code>findLate</code> receives tasks and the current hour. It must return the <b>names</b> of those whose last success is <b>more than 48 hours</b> old.</p>', indice: '<code>tasks.filter(t =&gt; now - t.success &gt; 48).map(t =&gt; t.name)</code>', depart: 'const tasks = [\n  { name: "backup", success: 20 },\n  { name: "cleanup", success: 95 }\n];\n\nfunction findLate(tasks, now) {\n  return [];\n}\n\nconsole.log(findLate(tasks, 100));', solution: 'const tasks = [\n  { name: "backup", success: 20 },\n  { name: "cleanup", success: 95 }\n];\n\nfunction findLate(tasks, now) {\n  return tasks.filter(t => now - t.success > 48).map(t => t.name);\n}\n\nconsole.log(findLate(tasks, 100));', attendu: { tests: [{ expression: 'findLate(tasks, 100).join()', vaut: 'backup', message: 'At hour 100, only the backup is late.' }, { expression: 'findLate(tasks, 60).length', vaut: 0, message: 'At hour 60, no task is late.' }] } }
   ],

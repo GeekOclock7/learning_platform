@@ -12,7 +12,7 @@ if (discount(200) !== 180) throw new Error("discount(200) is wrong");
 if (discount(50) !== 50) throw new Error("discount(50) is wrong");</pre>
 <div class="analogie"><p>Before takeoff, a pilot always goes through the same checklist. They don’t say “it worked yesterday”.</p></div>
 <h2>What should you test?</h2>
-<ul><li>An <b>ordinary</b> case;</li><li>the <b>edge cases</b>: zero, an empty list, the exact threshold (here 100);</li><li>an <b>old mistake</b>, so it doesn’t come back.</li></ul>
+<ul><li>An <b>ordinary</b> case;</li><li>the <b>edge cases</b>: zero, an empty list, the exact threshold (here 100);</li><li>an <b>old mistake</b>, so it doesn’t come back. This is called a <b>regression test</b>.</li></ul>
 <h2>Functions that are easy to test</h2>
 <p>A <b>pure</b> function always gives the same result for the same values, and touches neither the network nor files. You can test it in one line. Hence a good tip: keep <b>calculations</b> separate from the rest.</p>
 <h2>Three levels of checking</h2>

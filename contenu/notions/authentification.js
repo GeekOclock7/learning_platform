@@ -10,7 +10,9 @@ COURS.registre.notion({
 <h2>Le contrôle se fait sur le serveur</h2>
 <p>Cacher un bouton aux visiteurs rend la page plus claire, mais ne protège rien. N’importe qui peut envoyer la demande directement au serveur, sans passer par le bouton. C’est donc le <b>serveur</b> qui doit vérifier, à chaque demande.</p>
 <h2>Une deuxième preuve</h2>
-<p>Un mot de passe peut être volé. La <b>double authentification</b> demande une deuxième preuve, comme un code affiché sur ton téléphone. Active-la sur tes comptes importants, en commençant par ta messagerie.</p>`,
+<p>Un mot de passe peut être volé. La <b>double authentification</b> demande une deuxième preuve, comme un code affiché sur ton téléphone. Active-la sur tes comptes importants, en commençant par ta messagerie.</p>
+<h2>Plusieurs barrières, peu de droits</h2>
+<p>Deux principes reviennent partout. La <b>défense en profondeur</b> : on vérifie à l’entrée du site <b>et</b> dans chaque action, car une barrière peut être oubliée. Le <b>moindre privilège</b> : chacun reçoit seulement les droits nécessaires. Un compte volé fait alors moins de dégâts.</p>`,
   ateliers: [{ id: 'garde', type: 'javascript', titre: 'Écrire un gardien', consigne: '<p>La page est réservée aux administrateurs. <code>visiteur</code> vaut <code>null</code> si la personne n’est pas connectée. Renvoie <code>401</code> si elle n’est pas connectée, <code>403</code> si son <code>role</code> n’est pas <code>"admin"</code>, et <code>200</code> sinon.</p>',
     indice: 'Pose les questions dans l’ordre : <code>if (visiteur === null) { return 401; }</code>, puis <code>if (visiteur.role !== "admin") { return 403; }</code>.',
     depart: 'function controler(visiteur) {\n  return 200;\n}\n\nconsole.log(controler(null));\nconsole.log(controler({ nom: "Léa", role: "membre" }));\nconsole.log(controler({ nom: "Noé", role: "admin" }));', solution: 'function controler(visiteur) {\n  if (visiteur === null) { return 401; }\n  if (visiteur.role !== "admin") { return 403; }\n  return 200;\n}\n\nconsole.log(controler(null));\nconsole.log(controler({ nom: "Léa", role: "membre" }));\nconsole.log(controler({ nom: "Noé", role: "admin" }));',

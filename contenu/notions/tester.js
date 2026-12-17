@@ -12,7 +12,7 @@ if (remise(200) !== 180) throw new Error("remise(200) est faux");
 if (remise(50) !== 50) throw new Error("remise(50) est faux");</pre>
 <div class="analogie"><p>Avant un départ, le pilote suit toujours la même liste de contrôles. Il ne se dit pas « hier, ça marchait ».</p></div>
 <h2>Que tester ?</h2>
-<ul><li>Un cas <b>ordinaire</b> ;</li><li>les <b>cas limites</b> : zéro, une liste vide, la valeur exacte du seuil (ici 100) ;</li><li>une <b>ancienne erreur</b>, pour qu’elle ne revienne pas.</li></ul>
+<ul><li>Un cas <b>ordinaire</b> ;</li><li>les <b>cas limites</b> : zéro, une liste vide, la valeur exacte du seuil (ici 100) ;</li><li>une <b>ancienne erreur</b>, pour qu’elle ne revienne pas. On parle de test de <b>non-régression</b>.</li></ul>
 <h2>Des fonctions faciles à tester</h2>
 <p>Une fonction <b>pure</b> donne toujours le même résultat pour les mêmes valeurs, et ne touche ni au réseau ni aux fichiers. Elle se teste en une ligne. D’où un bon conseil : sépare les <b>calculs</b> du reste.</p>
 <h2>Trois niveaux de vérification</h2>

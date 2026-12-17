@@ -10,7 +10,11 @@ COURS.registre.notion({
 <p>The last step is the most often forgotten. “No error displayed” doesn’t mean “it works”: open the site and try it.</p>
 <h2>Plan the way back</h2>
 <p>Before you start, you need to know how to return to the previous version. This is called a <b>rollback</b>. With Git, the old version is always there.</p>
-<p>These steps are often gathered in a script: they are then done in the same order, with nothing forgotten.</p>`,
+<p>These steps are often gathered in a script: they are then done in the same order, with nothing forgotten.</p>
+<h2>Preparing on the side</h2>
+<p>Some sites must be <b>built</b> before they can be served. If you build in place of the old one, an error takes the site down. So you prepare the new version in another folder:</p>
+<ol><li>run the tests: at the first failure, stop;</li><li>build on the side while the old version keeps running;</li><li>back up the database;</li><li>swap the two folders and restart;</li><li>open the site like a visitor. If it doesn’t respond, put the old one back automatically.</li></ol>
+<p>That way, in most cases, a failure changes nothing for visitors.</p>`,
   ateliers: [{ id: 'correctif', type: 'terminal', systeme: 'linux', titre: 'Deploy a fix', consigne: '<p>The site is down because of a bad setting. The fix is ready in the online repository. Get it, restart the <code>site</code> service, then check with <code>curl http://localhost:3000</code>.</p>',
     indice: '<code>git pull</code>, then <code>sudo systemctl restart site</code>, then <code>curl http://localhost:3000</code>.',
     git: { distant: true, commits: [{ message: 'Change the port', fichiers: { 'settings.txt': 'port = three thousand\n' } }], avance: { message: 'Fix the port', fichiers: { 'settings.txt': 'port = 3000\n' } } },
