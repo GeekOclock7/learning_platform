@@ -3,7 +3,7 @@
  * puis joue chaque exercice avec sa solution et répond à chaque question. Essaie aussi le bouton de langue :
  * même page gardée, progression conservée, choix retenu après rechargement, bouton utilisable sans stockage et à 375 px.
  * Captures dans .essai/ (dossier à supprimer ensuite). */
-import { spawn, execFileSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -12,8 +12,7 @@ const racine = path.join(import.meta.dirname, '..'), tmp = path.join(racine, '.e
 const dort = ms => new Promise(r => setTimeout(r, ms));
 // Profils neufs à chaque fois : d'anciennes réponses rendraient les boutons inactifs.
 ['Cours téléchargés é', 'profil', 'profil-firefox'].forEach(d => fs.rmSync(path.join(tmp, d), { recursive: true, force: true }));
-execFileSync('git', ['ls-files', '-co', '--exclude-standard', '-z'], { cwd: racine, encoding: 'utf8' }).split('\0').filter(Boolean)
-  .filter(f => fs.existsSync(path.join(racine, f))).forEach(f => fs.cpSync(path.join(racine, f), path.join(site, f)));
+['index.html', 'assets', 'contenu'].forEach(f => fs.cpSync(path.join(racine, f), path.join(site, f), { recursive: true }));
 const adresse = pathToFileURL(path.join(site, 'index.html')).href;
 
 const edgeCore = 'C:/Program Files (x86)/Microsoft/EdgeCore';
