@@ -1,13 +1,14 @@
 COURS.registre.chapitre({
   id: 'services', projet: 'site-notation', titre: 'Les services extérieurs',
   resume: 'Tu sauras utiliser cinq services sans dépendre d’aucun.',
-  notions: ['api', 'jeton-acces', 'cache', 'file-attente', 'gerer-erreurs'],
+  notions: ['api', 'jeton-acces', 'cache', 'file-attente', 'gerer-erreurs', 'plusieurs-langues'],
   exemples: {
     'api': { section: 'cinq-services', texte: 'ce que chacun apporte au site.' },
     'jeton-acces': { section: 'le-catalogue-de-jeux', texte: 'une clé échangée contre un laissez-passer temporaire.' },
     'cache': { section: 'ne-pas-redemander', texte: 'une recherche gardée quatorze jours.' },
     'file-attente': { section: 'le-catalogue-de-jeux', texte: 'des demandes espacées pour tout le site.' },
-    'gerer-erreurs': { section: 'quand-un-service-tombe', texte: 'un site qui marche même sans ses fournisseurs.' }
+    'gerer-erreurs': { section: 'quand-un-service-tombe', texte: 'un site qui marche même sans ses fournisseurs.' },
+    'plusieurs-langues': { section: 'ecrire-un-prix', texte: 'la même somme, écrite selon les habitudes de chaque langue.' }
   },
   html: String.raw`
 <h2>Cinq services</h2>
@@ -33,13 +34,21 @@ COURS.registre.chapitre({
 <tr><td>les prix</td><td>montre des liens vers les boutiques</td></tr>
 <tr><td>le correcteur installé sur le serveur</td><td>utilise sa version en ligne</td></tr></table>
 <h2>Respecter les textes des autres</h2>
-<p>Le correcteur tourne sur le serveur du site, et un texte ne lui est envoyé que si on clique sur « Vérifier ». Pour les prix, seul le titre du jeu part. Envoyer le moins possible est une bonne habitude, même avec un service de confiance.</p>`,
+<p>Le correcteur tourne sur le serveur du site, et un texte ne lui est envoyé que si on clique sur « Vérifier ». Pour les prix, seul le titre du jeu part. Envoyer le moins possible est une bonne habitude, même avec un service de confiance.</p>
+<h2>Écrire un prix</h2>
+<pre>try {
+  return new Intl.NumberFormat(lang === "fr" ? "fr-FR" : "en-GB", { style: "currency", currency }).format(amount);
+} catch {
+  return &#96;$&#123;amount} $&#123;currency}&#96;;
+}</pre><p><code>Intl.NumberFormat</code> écrit « 19,99 € » en français et « €19.99 » en anglais britannique. Si le service de prix renvoie un code de monnaie mal formé, comme « EURO » au lieu de « EUR », <code>Intl</code> lève une erreur : le <code>catch</code> affiche alors simplement le montant et le code, au lieu de casser la page.</p>`,
   ateliers: [
     { id: 'partager', type: 'javascript', titre: 'Une seule demande pour deux', consigne: '<p>Complète <code>chercher</code> : si la réponse est déjà dans <code>memoire</code>, renvoie-la. Sinon, appelle le service <b>une fois</b> et garde la réponse.</p>', indice: '<code>if (!(titre in memoire)) { memoire[titre] = service(titre); }</code> puis <code>return memoire[titre];</code>', depart: 'let appels = 0;\nconst service = (titre) => { appels++; return "Fiche de " + titre; };\nconst memoire = {};\n\nfunction chercher(titre) {\n  return service(titre);\n}\n\nchercher("Petit Phare");\nchercher("Petit Phare");\nconsole.log("Appels :", appels);', solution: 'let appels = 0;\nconst service = (titre) => { appels++; return "Fiche de " + titre; };\nconst memoire = {};\n\nfunction chercher(titre) {\n  if (!(titre in memoire)) { memoire[titre] = service(titre); }\n  return memoire[titre];\n}\n\nchercher("Petit Phare");\nchercher("Petit Phare");\nconsole.log("Appels :", appels);', attendu: { tests: [{ expression: 'appels', vaut: 1, message: 'Deux recherches identiques : un seul appel devrait partir.' }, { expression: 'chercher("Île perdue")', vaut: 'Fiche de Île perdue', message: 'Un autre jeu doit donner sa propre fiche.' }] } }
   ],
   questions: [
     { id: 'espacer', q: 'Le catalogue accepte quatre demandes par seconde. Que fait le site ?', choix: ['Il en envoie dix', 'Il les espace, pour tous les visiteurs ensemble', 'Il refuse les visiteurs'], bonne: 1, explication: 'La limite vaut pour tout le site, pas pour chaque personne.' },
     { id: 'meme', q: 'Deux personnes font la même recherche au même instant. Combien de demandes partent ?', choix: ['Une', 'Deux', 'Aucune'], bonne: 0, explication: 'La réponse est partagée.' },
-    { id: 'secours', q: 'Le site continue de marcher si le service des prix est en panne.', vf: true, explication: 'Il montre à la place des liens vers les boutiques.' }
+    { id: 'secours', q: 'Le site continue de marcher si le service des prix est en panne.', vf: true, explication: 'Il montre à la place des liens vers les boutiques.' },
+    { id: 'prix-catch', q: 'Que se passe-t-il avec un code de monnaie mal formé ?', choix: ['La page plante', 'Le montant et le code s’affichent tels quels', 'Le prix est caché'], bonne: 1, explication: 'Le <code>catch</code> rattrape l’erreur.' },
+    { id: 'prix-fr', q: 'Comment s’écrit 19,99 euros en français ?', choix: ['19,99 €', '€19.99', '19.99 EUR'], bonne: 0, explication: 'Virgule, puis symbole après.' }
   ]
 });

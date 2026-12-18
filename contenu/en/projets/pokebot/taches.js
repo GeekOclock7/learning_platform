@@ -1,13 +1,14 @@
 COURS.registre.chapitre({
   id: 'taches', projet: 'pokebot', titre: 'Spotting sales automatically',
   resume: 'You’ll learn how a listing becomes a recorded sale, without anyone clicking.',
-  notions: ['tache-de-fond', 'sql-trier', 'condition', 'surveillance', 'file-attente'],
+  notions: ['tache-de-fond', 'sql-trier', 'condition', 'surveillance', 'file-attente', 'scraping'],
   exemples: {
     'tache-de-fond': { section: 'many-small-actions', texte: 'a dozen tasks that move forward in small steps, day and night.' },
     'sql-trier': { section: 'choosing-the-next-listing', texte: 'always recheck the one that has been waiting the longest.' },
     condition: { section: 'doubting-before-recording', texte: 'a series of checks before accepting a sale.' },
     'surveillance': { section: 'the-watchdog', texte: 'a program that stops itself when nothing moves forward.' },
-    'file-attente': { section: 'choosing-the-next-listing', texte: 'who goes next among 100,000 listings.' }
+    'file-attente': { section: 'choosing-the-next-listing', texte: 'who goes next among 100,000 listings.' },
+    'scraping': { section: 'the-restock-radar', texte: 'reading a page’s text, and saying “unknown” rather than guessing.' }
   },
   html: String.raw`
 <h2>Many small actions</h2>
@@ -46,7 +47,18 @@ LIMIT 1</pre>
 <h2>The watchdog</h2>
 <p>If no eBay task succeeds for 15 minutes while there’s still budget left, the program decides it’s stuck and stops by itself. The system restarts it right away. This monitor is called a <i>watchdog</i>.</p>
 <h2>Measuring its own accuracy</h2>
-<p>Every night, PokéBot compares its market values with recent sales and notes the gap. Without this measurement, there’s no way to know whether a change improves the calculation or harms it.</p>`,
+<p>Every night, PokéBot compares its market values with recent sales and notes the gap. Without this measurement, there’s no way to know whether a change improves the calculation or harms it.</p>
+<h2>The restock radar</h2>
+<p>The radar watches store pages to spot a sealed product coming back in stock. It has no rule per store: it reads the page’s visible text and looks for common out-of-stock phrases.</p><pre>const RESTOCK_OUT_OF_STOCK_PHRASES = [
+  <span lang="fr">'rupture de stock', 'indisponible', 'actuellement indisponible', 'épuisé'</span>, …</pre><p>These are French phrases, because the stores are French. If the page looks like an anti-bot block, it answers “unknown”, never “in stock”: the page says nothing about the stock, and announcing a restock would be a false alert. It only reads and warns on Discord: no automatic purchase.</p>
+<h2>Tracking at a fixed time</h2>
+<p>The server only knows intervals. To run a card’s tracking “at 8 a.m.”, it checks <b>every minute</b> whether the current time is the one requested:</p><pre>setInterval(async () =&gt; {
+  const now = new Date();
+  const toRun = tracked.filter(item =&gt;
+    now.getHours() === item.hour &amp;&amp; now.getMinutes() === (item.minute ?? 0) &amp;&amp;
+    !(item.lastRun &amp;&amp; new Date(item.lastRun) &gt; new Date(now - 30 * 60000)));
+  …
+}, 60000);</pre><p><code>lastRun</code> keeps the same card from running twice in the same half hour. If the server is stopped at the planned time, the tracking isn’t caught up: the minute has passed.</p>`,
   ateliers: [{ id: 'refus', type: 'javascript', titre: 'Write the checks', consigne: '<p>Complete <code>refusalReason</code>. Return <code>"graded"</code> if <code>sale.graded</code> is true, <code>"language"</code> if <code>sale.language</code> isn’t <code>"fr"</code>, and <code>null</code> if all is well. (Simplified version.)</p>', indice: 'Two conditions, one after the other, then <code>return null;</code>. “Is not equal to” is written <code>!==</code>.',
     depart: 'function refusalReason(sale) {\n  return null;\n}\n\nconsole.log(refusalReason({ graded: true, language: "fr" }));\nconsole.log(refusalReason({ graded: false, language: "it" }));\nconsole.log(refusalReason({ graded: false, language: "fr" }));', solution: 'function refusalReason(sale) {\n  if (sale.graded) { return "graded"; }\n  if (sale.language !== "fr") { return "language"; }\n  return null;\n}\n\nconsole.log(refusalReason({ graded: true, language: "fr" }));\nconsole.log(refusalReason({ graded: false, language: "it" }));\nconsole.log(refusalReason({ graded: false, language: "fr" }));',
     attendu: { tests: [{ expression: 'refusalReason({ graded: true, language: "fr" })', vaut: 'graded', message: 'A graded card should be refused.' }, { expression: 'refusalReason({ graded: false, language: "it" })', vaut: 'language', message: 'An Italian card should be refused.' }, { expression: 'refusalReason({ graded: false, language: "fr" })', vaut: null, message: 'A correct sale should be accepted (null).' }] }, bravo: 'Returning a reason rather than just “no” lets you understand and fix things.' }],
@@ -56,6 +68,10 @@ LIMIT 1</pre>
     { id: 'mesure', q: 'What did measuring “disappeared” listings teach?', choix: ['That they were all sold', 'That many reappeared', 'That eBay was down'], bonne: 1, explication: 'Waiting for confirmation saves requests.' },
     { id: 'balayage', q: 'The number of listings in a set drops by half in an hour. What does PokéBot do?', choix: ['It records thousands of sales', 'It marks nothing: the drop is suspicious', 'It erases the set'], bonne: 1, explication: 'Such a drop probably comes from a problem with the service.' },
     { id: 'enchere', q: 'Why set aside an auction whose last known price is old?', choix: ['It is illegal', 'It is too expensive', 'Its real final price is unknown'], bonne: 2, explication: 'Auctions mostly rise at the end.' },
-    { id: 'reserve', q: 'A Vinted listing that can’t be bought may only be reserved.', vf: true, explication: 'Hence the 24-hour wait.' }
+    { id: 'reserve', q: 'A Vinted listing that can’t be bought may only be reserved.', vf: true, explication: 'Hence the 24-hour wait.' },
+    { id: 'radar-captcha', q: 'What does the radar answer on an anti-bot page?', choix: ['In stock', 'Unknown', 'Out of stock'], bonne: 1, explication: 'The page says nothing about the stock.' },
+    { id: 'radar-achat', q: 'The radar buys the product as soon as it’s back.', vf: false, explication: 'It reads and warns, that’s all.' },
+    { id: 'suivi-minute', q: 'How does a one-minute interval run a task “at 8 a.m.”?', choix: ['It compares the current time to the requested time every minute', 'It waits 8 hours', 'It asks Windows'], bonne: 0, explication: 'It’s an appointment checked minute by minute.' },
+    { id: 'suivi-lastrun', q: 'What is <code>lastRun</code> for?', choix: ['Counting sales', 'Catching up a missed time', 'Not running the same card twice in a row'], bonne: 2, explication: 'It notes the last run.' }
   ]
 });

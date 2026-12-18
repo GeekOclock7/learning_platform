@@ -44,14 +44,14 @@ WantedBy=multi-user.target</pre>
 <p>The site runs under an ordinary account, not as administrator. If it were hacked, the attacker wouldn’t immediately control the whole machine.</p>
 <h2>A well-run night</h2>
 <table><tr><th>Time</th><th>Task</th></tr><tr><td>4:30 a.m.</td><td>restart, to start again with clean memory</td></tr><tr><td>around 4:50 a.m.</td><td>database maintenance</td></tr><tr><td>5:30 a.m.</td><td>backup</td></tr></table>
-<p>The order matters: you back up a database that has just been cleaned, while nobody is using the site.</p>
+<p>The order matters: you back up a database that has just been cleaned, while nobody is using the site. On the PC, the 4:30 restart no longer exists.</p>
 <h2>A task at a set time</h2>
 <p>On Linux, a <b>timer</b> starts a service at a given time:</p><pre>[Timer]
 OnCalendar=*-*-* 04:30:00
 Persistent=false</pre><p>The stars mean “any year, any month, any day”. <code>Persistent=false</code>: if the machine was off at that time, it doesn’t make up for it later.</p>
 <h2>The limits</h2>
 <p>The Pi eventually froze. The suspects: a slow memory card and an underpowered power supply. When memory is full, Linux uses the disk instead: that’s the <b>swap</b>. On a memory card, it’s so slow that everything stops.</p>
-<p>So the project planned to move to a laptop: that’s the subject of the chapter <a href="#/projet/pokebot/migration">Changing machines</a>.</p>
+<p>So the site moved to a laptop on December 17, 2026: that’s the subject of the chapter <a href="#/projet/pokebot/migration">Changing machines</a>.</p>
 <h2>Three safety nets</h2>
 <ol><li>A log kept after a restart.</li><li>A memory cap for the service.</li><li>A <b>hardware watchdog</b>: a chip waits for a sign of life every 15 seconds. Without an answer, it restarts the machine.</li></ol><p>The third wasn’t always enough. One day, the Pi had to be unplugged by hand. A protection must be tested for real, not just in its settings.</p>
 <h2>Power, the quiet culprit</h2>

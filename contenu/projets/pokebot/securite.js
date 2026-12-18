@@ -17,8 +17,6 @@ COURS.registre.chapitre({
 <p>La table des comptes a une colonne <code>password_hash</code>. Elle contient une empreinte, calculée avec <code>bcrypt</code> :</p>
 <pre>const hash = await bcrypt.hash(motDePasse, 10);</pre>
 <p>Le nombre <code>10</code> règle la lenteur voulue du calcul. À la connexion, <code>bcrypt.compare</code> vérifie ce que tu as tapé, sans jamais retrouver le mot de passe.</p>
-<h2>Le premier compte</h2>
-<p>Au tout premier démarrage, s’il n’existe aucun administrateur, PokéBot en crée un avec le nom et le mot de passe lus dans <code>.env</code>. Ensuite, seule la base compte : modifier <code>.env</code> ne change pas le mot de passe déjà enregistré.</p>
 <h2>Rester connecté</h2>
 <pre>cookie: { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' }</pre>
 <ul><li><code>maxAge</code> : 30 jours, écrits en millisecondes ;</li><li><code>httpOnly</code> : aucun script de la page ne peut lire le cookie ;</li><li><code>sameSite</code> : il n’accompagne pas la plupart des demandes venues d’un autre site ;</li><li><code>secure</code> : en HTTPS, il ne voyage que chiffré.</li></ul>

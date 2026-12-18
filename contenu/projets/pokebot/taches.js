@@ -1,13 +1,14 @@
 COURS.registre.chapitre({
   id: 'taches', projet: 'pokebot', titre: 'Repérer les ventes tout seul',
   resume: 'Tu sauras comment une annonce devient une vente enregistrée, sans que personne ne clique.',
-  notions: ['tache-de-fond', 'sql-trier', 'condition', 'surveillance', 'file-attente'],
+  notions: ['tache-de-fond', 'sql-trier', 'condition', 'surveillance', 'file-attente', 'scraping'],
   exemples: {
     'tache-de-fond': { section: 'beaucoup-de-petits-gestes', texte: 'une douzaine de tâches qui avancent à petits pas, jour et nuit.' },
     'sql-trier': { section: 'choisir-la-prochaine-annonce', texte: 'toujours relire celle qui attend depuis le plus longtemps.' },
     condition: { section: 'douter-avant-d-enregistrer', texte: 'une suite de contrôles avant d’accepter une vente.' },
     'surveillance': { section: 'le-chien-de-garde', texte: 'un programme qui s’arrête lui-même quand plus rien n’avance.' },
-    'file-attente': { section: 'choisir-la-prochaine-annonce', texte: 'l’ordre de passage parmi 100 000 annonces.' }
+    'file-attente': { section: 'choisir-la-prochaine-annonce', texte: 'l’ordre de passage parmi 100 000 annonces.' },
+    'scraping': { section: 'le-radar-de-restock', texte: 'lire le texte d’une page, et dire « inconnu » plutôt que de deviner.' }
   },
   html: String.raw`
 <h2>Beaucoup de petits gestes</h2>
@@ -46,7 +47,18 @@ LIMIT 1</pre>
 <h2>Le chien de garde</h2>
 <p>Si aucune tâche eBay n’aboutit pendant 15 minutes alors qu’il reste du budget, le programme considère qu’il est bloqué et s’arrête de lui-même. Le système le relance aussitôt. On appelle ce surveillant un <i>watchdog</i>, « chien de garde ».</p>
 <h2>Mesurer sa propre précision</h2>
-<p>Chaque nuit, PokéBot compare ses cotes aux ventes récentes et note l’écart. Sans cette mesure, impossible de savoir si un changement améliore le calcul ou l’abîme.</p>`,
+<p>Chaque nuit, PokéBot compare ses cotes aux ventes récentes et note l’écart. Sans cette mesure, impossible de savoir si un changement améliore le calcul ou l’abîme.</p>
+<h2>Le radar de restock</h2>
+<p>Le radar surveille des pages de boutiques pour repérer le retour en stock d’un produit scellé. Il n’a pas de règle par boutique : il lit le texte visible de la page et cherche des tournures de rupture courantes.</p><pre>const RESTOCK_OUT_OF_STOCK_PHRASES = [
+  'rupture de stock', 'indisponible', 'actuellement indisponible', 'épuisé', …</pre><p>Si la page ressemble à un blocage anti-robot, il répond « inconnu », jamais « en stock » : la page ne dit rien du stock, et annoncer un retour serait une fausse alerte. Il ne fait que lire et prévenir sur Discord : aucun achat automatique.</p>
+<h2>Le suivi à heure fixe</h2>
+<p>Le serveur ne connaît que des intervalles. Pour lancer le suivi d’une carte « à 8 h », il regarde <b>chaque minute</b> si l’heure actuelle est celle demandée :</p><pre>setInterval(async () =&gt; {
+  const now = new Date();
+  const aLancer = suivis.filter(item =&gt;
+    now.getHours() === item.hour &amp;&amp; now.getMinutes() === (item.minute ?? 0) &amp;&amp;
+    !(item.lastRun &amp;&amp; new Date(item.lastRun) &gt; new Date(now - 30 * 60000)));
+  …
+}, 60000);</pre><p><code>lastRun</code> empêche de lancer la même carte deux fois dans la même demi-heure. Si le serveur est arrêté à l’heure prévue, le suivi n’est pas rattrapé : la minute est passée.</p>`,
   ateliers: [{ id: 'refus', type: 'javascript', titre: 'Écrire les contrôles', consigne: '<p>Complète <code>raisonRefus</code>. Renvoie <code>"gradée"</code> si <code>vente.gradee</code> est vrai, <code>"langue"</code> si <code>vente.langue</code> n’est pas <code>"fr"</code>, et <code>null</code> si tout va bien. (Version simplifiée.)</p>', indice: 'Deux conditions, l’une après l’autre, puis <code>return null;</code>. « N’est pas égal » s’écrit <code>!==</code>.',
     depart: 'function raisonRefus(vente) {\n  return null;\n}\n\nconsole.log(raisonRefus({ gradee: true, langue: "fr" }));\nconsole.log(raisonRefus({ gradee: false, langue: "it" }));\nconsole.log(raisonRefus({ gradee: false, langue: "fr" }));', solution: 'function raisonRefus(vente) {\n  if (vente.gradee) { return "gradée"; }\n  if (vente.langue !== "fr") { return "langue"; }\n  return null;\n}\n\nconsole.log(raisonRefus({ gradee: true, langue: "fr" }));\nconsole.log(raisonRefus({ gradee: false, langue: "it" }));\nconsole.log(raisonRefus({ gradee: false, langue: "fr" }));',
     attendu: { tests: [{ expression: 'raisonRefus({ gradee: true, langue: "fr" })', vaut: 'gradée', message: 'Une carte gradée devrait être refusée.' }, { expression: 'raisonRefus({ gradee: false, langue: "it" })', vaut: 'langue', message: 'Une carte italienne devrait être refusée.' }, { expression: 'raisonRefus({ gradee: false, langue: "fr" })', vaut: null, message: 'Une vente correcte devrait être acceptée (null).' }] }, bravo: 'Renvoyer une raison plutôt que « non » permet de comprendre et de corriger.' }],
@@ -56,6 +68,10 @@ LIMIT 1</pre>
     { id: 'mesure', q: 'Qu’a appris la mesure des annonces « disparues » ?', choix: ['Qu’elles étaient toutes vendues', 'Que beaucoup réapparaissaient', 'Qu’eBay était en panne'], bonne: 1, explication: 'Attendre une confirmation économise des demandes.' },
     { id: 'balayage', q: 'Le nombre d’annonces d’une série chute de moitié en une heure. Que fait PokéBot ?', choix: ['Il note des milliers de ventes', 'Il ne marque rien : la chute est suspecte', 'Il efface la série'], bonne: 1, explication: 'Une telle chute vient sans doute d’un problème du service.' },
     { id: 'enchere', q: 'Pourquoi écarter une enchère dont le dernier prix connu est ancien ?', choix: ['Elle est illégale', 'Elle est trop chère', 'Son vrai prix final est inconnu'], bonne: 2, explication: 'Les enchères montent surtout à la fin.' },
-    { id: 'reserve', q: 'Une annonce Vinted où l’achat est impossible peut être seulement réservée.', vf: true, explication: 'D’où l’attente de 24 heures.' }
+    { id: 'reserve', q: 'Une annonce Vinted où l’achat est impossible peut être seulement réservée.', vf: true, explication: 'D’où l’attente de 24 heures.' },
+    { id: 'radar-captcha', q: 'Que répond le radar devant une page anti-robot ?', choix: ['En stock', 'Inconnu', 'Rupture'], bonne: 1, explication: 'La page ne dit rien du stock.' },
+    { id: 'radar-achat', q: 'Le radar achète le produit dès son retour.', vf: false, explication: 'Il lit et prévient, c’est tout.' },
+    { id: 'suivi-minute', q: 'Comment un intervalle d’une minute lance-t-il une tâche « à 8 h » ?', choix: ['Il compare chaque minute l’heure actuelle à l’heure demandée', 'Il attend 8 heures', 'Il demande à Windows'], bonne: 0, explication: 'C’est un rendez-vous vérifié minute par minute.' },
+    { id: 'suivi-lastrun', q: 'À quoi sert <code>lastRun</code> ?', choix: ['À compter les ventes', 'À rattraper une heure manquée', 'À ne pas relancer la même carte deux fois de suite'], bonne: 2, explication: 'Il note le dernier lancement.' }
   ]
 });

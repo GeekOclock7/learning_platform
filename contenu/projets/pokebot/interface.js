@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'interface', projet: 'pokebot', titre: 'L’interface du site',
   resume: 'Tu sauras ce qui se passe entre un clic sur un onglet et l’affichage de ton stock.',
-  notions: ['page-html', 'mise-en-forme-css', 'evenement', 'demander-donnees', 'asynchrone', 'modules', 'page-unique', 'css-adaptable', 'cache', 'compression'],
+  notions: ['page-html', 'mise-en-forme-css', 'evenement', 'demander-donnees', 'asynchrone', 'modules', 'page-unique', 'css-adaptable', 'cache', 'compression', 'csv'],
   exemples: {
     'page-html': { section: 'une-seule-page', texte: 'tout le site tient dans un seul fichier HTML.' },
     'mise-en-forme-css': { section: 'deux-themes-un-seul-style', texte: 'changer une classe suffit pour passer en thème sombre.' },
@@ -12,7 +12,8 @@ COURS.registre.chapitre({
     'page-unique': { section: 'se-souvenir-de-la-section', texte: 'le site rouvre la dernière section visitée.' },
     'css-adaptable': { section: 'sur-un-telephone', texte: 'une rangée d’onglets qui devient une liste déroulante.' },
     'cache': { section: 'voir-l-ancienne-version', texte: 'une empreinte dans l’adresse pour forcer le bon fichier.' },
-    'compression': { section: 'des-fichiers-plus-legers', texte: 'des pages quatre fois plus légères.' }
+    'compression': { section: 'des-fichiers-plus-legers', texte: 'des pages quatre fois plus légères.' },
+    'csv': { section: 'les-onglets-de-la-collection', texte: 'le stock s’exporte en un fichier qu’un tableur ouvre.' }
   },
   html: String.raw`
 <h2>Une seule page</h2>
@@ -58,7 +59,9 @@ html.dark  { --bg: #0B0B0D; --t1: #E4E4E7; }</pre>
 <h2>Des fichiers plus légers</h2>
 <p>Le serveur envoie les fichiers compressés en gzip, environ quatre fois plus légers, et garde la version compressée en mémoire. La police d’écriture est servie par le site lui-même : le navigateur n’a rien à demander ailleurs.</p>
 <h2>Trouver le code d’un onglet</h2>
-<p>Chaque onglet a son fichier : <code>stock.js</code> pour le stock, <code>goals.js</code> pour les objectifs, <code>sante.js</code> pour la santé des tâches. Cherche le nom de l’onglet dans <code>index.html</code>, puis ouvre le fichier du même nom. Un commentaire, en haut, rappelle son rôle.</p>`,
+<p>Chaque onglet a son fichier : <code>stock.js</code> pour le stock, <code>goals.js</code> pour les objectifs, <code>sante.js</code> pour la santé des tâches. Cherche le nom de l’onglet dans <code>index.html</code>, puis ouvre le fichier du même nom. Un commentaire, en haut, rappelle son rôle.</p>
+<h2>Les onglets de la collection</h2>
+<ul><li><b>Mon stock</b> : une ligne par carte possédée, avec son état, sa quantité, son prix d’achat et son statut (en collection, en vente, vendue). La valeur vient des cotes calculées d’avance. Une carte sans cote est comptée <b>à part</b>, jamais mêlée au total : on ne mélange pas une valeur mesurée et une valeur devinée. Le stock s’exporte en CSV.</li><li><b>Calculateur de lot</b> : tu colles une liste comme « 2x Noctali 10/90 reverse ». Le serveur retrouve chaque carte et sa cote, puis affiche la valeur du lot, une offre conseillée, les frais et la marge. Une fois le lot acheté, il passe dans Mon stock, avec un prix réparti selon la cote de chaque carte.</li><li><b>Outils Vinted</b> : il lit une de tes fiches Vinted pour t’éviter de la retaper, et te rappelle quand relancer une annonce. Il ne fait aucune action sur Vinted.</li><li><b>Sous la cote</b>, dans la Veille : les annonces eBay déjà suivies qui sont nettement sous une cote fiable. Aucune nouvelle demande à eBay : il réutilise ce qui est déjà en base.</li></ul>`,
   ateliers: [{ id: 'theme', type: 'page', titre: 'Un thème sombre en une ligne', consigne: '<p>Au clic, la page doit passer en sombre. Les couleurs sont prêtes : il suffit d’ajouter la classe <code>dark</code> à <code>document.body</code>.</p>', indice: 'La commande est <code>document.body.classList.add("dark");</code>',
     depart: '<style>\n  body { --fond: white; --texte: black; }\n  body.dark { --fond: black; --texte: white; }\n  body { background: var(--fond); color: var(--texte); }\n</style>\n<p>Ma collection</p>\n<button id="theme">Thème sombre</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  // À compléter\n});\n</script>', solution: '<style>\n  body { --fond: white; --texte: black; }\n  body.dark { --fond: black; --texte: white; }\n  body { background: var(--fond); color: var(--texte); }\n</style>\n<p>Ma collection</p>\n<button id="theme">Thème sombre</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  document.body.classList.add("dark");\n});\n</script>',
     attendu: { tests: [{ expression: 'getComputedStyle(document.body).backgroundColor', vaut: 'rgb(255, 255, 255)', message: 'Au départ, le fond doit être blanc.' }, { expression: '(() => { document.querySelector("#theme").click(); return getComputedStyle(document.body).backgroundColor; })()', vaut: 'rgb(0, 0, 0)', message: 'Après le clic, le fond devrait être noir.' }] } }],
@@ -67,6 +70,8 @@ html.dark  { --bg: #0B0B0D; --t1: #E4E4E7; }</pre>
     { id: 'empreinte', q: 'À quoi sert <code>?v=…</code> dans <code>common.js?v=3fa9</code> ?', choix: ['À compter les visites', 'À forcer le navigateur à prendre la nouvelle version', 'À protéger le fichier'], bonne: 1, explication: 'Une nouvelle adresse n’est pas dans le cache.' },
     { id: 'appareil', q: 'Le thème choisi sur ton PC s’applique aussi à ton téléphone.', vf: false, explication: 'Il est gardé dans le navigateur de chaque appareil, pas sur le serveur.' },
     { id: 'ordre', q: 'Pourquoi <code>common.js</code> est-il chargé en premier ?', choix: ['Il est le plus court', 'Les autres fichiers utilisent ses outils', 'Par ordre alphabétique'], bonne: 1, explication: 'Sans lui, leurs appels échoueraient.' },
-    { id: 'etroit', q: 'Pourquoi le site ne montre-t-il rien hors ligne ?', choix: ['Pour ne pas afficher des prix dépassés', 'Par oubli', 'Parce que c’est interdit'], bonne: 0, explication: 'Un prix ancien présenté comme actuel serait trompeur.' }
+    { id: 'etroit', q: 'Pourquoi le site ne montre-t-il rien hors ligne ?', choix: ['Pour ne pas afficher des prix dépassés', 'Par oubli', 'Parce que c’est interdit'], bonne: 0, explication: 'Un prix ancien présenté comme actuel serait trompeur.' },
+    { id: 'stock-total', q: 'Pourquoi une carte sans cote n’entre-t-elle pas dans le total du stock ?', choix: ['Elle ne vaut rien', 'Pour ne pas mêler une valeur mesurée et une valeur devinée', 'Le tableur la refuse'], bonne: 1, explication: 'Elle est comptée à part.' },
+    { id: 'outils-vinted', q: 'L’onglet Outils Vinted modifie tes annonces Vinted.', vf: false, explication: 'Il lit seulement la fiche, sans rien faire sur Vinted.' }
   ]
 });

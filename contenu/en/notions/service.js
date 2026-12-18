@@ -13,7 +13,34 @@ COURS.registre.notion({
 <p>Everything a service writes goes into a log:</p>
 <pre>journalctl -u site -n 20</pre>
 <p><code>-u site</code> picks the service, <code>-n 20</code> shows the last 20 lines. The cause of a failure is most often found there.</p>
-<p>Windows has the equivalent: its own services, and Task Scheduler.</p>`,
+<p>Windows has the equivalent: its own services, and Task Scheduler.</p>
+<h2>The file that describes a service</h2>
+<p>systemd reads a small unit file per service, for example <code>/etc/systemd/system/site.service</code>:</p>
+<pre>[Unit]
+Description=My site
+After=network-online.target
+
+[Service]
+User=site
+WorkingDirectory=/home/site/app
+ExecStart=/usr/bin/node server.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</pre>
+<p>You read in it: who runs the program, from which folder, with which command, and “always restart it if it stops”. After each change, <code>sudo systemctl daemon-reload</code> makes systemd reread the unit files.</p>
+<h2>Adding to it without touching the file</h2>
+<p>To adjust a service on a single machine, you don’t edit the shared unit file: you add a <b>drop-in</b> in a <code>site.service.d/</code> folder. systemd reads it after the unit file, and its lines win:</p>
+<pre># /etc/systemd/system/site.service.d/small-machine.conf
+[Service]
+MemoryMax=3G</pre>
+<p><code>MemoryMax</code> caps the service’s memory: if it goes over, the service is stopped, not the whole machine.</p>
+<h2>A timer rather than cron</h2>
+<p>A systemd <b>timer</b> starts a service at a fixed time:</p>
+<pre>[Timer]
+OnCalendar=*-*-* 05:30:00
+Persistent=true</pre>
+<p><code>OnCalendar</code> means “every day at 5:30”. <code>Persistent=true</code> catches up on the missed time if the machine was off at that moment.</p>`,
   ateliers: [{ id: 'relancer', type: 'terminal', systeme: 'linux', titre: 'A stopped site', consigne: '<p><code>curl http://localhost:3000</code> asks the site for its page. Try it: nobody answers. Look at the state of the <code>site</code> service, start it, then check with <code>curl</code>.</p>',
     indice: '<code>systemctl status site</code>, then <code>sudo systemctl start site</code>, then <code>curl http://localhost:3000</code>.',
     machine: { services: { site: { etat: 'inactive', port: 3000, reponse: '<h1>Welcome</h1>', journal: ['Service started', 'Service stopped'] } } },

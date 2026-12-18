@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'mise-a-jour', projet: 'pokebot', titre: 'From idea to live site',
   resume: 'You’ll learn the path each change follows before reaching the real site.',
-  notions: ['git', 'branche', 'github', 'deploiement', 'historique-git', 'tester', 'script', 'arret-propre'],
+  notions: ['git', 'branche', 'github', 'deploiement', 'historique-git', 'tester', 'script', 'arret-propre', 'markdown'],
   exemples: {
     git: { section: 'what-stays-at-home', texte: 'the real .gitignore that protects secrets and data.' },
     branche: { section: 'the-path-of-a-change', texte: 'no change is made directly on main.' },
@@ -10,7 +10,8 @@ COURS.registre.chapitre({
     'historique-git': { section: 'going-back-to-the-previous-version', texte: 'the way back, planned before the update even starts.' },
     'tester': { section: 'the-script-s-commands', texte: 'a check of every file before restarting.' },
     'script': { section: 'the-script-s-commands', texte: 'a loop that checks everything and cancels at the first problem.' },
-    'arret-propre': { section: 'do-you-need-to-restart', texte: 'why a running program keeps its old code.' }
+    'arret-propre': { section: 'do-you-need-to-restart', texte: 'why a running program keeps its old code.' },
+    'markdown': { section: 'the-readme', texte: 'the repository’s shop window, with a diagram written in text.' }
   },
   html: String.raw`
 <h2>The path of a change</h2>
@@ -49,7 +50,12 @@ done</pre><p>In plain words: “for each file, if it’s written incorrectly, go
 <h2>Do you need to restart?</h2>
 <p>If only the pages changed, no: just reload them in the browser. If <code>server.js</code> changed, yes: the running program is still the old one, read at startup.</p>
 <h2>What’s still missing</h2>
-<p>The project has no automated tests run on each proposal. Its protection relies on review, on the syntax check and on checking the site. It’s a small project’s choice. With several people, tests would be the first thing to add.</p>`,
+<p>The project has no automated tests run on each proposal. Its protection relies on review, on the syntax check and on checking the site. It’s a small project’s choice. With several people, tests would be the first thing to add.</p>
+<h2>The check rereads the JavaScript</h2>
+<p>The check script also verifies that each JavaScript file served is readable:</p><pre>try { new vm.Script(code, { filename: name }); }
+catch (e) { errors.push(name + " is unreadable (" + e.message + ")."); }</pre><p>The <code>vm</code> module <b>compiles</b> the code without running it: a syntax error is reported, with the file name. The check runs on the local copy and on the public address, which also spots an old version kept by a cache.</p>
+<h2>The README</h2>
+<p>On GitHub, the repository page first shows <code>README.md</code>: introduction, screenshots, a settings table, and a diagram written in <code>mermaid</code>, which GitHub draws. Careful: in mid-December 2026, this README still described the old hosting. A document gets updated with the project, otherwise it misleads.</p>`,
   ateliers: [{ id: 'protege', type: 'terminal', systeme: 'linux', titre: 'Publish without leaking anything', consigne: '<p>In <code>bot</code>, record the project in a commit, <b>without</b> the <code>.env</code> file or <code>prices.db</code>. The <code>.env.example</code> template must be recorded.</p>',
     indice: 'Two lines in <code>.gitignore</code>: <code>echo .env &gt; .gitignore</code>, then <code>echo "*.db" &gt;&gt; .gitignore</code> (with the quotes). Then <code>git add .</code> and <code>git commit -m "…"</code>.',
     git: { dossier: 'bot' }, fichiers: { 'bot/server.js': 'console.log("ok")\n', 'bot/.env': 'TOKEN=example\n', 'bot/.env.example': 'TOKEN=\n', 'bot/prices.db': 'data\n' }, depart: 'bot',
@@ -59,6 +65,8 @@ done</pre><p>In plain words: “for each file, if it’s written incorrectly, go
     { id: 'syntaxe', q: 'A file that is “correctly written” is necessarily a file that works.', vf: false, explication: 'The check catches a forgotten parenthesis, not a reasoning error.' },
     { id: 'exception', q: 'In <code>.gitignore</code>, what does <code>!.env.example</code> do?', choix: ['It deletes that file', 'It makes an exception: that file is tracked', 'It encrypts it'], bonne: 1, explication: 'The template contains no secret value.' },
     { id: 'licence', q: 'Can a public project without a license be freely reused?', choix: ['Yes, since it is public', 'No: you can only read it', 'Yes, after a year'], bonne: 1, explication: 'The license gives that right. Without it, the author keeps all rights.' },
-    { id: 'avance', q: 'What does <code>git merge --ff-only</code> do if the two histories have diverged?', choix: ['It refuses', 'It erases the older one', 'It mixes them at random'], bonne: 0, explication: 'The script stops, and a human takes a look.' }
+    { id: 'avance', q: 'What does <code>git merge --ff-only</code> do if the two histories have diverged?', choix: ['It refuses', 'It erases the older one', 'It mixes them at random'], bonne: 0, explication: 'The script stops, and a human takes a look.' },
+    { id: 'vm-script', q: 'What does <code>new vm.Script(code)</code> do?', choix: ['It runs the code', 'It compiles the code without running it', 'It deletes it'], bonne: 1, explication: 'It’s a syntax check.' },
+    { id: 'readme-ancien', q: 'The project’s README described the current hosting.', vf: false, explication: 'It still talked about the old one.' }
   ]
 });

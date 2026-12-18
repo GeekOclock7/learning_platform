@@ -37,7 +37,7 @@ COURS.registre.chapitre({
 <p>Si PokéBot tourne sur deux machines à la fois, le bot est connecté deux fois et tout arrive en double. La règle du projet est stricte : <b>une seule machine à la fois</b>.</p>
 <h2>Retrouver un salon par son nom</h2>
 <p>Le bot ne garde pas le numéro de chaque salon. Il cherche par le <b>nom</b>, après avoir retiré les accents, les majuscules et les signes :</p><pre>const n = x =&gt; String(x || '').toLowerCase().normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');</pre><p>« Cotes qui bougent » et « cotes-qui-bougent » deviennent alors identiques. Si tu recrées un salon, rien n’est à régler.</p>
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');</pre><p>« Prix du jour » et « prix-du-jour » deviennent alors identiques. Si tu recrées un salon, rien n’est à régler.</p>
 <h2>Le rapport de la semaine</h2>
 <p>Chaque lundi matin, le bot envoie un rapport par série, un toutes les 20 secondes. Il garde le rapport précédent pour montrer ce qui a changé.</p><p>Les fonctions qui composent le texte sont <b>pures</b> : on leur donne des cotes, elles rendent un message, sans lire la base ni parler à Discord. On peut donc les vérifier sans rien envoyer.</p>
 <h2>Ne pas répéter</h2>

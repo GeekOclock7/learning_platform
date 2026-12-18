@@ -13,7 +13,12 @@ sudo apt install curl    # installer le logiciel</pre>
 <h2>Après l’installation</h2>
 <p>Vérifie en demandant la version, par exemple <code>git --version</code>. Si elle est introuvable, vérifie d’abord son orthographe et le message de l’installation. Sous Windows, ferme aussi le terminal et rouvre-le : il relit alors la liste des dossiers où chercher les programmes. Cette liste s’appelle le <b>PATH</b>.</p>
 <h2>Et npm ?</h2>
-<p><code>apt</code> et <code>winget</code> installent des logiciels pour l’ordinateur. <code>npm</code> installe des bibliothèques pour un projet JavaScript. Ce sont deux catalogues différents.</p>`,
+<p><code>apt</code> et <code>winget</code> installent des logiciels pour l’ordinateur. <code>npm</code> installe des bibliothèques pour un projet JavaScript. Ce sont deux catalogues différents.</p>
+<h2>Les dépôts d’un éditeur</h2>
+<p>Certains logiciels ne sont pas dans la liste de Debian ou d’Ubuntu. Leur éditeur fournit alors son propre <b>dépôt</b>. On télécharge sa <b>clé de signature</b>, puis on ajoute une ligne aux sources d’<code>apt</code> avec <code>signed-by=</code> : <code>apt</code> n’acceptera de ce dépôt que des paquets signés par cette clé. Un paquet modifié en route serait refusé.</p>
+<p>Un fichier <code>.deb</code> téléchargé à la main s’installe aussi, avec <code>sudo apt install ./fichier.deb</code>, mais il ne se mettra pas à jour tout seul.</p>
+<h2>Télécharger, lire, puis lancer</h2>
+<p>Beaucoup de guides proposent une ligne qui télécharge un script et l’exécute aussitôt. C’est rapide, mais tu lances un programme que tu n’as pas lu, souvent avec <code>sudo</code>. Le bon réflexe : télécharger le script, le lire, puis le lancer, et seulement depuis le site officiel du logiciel.</p>`,
   ateliers: [],
   pieges: String.raw`<ul><li><b>Copier une commande d’installation au hasard.</b> Avec <code>sudo</code>, elle a tous les droits. Vérifie le nom du logiciel et préfère le catalogue officiel.</li>
 <li><b>Se tromper de système.</b> <code>apt</code> n’existe pas sous Windows, et <code>winget</code> n’existe pas sous Linux.</li></ul>`,

@@ -13,7 +13,11 @@ COURS.registre.notion({
 <h2>Beware of false guarantees</h2>
 <p>A hash <b>without</b> a secret protects an IP address poorly: there is a limited number of them, and a program can try them all. And pseudonymized data still needs protection, because the secret can still make the link.</p>
 <h2>Planning the end</h2>
-<ul><li>Set a <b>duration</b>: erasing must happen on its own;</li><li>explain on a page what you keep, why and for how long;</li><li>let everyone see, correct and delete what concerns them.</li></ul>`,
+<ul><li>Set a <b>duration</b>: erasing must happen on its own;</li><li>explain on a page what you keep, why and for how long;</li><li>let everyone see, correct and delete what concerns them.</li></ul>
+<h2>Legal pages</h2>
+<p>A public site usually shows three pages, linked from the bottom of every page:</p>
+<ul><li><b>the legal notice</b>: who publishes the site, who hosts it, how to contact them;</li><li><b>the privacy policy</b>: which data is kept, why, for how long, who receives it, and how to exercise your rights;</li><li><b>the terms of use</b>: the rules for members, for example about comments.</li></ul>
+<p>A visible update date shows that the text follows the site’s changes. If a page is translated, you state which version prevails.</p>`,
   ateliers: [
     { id: 'effacer', type: 'javascript', titre: 'Respect the duration', consigne: '<p>Complete <code>cleanUp</code>: keep only the visits from <b>30 days ago or less</b>. <code>day</code> is the number of the day of the visit.</p>', indice: '<code>return visits.filter(v =&gt; today - v.day &lt;= 30);</code>', depart: 'const visits = [\n  { hash: "a1", day: 10 },\n  { hash: "b2", day: 75 },\n  { hash: "c3", day: 98 }\n];\n\nfunction cleanUp(visits, today) {\n  return visits;\n}\n\nconsole.log(cleanUp(visits, 100));', solution: 'const visits = [\n  { hash: "a1", day: 10 },\n  { hash: "b2", day: 75 },\n  { hash: "c3", day: 98 }\n];\n\nfunction cleanUp(visits, today) {\n  return visits.filter(v => today - v.day <= 30);\n}\n\nconsole.log(cleanUp(visits, 100));', attendu: { tests: [{ expression: 'cleanUp(visits, 100).map(v => v.hash).join()', vaut: 'b2,c3', message: 'On day 100, b2 and c3 must remain.' }, { expression: 'cleanUp([{ hash: "x", day: 70 }], 100).length', vaut: 1, message: 'Exactly 30 days: the visit is still kept.' }] } }
   ],

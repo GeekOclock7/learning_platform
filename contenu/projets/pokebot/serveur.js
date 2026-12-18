@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'serveur', projet: 'pokebot', titre: 'Le serveur',
   resume: 'Tu sauras ce qui se passe quand PokéBot démarre, et pourquoi une lecture de fichier a pu figer tout le site.',
-  notions: ['nodejs', 'bibliotheque', 'reglages-secrets', 'asynchrone', 'modules', 'arret-propre', 'fils-travail', 'lire-code'],
+  notions: ['nodejs', 'bibliotheque', 'reglages-secrets', 'asynchrone', 'modules', 'arret-propre', 'fils-travail', 'lire-code', 'cors', 'compression'],
   exemples: {
     nodejs: { section: 'une-vraie-route', texte: 'une route de trois lignes, protégée par un contrôle.' },
     bibliotheque: { section: 'ne-pas-tout-reecrire', texte: 'les bibliothèques du projet et leur rôle.' },
@@ -10,7 +10,9 @@ COURS.registre.chapitre({
     'modules': { section: 'la-carte-d-identite-du-projet', texte: 'le fichier qui décrit le projet et ses bibliothèques.' },
     'arret-propre': { section: 's-arreter-proprement', texte: 'les quatre étapes d’un arrêt sans erreur.' },
     'fils-travail': { section: 'des-commis-pour-les-lectures', texte: 'seize fils d’aide au lieu de quatre.' },
-    'lire-code': { section: 's-y-retrouver-dans-un-long-fichier', texte: 'que chercher dans un fichier de 9 000 lignes.' }
+    'lire-code': { section: 's-y-retrouver-dans-un-long-fichier', texte: 'que chercher dans un fichier de 9 000 lignes.' },
+    'cors': { section: 'les-regles-cors', texte: 'seules les adresses locales du site sont autorisées.' },
+    'compression': { section: 'exporter-une-serie-en-zip', texte: 'un ZIP sans compression, car les images le sont déjà.' }
   },
   html: String.raw`
 <h2>La carte d’identité du projet</h2>
@@ -43,7 +45,11 @@ COURS.registre.chapitre({
 <h2>Des commis pour les lectures</h2>
 <p>Ton code tourne sur un seul fil, mais Node.js a aussi quelques <b>fils d’aide</b>, pour lire les fichiers et la base. Il n’y en a que quatre au départ. De longues lectures pouvaient les occuper tous, et même une petite page attendait. PokéBot en demande donc 16 :</p><pre>process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || '16';</pre>
 <h2>S’y retrouver dans un long fichier</h2>
-<p><code>server.js</code> compte plus de 9 000 lignes. Personne ne le lit d’un bout à l’autre. On y <b>cherche</b> :</p><table><tr><th>Chercher</th><th>Pour trouver</th></tr><tr><td><code>app.get(</code>, <code>app.post(</code></td><td>les adresses du site</td></tr><tr><td><code>CREATE TABLE</code></td><td>les tables</td></tr><tr><td><code>healthTask(</code></td><td>les tâches de fond</td></tr><tr><td><code>process.env.</code></td><td>les réglages</td></tr></table><p>De grands commentaires datés ouvrent chaque partie et expliquent <b>pourquoi</b> elle existe. Le code dit ce qu’il fait ; le commentaire dit la raison.</p>`,
+<p><code>server.js</code> compte plus de 9 000 lignes. Personne ne le lit d’un bout à l’autre. On y <b>cherche</b> :</p><table><tr><th>Chercher</th><th>Pour trouver</th></tr><tr><td><code>app.get(</code>, <code>app.post(</code></td><td>les adresses du site</td></tr><tr><td><code>CREATE TABLE</code></td><td>les tables</td></tr><tr><td><code>healthTask(</code></td><td>les tâches de fond</td></tr><tr><td><code>process.env.</code></td><td>les réglages</td></tr></table><p>De grands commentaires datés ouvrent chaque partie et expliquent <b>pourquoi</b> elle existe. Le code dit ce qu’il fait ; le commentaire dit la raison.</p>
+<h2>Les règles CORS</h2>
+<p>Le serveur n’autorise les appels venus d’une autre origine que pour ses adresses locales, <code>localhost</code> et <code>127.0.0.1</code> sur son port : pour le navigateur, ce sont deux origines différentes. Les pages du site sont de la même origine que l’API et n’ont pas besoin de CORS. La vraie protection reste la connexion obligatoire et les gardes sur les routes.</p>
+<h2>Exporter une série en ZIP</h2>
+<p>Un onglet permet de télécharger une série entière : l’image de chaque carte et un fichier <code>cartes.csv</code>, dans un ZIP. Le fichier est écrit à la main, sans bibliothèque, avec <code>zlib.crc32</code> pour la somme de contrôle.</p><ul><li>Le ZIP est « stocké », sans compression : les images PNG sont déjà compressées, recompresser coûterait du temps pour rien.</li><li>Chaque image est téléchargée en entier avant d’être écrite : sa taille et sa somme de contrôle, qui vont dans l’en-tête, sont donc connues.</li><li>Le fichier part vers le navigateur dès la première carte : le tunnel coupe une réponse qui reste trop longtemps silencieuse.</li></ul>`,
   ateliers: [{ id: 'demarrage', type: 'javascript', titre: 'Refuser de démarrer sans secret', consigne: '<p>Complète <code>demarrer</code> : si <code>reglages.SECRET</code> est absent, elle renvoie <code>"Arrêt : SECRET manquant"</code>. Sinon, elle renvoie <code>"Démarré sur le port …"</code> avec le port, ou <code>3333</code> par défaut.</p>',
     indice: 'Au début : <code>if (!reglages.SECRET) { return "Arrêt : SECRET manquant"; }</code>. Le <code>!</code> veut dire « pas ».',
     depart: 'function demarrer(reglages) {\n  const port = reglages.PORT || 3333;\n  return "Démarré sur le port " + port;\n}\n\nconsole.log(demarrer({}));\nconsole.log(demarrer({ SECRET: "exemple" }));', solution: 'function demarrer(reglages) {\n  if (!reglages.SECRET) { return "Arrêt : SECRET manquant"; }\n  const port = reglages.PORT || 3333;\n  return "Démarré sur le port " + port;\n}\n\nconsole.log(demarrer({}));\nconsole.log(demarrer({ SECRET: "exemple" }));',
@@ -53,6 +59,9 @@ COURS.registre.chapitre({
     { id: 'natif', q: 'Pourquoi ne pas copier <code>node_modules</code> d’un PC vers un Raspberry Pi ?', choix: ['C’est interdit', 'Une partie du code est fabriquée pour un type de processeur', 'Le dossier est vide'], bonne: 1, explication: 'On relance l’installation sur chaque machine.' },
     { id: 'secret', q: 'Pourquoi refuser de démarrer sans secret ?', choix: ['Pour éviter un site ouvert avec une valeur devinable', 'Pour économiser la mémoire', 'Pour prévenir eBay'], bonne: 0, explication: 'L’erreur se voit tout de suite, au lieu d’être découverte par un inconnu.' },
     { id: 'chaine', q: 'Que fait un middleware ?', choix: ['Il complète, refuse ou transmet une demande', 'Il dessine la page', 'Il remplace la base'], bonne: 0, explication: 'C’est un maillon de la chaîne, avant la route.' },
-    { id: 'fils', q: 'Pourquoi figer la version exacte des bibliothèques ?', choix: ['Pour gagner de la place', 'Pour que chaque machine installe la même chose', 'Pour les garder secrètes'], bonne: 1, explication: 'Sinon, un programme peut marcher ici et pas là.' }
+    { id: 'fils', q: 'Pourquoi figer la version exacte des bibliothèques ?', choix: ['Pour gagner de la place', 'Pour que chaque machine installe la même chose', 'Pour les garder secrètes'], bonne: 1, explication: 'Sinon, un programme peut marcher ici et pas là.' },
+    { id: 'cors-pages', q: 'Les pages du site ont besoin de CORS pour appeler l’API.', vf: false, explication: 'Elles sont de la même origine.' },
+    { id: 'zip-stocke', q: 'Pourquoi un ZIP sans compression ?', choix: ['Les images PNG sont déjà compressées', 'C’est interdit', 'Pour cacher les fichiers'], bonne: 0, explication: 'Recompresser ne ferait rien gagner.' },
+    { id: 'zip-tot', q: 'Pourquoi envoyer le fichier dès la première carte ?', choix: ['Pour aller plus vite sur le disque', 'Pour que le tunnel ne coupe pas une réponse silencieuse', 'Pour économiser eBay'], bonne: 1, explication: 'Un intermédiaire n’attend pas indéfiniment.' }
   ]
 });

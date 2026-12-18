@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'pannes', projet: 'pokebot', titre: 'Dépanner PokéBot',
   resume: 'Tu sauras partir d’un symptôme et remonter jusqu’à la cause, avec de vraies pannes du projet.',
-  notions: ['depannage', 'service', 'http', 'surveillance', 'memoire-pleine', 'disque-montage', 'tube-redirection'],
+  notions: ['depannage', 'service', 'http', 'surveillance', 'memoire-pleine', 'disque-montage', 'tube-redirection', 'profilage'],
   exemples: {
     depannage: { section: 'de-vraies-pannes', texte: 'six pannes réelles, leur cause et leur remède.' },
     service: { section: 'quatre-fenetres-sur-le-site', texte: 'le journal du service, premier endroit où regarder.' },
@@ -9,7 +9,8 @@ COURS.registre.chapitre({
     'surveillance': { section: 'lire-le-journal-de-pokebot', texte: 'une ligne « en vie » dont l’absence est un signal.' },
     'memoire-pleine': { section: 'de-vraies-pannes', texte: 'un arrêt toutes les 1 h 35, trahi par sa régularité.' },
     'disque-montage': { section: 'quand-le-disque-se-remplit', texte: 'que supprimer, et que ne jamais toucher.' },
-    'tube-redirection': { section: 'lire-le-journal-de-pokebot', texte: 'garder seulement les lignes importantes d’un long journal.' }
+    'tube-redirection': { section: 'lire-le-journal-de-pokebot', texte: 'garder seulement les lignes importantes d’un long journal.' },
+    'profilage': { section: 'la-boite-noire-des-blocages', texte: 'un profil presque vide, qui désignait le disque.' }
   },
   html: String.raw`
 <h2>Quatre fenêtres sur le site</h2>
@@ -41,7 +42,9 @@ COURS.registre.chapitre({
 <h2>Après la réparation</h2>
 <p>Un redémarrage qui a l’air de marcher ne suffit pas. Attends la ligne « en vie », lance le script de contrôle, puis garde un œil sur le journal quelques minutes.</p>
 <h2>Les règles d’or</h2>
-<ol><li>Une seule machine fait tourner le site à la fois.</li><li>Jamais de copie à la main d’une base ouverte.</li><li>Jamais de modification directe du code sur la machine du site.</li><li>Avant une action risquée, une sauvegarde de moins de 24 heures.</li><li>Aucun secret dans un message, ni dans un journal que tu partages.</li></ol>`,
+<ol><li>Une seule machine fait tourner le site à la fois.</li><li>Jamais de copie à la main d’une base ouverte.</li><li>Jamais de modification directe du code sur la machine du site.</li><li>Avant une action risquée, une sauvegarde de moins de 24 heures.</li><li>Aucun secret dans un message, ni dans un journal que tu partages.</li></ol>
+<h2>La boîte noire des blocages</h2>
+<p>Pour trouver pourquoi le site se figeait, le serveur peut enregistrer un profil du processeur avec le module <code>inspector</code> de Node.js. Ce n’est actif que si un réglage le demande dans <code>.env</code>, puis après un redémarrage : profiler en permanence coûte des ressources.</p><p>Le résultat a surpris : pendant les blocages, presque aucun calcul. Node.js <b>attendait</b> la carte mémoire du Pi. La cause était le disque, pas le code. Mesurer d’abord, conclure ensuite.</p>`,
   ateliers: [{ id: 'enquete', type: 'terminal', systeme: 'linux', titre: 'L’enquête complète', consigne: '<p>Le bot n’envoie plus rien et le site ne répond pas. Trouve la cause avec le journal, libère de la place <b>sans toucher à <code>prices.db</code></b>, redémarre le service <code>bot</code> et vérifie avec <code>curl http://localhost:3333</code>.</p>',
     indice: '<code>journalctl -u bot -n 5</code>, puis <code>df -h</code>, puis <code>ls -l</code>. Le coupable est <code>vieux-journal.log</code>.',
     fichiers: { 'prices.db': 'ventes : 1250\n', 'vieux-journal.log': 'beaucoup de lignes\n', 'server.js': '// le site\n' }, machine: { disque: { base: 30, fichiers: { 'vieux-journal.log': 58, 'prices.db': 12 } }, services: { bot: { etat: 'failed', port: 3333, reponse: 'PokéBot est en ligne', journal: ['En vie', 'En vie', 'Erreur : disque plein, écriture impossible'], si: { disque: 90 }, panne: 'Erreur : disque plein, écriture impossible' } } },
@@ -52,6 +55,8 @@ COURS.registre.chapitre({
     { id: 'apres', q: 'Que faire après avoir réparé ?', choix: ['Oublier', 'Ajouter de quoi éviter ou détecter la même panne', 'Changer de langage'], bonne: 1, explication: 'C’est ainsi qu’un projet devient solide.' },
     { id: 'blocage', q: 'Que veut dire « Blocage 850 ms » ?', choix: ['Le programme n’a rien pu faire pendant ce temps', 'Le site est piraté', 'Le disque est plein'], bonne: 0, explication: 'La ligne nomme ce qui tournait à ce moment.' },
     { id: 'copier', q: 'Le disque est plein. Quoi supprimer en premier ?', choix: ['La base', 'Ce qui se recrée tout seul', 'Les sauvegardes'], bonne: 1, explication: 'Vieux journaux et fichiers temporaires.' },
-    { id: 'verifier', q: 'Le site répond après un redémarrage. Est-ce fini ?', choix: ['Oui', 'Oui, si la page est jolie', 'Non : on contrôle encore quelques minutes'], bonne: 2, explication: 'La cause peut toujours être là.' }
+    { id: 'verifier', q: 'Le site répond après un redémarrage. Est-ce fini ?', choix: ['Oui', 'Oui, si la page est jolie', 'Non : on contrôle encore quelques minutes'], bonne: 2, explication: 'La cause peut toujours être là.' },
+    { id: 'boite-noire', q: 'Comment la boîte noire est-elle activée ?', choix: ['Par un réglage dans .env, puis un redémarrage', 'Elle tourne toujours', 'Par Discord'], bonne: 0, explication: 'Elle est désactivée par défaut.' },
+    { id: 'profil-vide', q: 'Que voulait dire un profil presque vide pendant un blocage ?', choix: ['Que le code calculait trop', 'Que le programme attendait le disque', 'Que le profil était cassé'], bonne: 1, explication: 'La cause était dehors.' }
   ]
 });

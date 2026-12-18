@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'interface', projet: 'pokebot', titre: 'The site’s interface',
   resume: 'You’ll know what happens between a click on a tab and the display of your stock.',
-  notions: ['page-html', 'mise-en-forme-css', 'evenement', 'demander-donnees', 'asynchrone', 'modules', 'page-unique', 'css-adaptable', 'cache', 'compression'],
+  notions: ['page-html', 'mise-en-forme-css', 'evenement', 'demander-donnees', 'asynchrone', 'modules', 'page-unique', 'css-adaptable', 'cache', 'compression', 'csv'],
   exemples: {
     'page-html': { section: 'a-single-page', texte: 'the whole site fits in a single HTML file.' },
     'mise-en-forme-css': { section: 'two-themes-one-style', texte: 'changing one class is enough to switch to the dark theme.' },
@@ -12,7 +12,8 @@ COURS.registre.chapitre({
     'page-unique': { section: 'remembering-the-section', texte: 'the site reopens the last section you visited.' },
     'css-adaptable': { section: 'on-a-phone', texte: 'a row of tabs that becomes a drop-down list.' },
     'cache': { section: 'seeing-the-old-version', texte: 'a hash in the address to force the right file.' },
-    'compression': { section: 'lighter-files', texte: 'pages that are four times lighter.' }
+    'compression': { section: 'lighter-files', texte: 'pages that are four times lighter.' },
+    'csv': { section: 'the-collection-tabs', texte: 'the stock exports to a file a spreadsheet opens.' }
   },
   html: String.raw`
 <h2>A single page</h2>
@@ -58,7 +59,9 @@ html.dark  { --bg: #0B0B0D; --t1: #E4E4E7; }</pre>
 <h2>Lighter files</h2>
 <p>The server sends files compressed with gzip, about four times lighter, and keeps the compressed version in memory. The font is served by the site itself: the browser has nothing to request elsewhere.</p>
 <h2>Finding a tab’s code</h2>
-<p>Each tab has its file: <code>stock.js</code> for the inventory, <code>goals.js</code> for the goals, <code>sante.js</code> for task health. Look for the tab’s name in <code>index.html</code>, then open the file with the same name. A comment at the top recalls its role.</p>`,
+<p>Each tab has its file: <code>stock.js</code> for the inventory, <code>goals.js</code> for the goals, <code>sante.js</code> for task health. Look for the tab’s name in <code>index.html</code>, then open the file with the same name. A comment at the top recalls its role.</p>
+<h2>The collection tabs</h2>
+<ul><li><b>My stock</b>: one line per card owned, with its condition, quantity, purchase price and status (in collection, for sale, sold). The value comes from prices calculated in advance. A card without a price is counted <b>separately</b>, never mixed into the total: a measured value and a guessed value don’t get mixed. The stock exports to CSV.</li><li><b>Lot calculator</b>: you paste a list like “2x Umbreon 10/90 reverse”. The server finds each card and its price, then shows the lot’s value, a suggested offer, the fees and the margin. Once the lot is bought, it moves into My stock, with a price spread according to each card’s price.</li><li><b>Vinted tools</b>: it reads one of your Vinted listings so you don’t have to retype it, and reminds you when to bump a listing. It takes no action on Vinted.</li><li><b>Below market value</b>, in Watch: eBay listings already tracked that are clearly below a reliable price. No new request to eBay: it reuses what’s already in the database.</li></ul>`,
   ateliers: [{ id: 'theme', type: 'page', titre: 'A dark theme in one line', consigne: '<p>On click, the page must turn dark. The colors are ready: all you need is to add the class <code>dark</code> to <code>document.body</code>.</p>', indice: 'The command is <code>document.body.classList.add("dark");</code>',
     depart: '<style>\n  body { --bg: white; --text: black; }\n  body.dark { --bg: black; --text: white; }\n  body { background: var(--bg); color: var(--text); }\n</style>\n<p>My collection</p>\n<button id="theme">Dark theme</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  // To complete\n});\n</script>', solution: '<style>\n  body { --bg: white; --text: black; }\n  body.dark { --bg: black; --text: white; }\n  body { background: var(--bg); color: var(--text); }\n</style>\n<p>My collection</p>\n<button id="theme">Dark theme</button>\n<script>\ndocument.querySelector("#theme").addEventListener("click", () => {\n  document.body.classList.add("dark");\n});\n</script>',
     attendu: { tests: [{ expression: 'getComputedStyle(document.body).backgroundColor', vaut: 'rgb(255, 255, 255)', message: 'At the start, the background must be white.' }, { expression: '(() => { document.querySelector("#theme").click(); return getComputedStyle(document.body).backgroundColor; })()', vaut: 'rgb(0, 0, 0)', message: 'After the click, the background should be black.' }] } }],
@@ -67,6 +70,8 @@ html.dark  { --bg: #0B0B0D; --t1: #E4E4E7; }</pre>
     { id: 'empreinte', q: 'What is <code>?v=…</code> for in <code>common.js?v=3fa9</code>?', choix: ['To count visits', 'To force the browser to take the new version', 'To protect the file'], bonne: 1, explication: 'A new address isn’t in the cache.' },
     { id: 'appareil', q: 'The theme you chose on your PC also applies to your phone.', vf: false, explication: 'It’s kept in each device’s browser, not on the server.' },
     { id: 'ordre', q: 'Why is <code>common.js</code> loaded first?', choix: ['It is the shortest', 'The other files use its tools', 'Alphabetical order'], bonne: 1, explication: 'Without it, their calls would fail.' },
-    { id: 'etroit', q: 'Why does the site show nothing offline?', choix: ['To avoid showing outdated prices', 'By oversight', 'Because it is forbidden'], bonne: 0, explication: 'An old price presented as current would be misleading.' }
+    { id: 'etroit', q: 'Why does the site show nothing offline?', choix: ['To avoid showing outdated prices', 'By oversight', 'Because it is forbidden'], bonne: 0, explication: 'An old price presented as current would be misleading.' },
+    { id: 'stock-total', q: 'Why doesn’t a card without a price count in the stock total?', choix: ['It’s worthless', 'So a measured value and a guessed value don’t get mixed', 'The spreadsheet refuses it'], bonne: 1, explication: 'It’s counted separately.' },
+    { id: 'outils-vinted', q: 'The Vinted tools tab changes your Vinted listings.', vf: false, explication: 'It only reads the listing, without doing anything on Vinted.' }
   ]
 });

@@ -17,7 +17,7 @@ COURS.registre.chapitre({
 *.log
 *.pem
 *.key</pre>
-<p>Secret settings, databases, logs and keys stay out of the repository. The line with <code>!</code> makes an exception for the template, which contains no values. Even a <b>private</b> repository follows this rule: it may be shared or become public one day.</p>
+<p>Secret settings, databases, logs and keys stay out of the repository. The line with <code>!</code> makes an exception for the template, which contains no secrets: only a few harmless settings, like the email server’s port, have a default value. Even a <b>private</b> repository follows this rule: it may be shared or become public one day.</p>
 <h2>Rereading before applying</h2>
 <p>Each change is made on a branch. The largest ones come with a <code>.diff</code> file: the lines removed, the lines added. You reread, ask questions, then accept.</p>
 <h2>Writing down the why</h2>
@@ -28,7 +28,7 @@ COURS.registre.chapitre({
 <p>A console’s name was written in two ways: “Playstation 3” and “PlayStation 3”. A list of corrections brings them together, once, at startup. Each one is noted in the database and can be <b>undone</b>.</p>
 <p>Doubtful cases are listed separately, and never corrected automatically. “Nothing is guessed”, says a comment in the project.</p>
 <h2>Trying without risk</h2>
-<p>To see a new style, a double-click copies the database to a temporary folder and starts the site on another port. You can break everything: the real data isn’t there, and nothing is online.</p>
+<p>To see a new style, a double-click copies the database to a separate folder, in Windows’ local data, and starts the site on another port. You can break everything: the real data isn’t there, and nothing is online.</p>
 <h2>What you can borrow</h2>
 <ul><li>Keep the rules apart from the display, so you can test them alone.</li>
 <li>Put checks <b>on the path</b>, not in your memory.</li>

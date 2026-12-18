@@ -6,7 +6,7 @@ COURS.registre.projet({
 <p>PokéBot takes care of it. It:</p>
 <ul><li>collects listings and sales from eBay and Vinted;</li><li>calculates an estimated price, called the <b>market value</b>;</li>
 <li>sends an alert on <a href="#/glossaire/discord">Discord</a> when a listing looks interesting;</li><li>helps manage a collection, an inventory and sales.</li></ul>
-<p>It’s a personal project. It runs on a small computer at home, which means it has to be frugal.</p>
+<p>It’s a personal project. It runs on a computer at home: a small Raspberry Pi for its first two months, then a laptop. So it had to be frugal.</p>
 <p>The chapters can be read in order, but you can also jump straight to the one you’re interested in. If a concept is missing for you, there’s a link to it.</p>
 <div class="note"><p>This course describes PokéBot as it was in mid-December 2026. The addresses and the data in the examples are made up.</p></div>`,
   chapitres: ['vue-ensemble', 'base', 'cote', 'interface', 'serveur', 'ebay', 'vinted', 'taches', 'discord', 'images', 'securite', 'mise-a-jour', 'machine', 'acces', 'sauvegardes', 'migration', 'pannes', 'bilan'],

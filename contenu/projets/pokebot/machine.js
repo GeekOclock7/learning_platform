@@ -44,14 +44,14 @@ WantedBy=multi-user.target</pre>
 <p>Le site tourne avec un compte ordinaire, pas comme administrateur. S’il était piraté, l’attaquant n’aurait pas tout de suite la main sur la machine entière.</p>
 <h2>Une nuit bien réglée</h2>
 <table><tr><th>Heure</th><th>Tâche</th></tr><tr><td>4 h 30</td><td>redémarrage, pour repartir avec une mémoire propre</td></tr><tr><td>vers 4 h 50</td><td>entretien de la base</td></tr><tr><td>5 h 30</td><td>sauvegarde</td></tr></table>
-<p>L’ordre compte : on sauvegarde une base qui vient d’être nettoyée, pendant que personne n’utilise le site.</p>
+<p>L’ordre compte : on sauvegarde une base qui vient d’être nettoyée, pendant que personne n’utilise le site. Sur le PC, le redémarrage de 4 h 30 n’existe plus.</p>
 <h2>Une tâche à heure fixe</h2>
 <p>Sous Linux, un <b>timer</b> lance un service à une heure donnée :</p><pre>[Timer]
 OnCalendar=*-*-* 04:30:00
 Persistent=false</pre><p>Les étoiles veulent dire « n’importe quelle année, n’importe quel mois, n’importe quel jour ». <code>Persistent=false</code> : si la machine était éteinte à cette heure, elle ne rattrape pas le rendez-vous.</p>
 <h2>Les limites</h2>
 <p>Le Pi a fini par se figer. Les suspects : une carte mémoire lente et une alimentation trop faible. Quand la mémoire est pleine, Linux utilise le disque à la place : c’est le <b>swap</b>. Sur une carte mémoire, c’est si lent que tout s’arrête.</p>
-<p>Le projet a donc prévu de passer à un PC portable : c’est le sujet du chapitre <a href="#/projet/pokebot/migration">Changer de machine</a>.</p>
+<p>Le site est donc passé à un PC portable le 17 décembre 2026 : c’est le sujet du chapitre <a href="#/projet/pokebot/migration">Changer de machine</a>.</p>
 <h2>Trois filets de sécurité</h2>
 <ol><li>Un journal gardé après un redémarrage.</li><li>Un plafond de mémoire pour le service.</li><li>Un <b>chien de garde matériel</b> : une puce attend un signe de vie toutes les 15 secondes. Sans réponse, elle redémarre la machine.</li></ol><p>Le troisième n’a pas toujours suffi. Un jour, il a fallu débrancher le Pi à la main. Une protection se vérifie en vrai, pas seulement dans ses réglages.</p>
 <h2>Le courant, coupable discret</h2>

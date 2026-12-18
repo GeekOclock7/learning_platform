@@ -15,7 +15,12 @@ COURS.registre.notion({
 <p><b>Structured data</b> tells the engine what the page is about: “this is a review, rated 8 out of 10, of such a book”. It is written inside the page, in a format called <b>JSON-LD</b>. It can make stars appear in the results.</p>
 <h2>The shared link</h2>
 <p>When you send a link, a title and an image appear. They come from tags called <b>Open Graph</b>, such as <code>og:title</code> and <code>og:image</code>.</p>
-<p>Finally, an <b>RSS feed</b> is a file listing the latest posts. Apps read it to tell you about anything new.</p>`,
+<p>Finally, an <b>RSS feed</b> is a file listing the latest posts. Apps read it to tell you about anything new.</p>
+<h2>A page’s official address</h2>
+<p>The same page can answer at several addresses: with or without a parameter, with or without a trailing slash. To make the search engine keep only one, the page states it:</p>
+<pre>&lt;link rel="canonical" href="https://example.com/games/42"&gt;</pre>
+<p>That’s the <b>canonical</b> address. For a site in several languages, each version is its own canonical, and <code>hreflang</code> links tie the versions together. The special value <code>x-default</code> names the version to show when no language matches.</p>
+<p>The sitemap, <code>sitemap.xml</code>, is written in XML: a lone <code>&amp;</code> is an error there, it’s written <code>&amp;amp;</code>.</p>`,
   ateliers: [
     { id: 'balises', type: 'page', titre: 'Introduce a page', consigne: '<p>This page has no introduction. Give it a <b>title</b> (at least 10 characters) and a <b>description</b> of 160 characters at most.</p>', indice: '<code>&lt;title&gt;Apple pie recipe&lt;/title&gt;</code> and <code>&lt;meta name="description" content="A simple pie, ready in an hour."&gt;</code>', depart: '<title></title>\n<meta name="description" content="">\n<h1>Apple pie</h1>', solution: '<title>Easy apple pie recipe</title>\n<meta name="description" content="A simple pie, ready in an hour, with three ingredients.">\n<h1>Apple pie</h1>', attendu: { tests: [{ expression: 'document.querySelector("title").textContent.trim().length >= 10', vaut: true, message: 'The title should have at least 10 characters.' }, { expression: '(() => { const d = document.querySelector("meta[name=description]").content.trim().length; return d >= 10 && d <= 160; })()', vaut: true, message: 'The description should have between 10 and 160 characters.' }] } }
   ],

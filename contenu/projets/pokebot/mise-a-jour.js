@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'mise-a-jour', projet: 'pokebot', titre: 'De l’idée au site en ligne',
   resume: 'Tu sauras quel chemin suit chaque modification avant d’arriver sur le vrai site.',
-  notions: ['git', 'branche', 'github', 'deploiement', 'historique-git', 'tester', 'script', 'arret-propre'],
+  notions: ['git', 'branche', 'github', 'deploiement', 'historique-git', 'tester', 'script', 'arret-propre', 'markdown'],
   exemples: {
     git: { section: 'ce-qui-reste-a-la-maison', texte: 'le vrai .gitignore qui protège les secrets et les données.' },
     branche: { section: 'le-chemin-d-une-modification', texte: 'aucun changement ne se fait directement sur main.' },
@@ -10,7 +10,8 @@ COURS.registre.chapitre({
     'historique-git': { section: 'revenir-a-la-version-d-avant', texte: 'le retour en arrière prévu avant même la mise à jour.' },
     'tester': { section: 'les-commandes-du-script', texte: 'un contrôle de chaque fichier avant de redémarrer.' },
     'script': { section: 'les-commandes-du-script', texte: 'une boucle qui vérifie tout et annule au premier problème.' },
-    'arret-propre': { section: 'faut-il-redemarrer', texte: 'pourquoi un programme en marche garde son ancien code.' }
+    'arret-propre': { section: 'faut-il-redemarrer', texte: 'pourquoi un programme en marche garde son ancien code.' },
+    'markdown': { section: 'le-readme', texte: 'la vitrine du dépôt, avec un schéma écrit en texte.' }
   },
   html: String.raw`
 <h2>Le chemin d’une modification</h2>
@@ -49,7 +50,12 @@ done</pre><p>En français : « pour chaque fichier, si l’écriture est fausse,
 <h2>Faut-il redémarrer ?</h2>
 <p>Si seules les pages ont changé, non : il suffit de les recharger dans le navigateur. Si <code>server.js</code> a changé, oui : le programme en marche est encore l’ancien, lu au démarrage.</p>
 <h2>Ce qui manque encore</h2>
-<p>Le projet n’a pas de tests automatiques lancés à chaque proposition. La protection repose sur la relecture, le contrôle de l’écriture et la vérification du site. C’est un choix de petit projet. À plusieurs, des tests seraient la première chose à ajouter.</p>`,
+<p>Le projet n’a pas de tests automatiques lancés à chaque proposition. La protection repose sur la relecture, le contrôle de l’écriture et la vérification du site. C’est un choix de petit projet. À plusieurs, des tests seraient la première chose à ajouter.</p>
+<h2>Le contrôle relit le JavaScript</h2>
+<p>Le script de contrôle vérifie aussi que chaque fichier JavaScript servi est lisible :</p><pre>try { new vm.Script(code, { filename: name }); }
+catch (e) { errors.push(name + " est illisible (" + e.message + ")."); }</pre><p>Le module <code>vm</code> <b>compile</b> le code sans l’exécuter : une erreur de syntaxe est signalée, avec le nom du fichier. Le contrôle est fait sur la copie locale et sur l’adresse publique, ce qui repère aussi une vieille version gardée par un cache.</p>
+<h2>Le README</h2>
+<p>Sur GitHub, la page du dépôt affiche d’abord <code>README.md</code> : présentation, captures, tableau des réglages, et un schéma écrit en <code>mermaid</code>, que GitHub dessine. Attention : à la mi-décembre 2026, ce README décrivait encore l’ancien hébergement. Un document se met à jour avec le projet, sinon il trompe.</p>`,
   ateliers: [{ id: 'protege', type: 'terminal', systeme: 'linux', titre: 'Publier sans rien laisser fuir', consigne: '<p>Dans <code>bot</code>, enregistre le projet dans un commit, <b>sans</b> le fichier <code>.env</code> ni <code>prices.db</code>. Le modèle <code>.env.example</code> doit être enregistré.</p>',
     indice: 'Deux lignes dans <code>.gitignore</code> : <code>echo .env &gt; .gitignore</code>, puis <code>echo "*.db" &gt;&gt; .gitignore</code> (avec les guillemets). Ensuite <code>git add .</code> et <code>git commit -m "…"</code>.',
     git: { dossier: 'bot' }, fichiers: { 'bot/server.js': 'console.log("ok")\n', 'bot/.env': 'JETON=exemple\n', 'bot/.env.example': 'JETON=\n', 'bot/prices.db': 'données\n' }, depart: 'bot',
@@ -59,6 +65,8 @@ done</pre><p>En français : « pour chaque fichier, si l’écriture est fausse,
     { id: 'syntaxe', q: 'Un fichier « bien écrit » est forcément un fichier qui marche.', vf: false, explication: 'Le contrôle repère une parenthèse oubliée, pas une erreur de raisonnement.' },
     { id: 'exception', q: 'Dans <code>.gitignore</code>, que fait <code>!.env.example</code> ?', choix: ['Il supprime ce fichier', 'Il fait une exception : ce fichier est suivi', 'Il le chiffre'], bonne: 1, explication: 'Le modèle ne contient aucune valeur secrète.' },
     { id: 'licence', q: 'Un projet public sans licence peut-il être réutilisé librement ?', choix: ['Oui, puisqu’il est public', 'Non : on peut seulement le lire', 'Oui, après un an'], bonne: 1, explication: 'La licence donne ce droit. Sans elle, l’auteur garde tous les droits.' },
-    { id: 'avance', q: 'Que fait <code>git merge --ff-only</code> si les deux histoires ont divergé ?', choix: ['Elle refuse', 'Elle efface la plus ancienne', 'Elle mélange au hasard'], bonne: 0, explication: 'Le script s’arrête, et un humain regarde.' }
+    { id: 'avance', q: 'Que fait <code>git merge --ff-only</code> si les deux histoires ont divergé ?', choix: ['Elle refuse', 'Elle efface la plus ancienne', 'Elle mélange au hasard'], bonne: 0, explication: 'Le script s’arrête, et un humain regarde.' },
+    { id: 'vm-script', q: 'Que fait <code>new vm.Script(code)</code> ?', choix: ['Il exécute le code', 'Il compile le code sans l’exécuter', 'Il le supprime'], bonne: 1, explication: 'C’est un contrôle de syntaxe.' },
+    { id: 'readme-ancien', q: 'Le README du projet décrivait l’hébergement actuel.', vf: false, explication: 'Il parlait encore de l’ancien.' }
   ]
 });

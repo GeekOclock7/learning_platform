@@ -17,8 +17,6 @@ COURS.registre.chapitre({
 <p>The accounts table has a <code>password_hash</code> column. It contains a hash, calculated with <code>bcrypt</code>:</p>
 <pre>const hash = await bcrypt.hash(motDePasse, 10);</pre>
 <p>(<code>motDePasse</code> is the French word for “password.”) The number <code>10</code> sets how slow the calculation is meant to be. At login, <code>bcrypt.compare</code> checks what you typed, without ever recovering the password.</p>
-<h2>The first account</h2>
-<p>At the very first startup, if no administrator exists, PokéBot creates one with the name and password read from <code>.env</code>. After that, only the database counts: editing <code>.env</code> doesn’t change the password already stored.</p>
 <h2>Staying logged in</h2>
 <pre>cookie: { maxAge: 30 * 24 * 60 * 60 * 1000, httpOnly: true, sameSite: 'lax', secure: 'auto' }</pre>
 <ul><li><code>maxAge</code>: 30 days, written in milliseconds;</li><li><code>httpOnly</code>: no script on the page can read the cookie;</li><li><code>sameSite</code>: it doesn’t accompany most requests coming from another site;</li><li><code>secure</code>: over HTTPS, it only travels encrypted.</li></ul>

@@ -1,11 +1,12 @@
 COURS.registre.chapitre({
   id: 'vue-ensemble', projet: 'site-notation', titre: 'Vue d’ensemble',
   resume: 'Tu sauras nommer les parties du site et suivre une visite du début à la fin.',
-  notions: ['client-serveur', 'framework-web', 'reglages-secrets'],
+  notions: ['client-serveur', 'framework-web', 'reglages-secrets', 'licences'],
   exemples: {
     'client-serveur': { section: 'le-chemin-d-une-visite', texte: 'cinq étapes entre ton clic et la page.' },
     'framework-web': { section: 'les-dossiers-du-projet', texte: 'un dossier par adresse, et les règles à part.' },
-    'reglages-secrets': { section: 'ce-qui-ne-quitte-pas-la-machine', texte: 'un modèle partagé, des valeurs gardées secrètes.' }
+    'reglages-secrets': { section: 'ce-qui-ne-quitte-pas-la-machine', texte: 'un modèle partagé, des valeurs gardées secrètes.' },
+    'licences': { section: 'les-fichiers-a-la-racine', texte: 'une police libre, livrée avec sa licence.' }
   },
   html: String.raw`
 <h2>Quatre sortes de visiteurs</h2>
@@ -41,12 +42,16 @@ COURS.registre.chapitre({
 <p>Séparer les <b>règles</b> de l’<b>affichage</b> a un grand intérêt : on peut tester le calcul d’une note sans lancer le site.</p>
 <p>Le projet utilise peu de bibliothèques : Next.js, React, TypeScript, Tailwind, et une pour les e-mails. La base et les tests utilisent ce que Node.js fournit déjà.</p>
 <h2>Ce qui ne quitte pas la machine</h2>
-<p>Les clés et les mots de passe sont dans un fichier de réglages, ignoré par Git. Un modèle, sans aucune valeur, donne la liste des réglages possibles.</p>
-<p>Chaque service extérieur est <b>facultatif</b>. Sans clé de traduction ou de prix, le site marche quand même, avec une fonction en moins.</p>`,
+<p>Les clés et les mots de passe sont dans un fichier de réglages, ignoré par Git. Un modèle, sans aucun secret, donne la liste des réglages possibles.</p>
+<p>Chaque service extérieur est <b>facultatif</b>. Sans clé de traduction ou de prix, le site marche quand même, avec une fonction en moins.</p>
+<h2>Les fichiers à la racine</h2>
+<p>À côté du <code>README</code>, le projet contient un fichier <code>AGENTS.md</code>. Next.js y écrit lui-même un bloc destiné aux assistants de programmation : cette version change des noms et des conventions, il faut lire la documentation fournie avant d’écrire du code. Le bloc revient à chaque lancement du serveur de développement : le supprimer ne sert à rien.</p><p>La police utilisée pour dessiner les images d’aperçu est accompagnée de son fichier de licence, comme l’exige sa licence libre.</p>`,
   ateliers: [],
   questions: [
     { id: 'role', q: 'Que fait le garde d’entrée ?', choix: ['Il dessine les pages', 'Il regarde chaque demande avant de la laisser passer', 'Il sauvegarde la base'], bonne: 1, explication: 'Il passe avant toutes les pages.' },
     { id: 'lib', q: 'Pourquoi séparer les règles de l’affichage ?', choix: ['Pour les tester sans lancer le site', 'Pour que le site soit plus joli', 'Parce que React l’exige'], bonne: 0, explication: 'Une règle seule se vérifie en une ligne.' },
-    { id: 'facultatif', q: 'Le site marche même si le service de traduction est en panne.', vf: true, explication: 'Chaque service extérieur est facultatif.' }
+    { id: 'facultatif', q: 'Le site marche même si le service de traduction est en panne.', vf: true, explication: 'Chaque service extérieur est facultatif.' },
+    { id: 'agents-qui', q: 'À qui s’adresse <code>AGENTS.md</code> ?', choix: ['Aux assistants de programmation qui modifient le projet', 'Aux visiteurs', 'Aux moteurs de recherche'], bonne: 0, explication: 'Ils risquent sinon d’utiliser d’anciennes habitudes.' },
+    { id: 'agents-revient', q: 'Supprimer le bloc de <code>AGENTS.md</code> l’enlève pour de bon.', vf: false, explication: 'Le serveur de développement le remet.' }
   ]
 });

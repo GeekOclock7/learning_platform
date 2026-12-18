@@ -31,7 +31,7 @@ db.run('VACUUM INTO ?', [out], err =&gt; {
 <p>The first step hides a trap. On Linux, a USB drive appears in a folder. If it’s unplugged, the folder still exists, but empty, <b>on the machine’s own disk</b>. The script would then have filled that disk, thinking it was writing to the drive. So it checks that the drive is really there.</p>
 <h2>Is the drive really there?</h2>
 <p>Linux keeps a list of mounted disks. The script reads it and looks for the drive’s folder:</p><pre>fs.readFileSync('/proc/self/mounts', 'utf8').split('\n')
-  .some(line =&gt; line.split(' ')[1] === driveFolder);</pre><p>The drive is mounted when it’s needed, then unmounted after two minutes. So if the power goes out, there is very little chance that it is being written to. On Windows, the same function checks that the drive exists.</p>
+  .some(line =&gt; line.split(' ')[1] === driveFolder);</pre><p>The drive is mounted when it’s needed, then unmounted after two minutes. So if the power goes out, there is very little chance that it is being written to. On the PC, the destination is a folder on the Windows disk, always there.</p>
 <h2>Keeping the right dates</h2>
 <pre>const KEEP = { days: 14, weeks: 12, months: 12 };</pre>
 <p>All the copies from the last 14 days, then one per week for 12 weeks, then one per month for 12 months. Fewer than 40 copies are enough to go back to yesterday or to six months ago.</p>

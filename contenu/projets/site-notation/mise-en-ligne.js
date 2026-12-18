@@ -1,16 +1,22 @@
 COURS.registre.chapitre({
   id: 'mise-en-ligne', projet: 'site-notation', titre: 'La mise en ligne',
   resume: 'Tu sauras mettre à jour un site d’un double-clic, sans le couper.',
-  notions: ['louer-serveur', 'deploiement', 'script', 'pare-feu', 'service'],
+  notions: ['louer-serveur', 'deploiement', 'script', 'pare-feu', 'service', 'installer-logiciel'],
   exemples: {
     'louer-serveur': { section: 'un-serveur-prepare-une-fois', texte: 'un script qui règle tout, et qu’on peut relancer.' },
     'deploiement': { section: 'cinq-garde-fous', texte: 'le pire cas : rien n’a changé.' },
     'script': { section: 'd-un-double-clic', texte: 'de longues commandes cachées derrière un nom clair.' },
     'pare-feu': { section: 'un-serveur-prepare-une-fois', texte: 'une machine sans aucun port web ouvert.' },
-    'service': { section: 'un-programme-bien-enferme', texte: 'un site qui ne peut pas modifier le reste du système.' }
+    'service': { section: 'un-programme-bien-enferme', texte: 'un site qui ne peut pas modifier le reste du système.' },
+    'installer-logiciel': { section: 'preparer-un-serveur-neuf', texte: 'des paquets, des mises à jour automatiques et un dépôt signé.' }
   },
   html: String.raw`
 <div class="note"><p>Ce chapitre explique la méthode. Les détails propres au vrai serveur ne sont pas donnés.</p></div>
+<h2>Préparer un serveur neuf</h2>
+<p>Un script, lancé une fois sur un serveur Ubuntu neuf, enchaîne :</p><pre>apt-get install -yq curl ca-certificates gnupg ufw fail2ban unattended-upgrades sqlite3 rsync unzip
+dpkg-reconfigure -f noninteractive unattended-upgrades
+fallocate -l 2G /swapfile &amp;&amp; chmod 600 /swapfile &amp;&amp; mkswap /swapfile &amp;&amp; swapon /swapfile
+timedatectl set-timezone Europe/Paris</pre><ul><li>les outils (pare-feu, SQLite, rsync) et les <b>mises à jour de sécurité automatiques</b> ;</li><li>une <b>mémoire d’échange</b> de 2 Go, pour qu’une compilation gourmande ne soit pas tuée faute de mémoire ;</li><li>le fuseau horaire de Paris, pour que les tâches planifiées partent à l’heure française ;</li><li>Node.js installé depuis le dépôt signé de son éditeur, déclaré avec <code>signed-by=</code> ;</li><li>un utilisateur système sans connexion possible, pour faire tourner le site.</li></ul><p>Le correcteur de français, un programme Java, tourne aussi comme service, avec un plafond de mémoire : il ne doit pas prendre toute celle du petit serveur. Le serveur est reproductible : on peut le refaire à l’identique.</p>
 <h2>Un serveur préparé une fois</h2>
 <p>Le site tourne sur un serveur loué, sous Linux. Un script l’a préparé : mises à jour de sécurité, compte réservé au site, connexion par clé, pare-feu. On peut le relancer sans danger : ce qui est déjà fait n’est pas refait.</p>
 <p>Les visiteurs passent par un <b>tunnel</b>. Le site n’écoute que sur <code>127.0.0.1</code>, la machine elle-même. Aucun port web n’est donc ouvert sur Internet.</p>
@@ -43,6 +49,9 @@ pause</pre>
   questions: [
     { id: 'cote', q: 'La fabrication de la nouvelle version échoue. Que voient les visiteurs ?', choix: ['Une page d’erreur', 'L’ancienne version, comme avant', 'Une page blanche'], bonne: 1, explication: 'Elle se fait à côté du site en marche.' },
     { id: 'deuxfois', q: 'Que se passe-t-il si on lance deux fois le retour en arrière ?', choix: ['On revient à la version la plus récente', 'Le site est effacé', 'On recule de deux versions'], bonne: 0, explication: 'C’est un échange : le deuxième annule le premier.' },
-    { id: 'donnees', q: 'Une mise à jour du code ne doit jamais remplacer la base de données.', vf: true, explication: 'Elle contient tout le travail des membres.' }
+    { id: 'donnees', q: 'Une mise à jour du code ne doit jamais remplacer la base de données.', vf: true, explication: 'Elle contient tout le travail des membres.' },
+    { id: 'prep-maj', q: 'À quoi sert <code>unattended-upgrades</code> ?', choix: ['À installer seul les mises à jour de sécurité', 'À sauvegarder', 'À bloquer les robots'], bonne: 0, explication: 'Le serveur reste à jour sans y penser.' },
+    { id: 'prep-swap', q: 'Pourquoi une mémoire d’échange ?', choix: ['Pour stocker les images', 'Pour qu’une compilation gourmande ne soit pas tuée', 'Pour accélérer le réseau'], bonne: 1, explication: 'Elle sert de réserve sur le disque.' },
+    { id: 'prep-signed', q: 'Que garantit <code>signed-by=</code> ?', choix: ['Un téléchargement plus rapide', 'Une licence libre', 'Seuls les paquets signés par cette clé sont acceptés'], bonne: 2, explication: 'Un paquet modifié en route serait refusé.' }
   ]
 });

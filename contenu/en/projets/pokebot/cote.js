@@ -61,7 +61,12 @@ const tol = Math.max(3 * 1.4826 * mad, 0.35 * med);</pre><p><code>Math.abs</code
 <h2>The curve</h2>
 <p>To draw the history, PokéBot redoes the calculation <b>as it would have been on each past day</b>, with only the sales known at that time. So the curve shows what the site would have displayed, not a story arranged afterward. It is drawn in SVG in the browser, with a dot for each sale.</p>
 <h2>Checking a doubtful value</h2>
-<ol><li>Open the list of sales used: look for a lot, another version, another language.</li><li>Set the wrong one aside. It isn’t deleted, and the value is recalculated right away.</li><li>Look at the period and the number of sales.</li><li>Compare with the indicative price.</li></ol>`,
+<ol><li>Open the list of sales used: look for a lot, another version, another language.</li><li>Set the wrong one aside. It isn’t deleted, and the value is recalculated right away.</li><li>Look at the period and the number of sales.</li><li>Compare with the indicative price.</li></ol>
+<h2>Measuring the price’s quality</h2>
+<p>Every night, a report goes back over each sale of the last 7 days. It looks at the price as it was <b>the day before</b> the sale, and measures how far off it was: the median gap, and the share of sales within 25% of the price.</p><p>It compares with the previous day’s price, because today’s already includes the sale: it would be judged on an answer it knows. The results are sorted by confidence level, to check that “high” confidence really is wrong less often than “low”. Only usable, ungraded, normal-version sales count.</p>
+<h2>Searching in English</h2>
+<p>The catalog, the images and some prices are better documented in English. So the server translates names: a table of common words in card names, and a dictionary of Pokémon names loaded by the browser.</p><pre>const FR_TO_EN_WORDS = {
+  'brillant': 'shining', 'obscur': 'dark', 'chromatique': 'shiny', …</pre><p>The translation is used to <b>find</b> the card elsewhere, never to calculate the price, which stays based on French sales.</p>`,
   ateliers: [{ id: 'periode', type: 'javascript', titre: 'Find the period', consigne: '<p><code>salesSince</code> gives the number of sales for each duration. Complete the loop to return the <b>first</b> duration that has <b>at least 5 sales</b>. (Simplified version, written for the lesson.)</p>',
     indice: 'Inside the loop: <code>if (salesSince[days] &gt;= 5) { return days; }</code>. <code>return</code> also stops the loop.',
     depart: 'function choosePeriod(salesSince) {\n  for (const days of [3, 7, 14, 30, 90]) {\n    // To complete\n  }\n  return 90;\n}\n\nconsole.log(choosePeriod({ 3: 1, 7: 2, 14: 6, 30: 9, 90: 20 }));', solution: 'function choosePeriod(salesSince) {\n  for (const days of [3, 7, 14, 30, 90]) {\n    if (salesSince[days] >= 5) { return days; }\n  }\n  return 90;\n}\n\nconsole.log(choosePeriod({ 3: 1, 7: 2, 14: 6, 30: 9, 90: 20 }));',
@@ -72,6 +77,9 @@ const tol = Math.max(3 * 1.4826 * mad, 0.35 * med);</pre><p><code>Math.abs</code
     { id: 'fiable', q: 'What does <code>reliable: false</code> mean?', choix: ['The calculation crashed', 'There are too few sales to rely on it', 'The card is fake'], bonne: 1, explication: 'The price is displayed, with a warning.' },
     { id: 'frais', q: 'Why does PokéBot remove the fees from eBay sales?', choix: ['To lower the market value', 'To compare prices of the same kind', 'Because Vinted requires it'], bonne: 1, explication: 'Vinted shows prices without fees. You need the same basis.' },
     { id: 'aberrant', q: 'What happens to a sale that is very far from the others?', choix: ['It is removed from the calculation', 'It is doubled', 'It becomes the market value'], bonne: 0, explication: 'The rule is the same for all, unless you approved it by hand.' },
-    { id: 'indicatif', q: 'An “indicative” price is less reliable than a market value.', vf: true, explication: 'It comes from asking prices, not from real sales.' }
+    { id: 'indicatif', q: 'An “indicative” price is less reliable than a market value.', vf: true, explication: 'It comes from asking prices, not from real sales.' },
+    { id: 'bilan-veille', q: 'Why judge the price from the day before a sale?', choix: ['Today’s already includes the sale', 'It’s lower', 'Out of habit'], bonne: 0, explication: 'Otherwise it would know the answer.' },
+    { id: 'bilan-niveaux', q: 'Why sort the report by confidence level?', choix: ['To show it in colors', 'To check that high confidence is wrong less often', 'To go faster'], bonne: 1, explication: 'The confidence level must tell the truth.' },
+    { id: 'traduire', q: 'What is the name translation for?', choix: ['Calculating the price', 'Selling abroad', 'Finding the card in English sources'], bonne: 2, explication: 'The price itself stays French.' }
   ]
 });

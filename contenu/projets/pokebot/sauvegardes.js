@@ -31,7 +31,7 @@ db.run('VACUUM INTO ?', [out], err =&gt; {
 <p>La première étape cache un piège. Sous Linux, une clé USB apparaît dans un dossier. Si elle est débranchée, le dossier existe toujours, mais vide, <b>sur le disque de la machine</b>. Le script aurait alors rempli ce disque en croyant écrire sur la clé. Il contrôle donc que la clé est vraiment là.</p>
 <h2>La clé est-elle vraiment là ?</h2>
 <p>Linux tient une liste des disques montés. Le script la lit, et cherche le dossier de la clé :</p><pre>fs.readFileSync('/proc/self/mounts', 'utf8').split('\n')
-  .some(ligne =&gt; ligne.split(' ')[1] === dossierDeLaCle);</pre><p>La clé est montée au moment de s’en servir, puis démontée après deux minutes. En cas de coupure de courant, il y a donc très peu de chances qu’elle soit en train d’écrire. Sous Windows, la même fonction vérifie que le lecteur existe.</p>
+  .some(ligne =&gt; ligne.split(' ')[1] === dossierDeLaCle);</pre><p>La clé est montée au moment de s’en servir, puis démontée après deux minutes. En cas de coupure de courant, il y a donc très peu de chances qu’elle soit en train d’écrire. Sur le PC, la destination est un dossier du disque de Windows, toujours présent.</p>
 <h2>Garder les bonnes dates</h2>
 <pre>const KEEP = { days: 14, weeks: 12, months: 12 };</pre>
 <p>Toutes les copies des 14 derniers jours, puis une par semaine pendant 12 semaines, puis une par mois pendant 12 mois. Moins de 40 copies suffisent pour revenir à hier ou à il y a six mois.</p>

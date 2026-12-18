@@ -37,7 +37,7 @@ COURS.registre.chapitre({
 <p>If PokéBot runs on two machines at once, the bot is connected twice and everything arrives in duplicate. The project’s rule is strict: <b>only one machine at a time</b>.</p>
 <h2>Finding a channel by its name</h2>
 <p>The bot doesn’t keep each channel’s number. It searches by <b>name</b>, after removing accents, capital letters and signs:</p><pre>const n = x =&gt; String(x || '').toLowerCase().normalize('NFD')
-  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');</pre><p>“Price Moves” and “price-moves” then become identical. If you recreate a channel, there’s nothing to set up.</p>
+  .replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');</pre><p>“Daily Prices” and “daily-prices” then become identical. If you recreate a channel, there’s nothing to set up.</p>
 <h2>The weekly report</h2>
 <p>Every Monday morning, the bot sends one report per set, one every 20 seconds. It keeps the previous report to show what changed.</p><p>The functions that compose the text are <b>pure</b>: you give them market values, they give back a message, without reading the database or talking to Discord. So you can check them without sending anything.</p>
 <h2>Not repeating itself</h2>

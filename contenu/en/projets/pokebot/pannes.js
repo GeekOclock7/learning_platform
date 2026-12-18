@@ -1,7 +1,7 @@
 COURS.registre.chapitre({
   id: 'pannes', projet: 'pokebot', titre: 'Troubleshooting PokéBot',
   resume: 'You’ll learn to start from a symptom and trace it back to the cause, with real failures from the project.',
-  notions: ['depannage', 'service', 'http', 'surveillance', 'memoire-pleine', 'disque-montage', 'tube-redirection'],
+  notions: ['depannage', 'service', 'http', 'surveillance', 'memoire-pleine', 'disque-montage', 'tube-redirection', 'profilage'],
   exemples: {
     depannage: { section: 'real-failures', texte: 'six real failures, their cause and their fix.' },
     service: { section: 'four-windows-into-the-site', texte: 'the service’s log, the first place to look.' },
@@ -9,7 +9,8 @@ COURS.registre.chapitre({
     'surveillance': { section: 'reading-pokebot-s-log', texte: 'an “alive” line whose absence is a signal.' },
     'memoire-pleine': { section: 'real-failures', texte: 'a crash every 1 hour 35, given away by its regularity.' },
     'disque-montage': { section: 'when-the-disk-fills-up', texte: 'what to delete, and what never to touch.' },
-    'tube-redirection': { section: 'reading-pokebot-s-log', texte: 'keeping only the important lines of a long log.' }
+    'tube-redirection': { section: 'reading-pokebot-s-log', texte: 'keeping only the important lines of a long log.' },
+    'profilage': { section: 'the-black-box-for-freezes', texte: 'an almost empty profile, pointing at the disk.' }
   },
   html: String.raw`
 <h2>Four windows into the site</h2>
@@ -41,7 +42,9 @@ COURS.registre.chapitre({
 <h2>After the repair</h2>
 <p>A restart that seems to work isn’t enough. Wait for the “alive” line, run the check script, then keep an eye on the log for a few minutes.</p>
 <h2>The golden rules</h2>
-<ol><li>Only one machine runs the site at a time.</li><li>Never copy an open database by hand.</li><li>Never change the code directly on the site’s machine.</li><li>Before a risky action, have a backup less than 24 hours old.</li><li>No secrets in a message, or in a log you share.</li></ol>`,
+<ol><li>Only one machine runs the site at a time.</li><li>Never copy an open database by hand.</li><li>Never change the code directly on the site’s machine.</li><li>Before a risky action, have a backup less than 24 hours old.</li><li>No secrets in a message, or in a log you share.</li></ol>
+<h2>The black box for freezes</h2>
+<p>To find out why the site froze, the server can record a processor profile with Node.js’s <code>inspector</code> module. It’s only active if a setting asks for it in <code>.env</code>, then after a restart: profiling all the time costs resources.</p><p>The result was surprising: during freezes, almost no calculation. Node.js was <b>waiting</b> for the Pi’s memory card. The cause was the disk, not the code. Measure first, conclude after.</p>`,
   ateliers: [{ id: 'enquete', type: 'terminal', systeme: 'linux', titre: 'The full investigation', consigne: '<p>The bot sends nothing anymore and the site doesn’t respond. Find the cause with the log, free up space <b>without touching <code>prices.db</code></b>, restart the <code>bot</code> service and check with <code>curl http://localhost:3333</code>.</p>',
     indice: '<code>journalctl -u bot -n 5</code>, then <code>df -h</code>, then <code>ls -l</code>. The culprit is <code>old-log.log</code>.',
     fichiers: { 'prices.db': 'sales: 1250\n', 'old-log.log': 'lots of lines\n', 'server.js': '// the site\n' }, machine: { disque: { base: 30, fichiers: { 'old-log.log': 58, 'prices.db': 12 } }, services: { bot: { etat: 'failed', port: 3333, reponse: 'PokéBot is online', journal: ['Alive', 'Alive', 'Error: disk full, cannot write'], si: { disque: 90 }, panne: 'Error: disk full, cannot write' } } },
@@ -52,6 +55,8 @@ COURS.registre.chapitre({
     { id: 'apres', q: 'What should you do after fixing it?', choix: ['Forget it', 'Add something to prevent or detect the same failure', 'Change languages'], bonne: 1, explication: 'That’s how a project becomes solid.' },
     { id: 'blocage', q: 'What does “Blocked for 850 ms” mean?', choix: ['The program couldn’t do anything during that time', 'The site was hacked', 'The disk is full'], bonne: 0, explication: 'The line names what was running at that moment.' },
     { id: 'copier', q: 'The disk is full. What do you delete first?', choix: ['The database', 'What recreates itself', 'The backups'], bonne: 1, explication: 'Old logs and temporary files.' },
-    { id: 'verifier', q: 'The site responds after a restart. Are you done?', choix: ['Yes', 'Yes, if the page looks nice', 'No: you keep checking for a few minutes'], bonne: 2, explication: 'The cause may still be there.' }
+    { id: 'verifier', q: 'The site responds after a restart. Are you done?', choix: ['Yes', 'Yes, if the page looks nice', 'No: you keep checking for a few minutes'], bonne: 2, explication: 'The cause may still be there.' },
+    { id: 'boite-noire', q: 'How is the black box turned on?', choix: ['With a setting in .env, then a restart', 'It always runs', 'Through Discord'], bonne: 0, explication: 'It’s off by default.' },
+    { id: 'profil-vide', q: 'What did an almost empty profile during a freeze mean?', choix: ['The code calculated too much', 'The program was waiting for the disk', 'The profile was broken'], bonne: 1, explication: 'The cause was outside.' }
   ]
 });

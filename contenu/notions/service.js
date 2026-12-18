@@ -13,7 +13,34 @@ COURS.registre.notion({
 <p>Tout ce qu’un service écrit va dans un journal :</p>
 <pre>journalctl -u site -n 20</pre>
 <p><code>-u site</code> choisit le service, <code>-n 20</code> montre les 20 dernières lignes. La cause d’une panne s’y trouve le plus souvent.</p>
-<p>Windows a l’équivalent : ses propres services, et le Planificateur de tâches.</p>`,
+<p>Windows a l’équivalent : ses propres services, et le Planificateur de tâches.</p>
+<h2>Le fichier qui décrit un service</h2>
+<p>systemd lit une petite fiche par service, par exemple <code>/etc/systemd/system/site.service</code> :</p>
+<pre>[Unit]
+Description=Mon site
+After=network-online.target
+
+[Service]
+User=site
+WorkingDirectory=/home/site/app
+ExecStart=/usr/bin/node serveur.js
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</pre>
+<p>On y lit : qui lance le programme, depuis quel dossier, avec quelle commande, et « relance-le toujours s’il s’arrête ». Après chaque modification, <code>sudo systemctl daemon-reload</code> fait relire les fiches.</p>
+<h2>Compléter sans toucher à la fiche</h2>
+<p>Pour régler un service sur une seule machine, on n’édite pas la fiche commune : on ajoute un <b>complément</b> (en anglais <i>drop-in</i>) dans un dossier <code>site.service.d/</code>. systemd le lit après la fiche, et ses lignes l’emportent :</p>
+<pre># /etc/systemd/system/site.service.d/petite-machine.conf
+[Service]
+MemoryMax=3G</pre>
+<p><code>MemoryMax</code> plafonne la mémoire du service : s’il dépasse, c’est lui qui est arrêté, pas toute la machine.</p>
+<h2>Un minuteur plutôt que cron</h2>
+<p>Un <b>timer</b> systemd lance un service à heure fixe :</p>
+<pre>[Timer]
+OnCalendar=*-*-* 05:30:00
+Persistent=true</pre>
+<p><code>OnCalendar</code> veut dire « tous les jours à 5 h 30 ». <code>Persistent=true</code> rattrape l’heure manquée si la machine était éteinte à ce moment-là.</p>`,
   ateliers: [{ id: 'relancer', type: 'terminal', systeme: 'linux', titre: 'Un site arrêté', consigne: '<p><code>curl http://localhost:3000</code> demande la page au site. Essaie : personne ne répond. Regarde l’état du service <code>site</code>, démarre-le, puis vérifie avec <code>curl</code>.</p>',
     indice: '<code>systemctl status site</code>, puis <code>sudo systemctl start site</code>, puis <code>curl http://localhost:3000</code>.',
     machine: { services: { site: { etat: 'inactive', port: 3000, reponse: '<h1>Bienvenue</h1>', journal: ['Service démarré', 'Service arrêté'] } } },

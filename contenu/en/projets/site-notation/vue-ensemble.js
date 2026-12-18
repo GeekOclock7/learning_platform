@@ -1,11 +1,12 @@
 COURS.registre.chapitre({
   id: 'vue-ensemble', projet: 'site-notation', titre: 'Overview',
   resume: 'You’ll be able to name the parts of the site and follow a visit from start to finish.',
-  notions: ['client-serveur', 'framework-web', 'reglages-secrets'],
+  notions: ['client-serveur', 'framework-web', 'reglages-secrets', 'licences'],
   exemples: {
     'client-serveur': { section: 'the-path-of-a-visit', texte: 'five steps between your click and the page.' },
     'framework-web': { section: 'the-project-s-folders', texte: 'one folder per address, and the rules kept apart.' },
-    'reglages-secrets': { section: 'what-never-leaves-the-machine', texte: 'a shared template, values kept secret.' }
+    'reglages-secrets': { section: 'what-never-leaves-the-machine', texte: 'a shared template, values kept secret.' },
+    'licences': { section: 'the-files-at-the-root', texte: 'a free font, shipped with its license.' }
   },
   html: String.raw`
 <h2>Four kinds of visitors</h2>
@@ -41,12 +42,16 @@ COURS.registre.chapitre({
 <p>Keeping the <b>rules</b> apart from the <b>display</b> has a big advantage: you can test how a rating is calculated without starting the site.</p>
 <p>The project uses few libraries: Next.js, React, TypeScript, Tailwind, and one for emails. The database and the tests use what Node.js already provides.</p>
 <h2>What never leaves the machine</h2>
-<p>Keys and passwords are in a settings file that Git ignores. A template, without any value, lists the possible settings.</p>
-<p>Each outside service is <b>optional</b>. Without a translation or price key, the site still works, with one feature less.</p>`,
+<p>Keys and passwords are in a settings file that Git ignores. A template, without any secret, lists the possible settings.</p>
+<p>Each outside service is <b>optional</b>. Without a translation or price key, the site still works, with one feature less.</p>
+<h2>The files at the root</h2>
+<p>Next to the <code>README</code>, the project contains an <code>AGENTS.md</code> file. Next.js itself writes a block in it meant for coding assistants: this version changes names and conventions, so the supplied documentation must be read before writing code. The block comes back each time the development server starts: deleting it is pointless.</p><p>The font used to draw the preview images comes with its license file, as its free license requires.</p>`,
   ateliers: [],
   questions: [
     { id: 'role', q: 'What does the gatekeeper do?', choix: ['It draws the pages', 'It looks at each request before letting it through', 'It backs up the database'], bonne: 1, explication: 'It runs before every page.' },
     { id: 'lib', q: 'Why keep the rules apart from the display?', choix: ['To test them without starting the site', 'To make the site prettier', 'Because React requires it'], bonne: 0, explication: 'A rule on its own can be checked in one line.' },
-    { id: 'facultatif', q: 'The site works even if the translation service is down.', vf: true, explication: 'Each outside service is optional.' }
+    { id: 'facultatif', q: 'The site works even if the translation service is down.', vf: true, explication: 'Each outside service is optional.' },
+    { id: 'agents-qui', q: 'Who is <code>AGENTS.md</code> for?', choix: ['Coding assistants that change the project', 'Visitors', 'Search engines'], bonne: 0, explication: 'Otherwise they may rely on old habits.' },
+    { id: 'agents-revient', q: 'Deleting the block from <code>AGENTS.md</code> removes it for good.', vf: false, explication: 'The development server puts it back.' }
   ]
 });

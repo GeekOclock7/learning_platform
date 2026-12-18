@@ -36,13 +36,24 @@ COURS.registre.chapitre({
 <p>It’s an excellent idea to borrow: rather than relying on memory, let a program check the <b>complete list</b>.</p>
 <h2>Blocking without punishing the innocent</h2>
 <p>At first, readers from the same school or mobile network blocked each other. They share the same address. On top of that, Next.js prepares the pages behind visible links in advance: these hidden requests counted too.</p>
-<p>The solution: take these hidden requests into account in the calculation. And when a limit is reached, the visitor sees a real page asking them to wait a little, with the code <code>429</code>.</p>`,
+<p>The solution: take these hidden requests into account in the calculation. And when a limit is reached, the visitor sees a real page asking them to wait a little, with the code <code>429</code>.</p>
+<h2>Managing accounts and roles</h2>
+<p>The administrator sees the list of accounts and can change a role, grant a badge or delete an account. The decision rules are <b>pure functions</b>, separate from the database: they’re tested without a server. Among other things, they prevent an action from leaving the site without any administrator. Here’s a <b>rewritten</b> example, which isn’t the project’s code:</p><pre>function roleChangeError(target, newRole, adminCount) {
+  if (target.role === "admin" &amp;&amp; newRole !== "admin" &amp;&amp; adminCount &lt;= 1)
+    return "There must be one administrator left.";
+  return null; // null: allowed
+}</pre><p>Every action is checked again on the server: a button hidden in the page never protects anything.</p>
+<h2>The reviewer pages</h2>
+<p>A public page presents each reviewer: their introduction, written in the rating area, their latest reviews and their average score. Knowing who writes builds trust, and the average helps place a strict or generous reviewer.</p>`,
   ateliers: [
     { id: 'exercice-oubli', type: 'javascript', titre: 'Find the forgotten page', consigne: '<p>Complete <code>forgottenPages</code>: it returns the pages that are in <b>neither</b> of the two lists.</p>', indice: '<code>return pages.filter(p =&gt; !publicPages.includes(p) &amp;&amp; !memberPages.includes(p));</code>', depart: 'const publicPages = ["/", "/rankings"];\nconst memberPages = ["/my-lists"];\n\nfunction forgottenPages(pages) {\n  return [];\n}\n\nconsole.log(forgottenPages(["/", "/rankings", "/my-lists", "/statistics"]));', solution: 'const publicPages = ["/", "/rankings"];\nconst memberPages = ["/my-lists"];\n\nfunction forgottenPages(pages) {\n  return pages.filter(p => !publicPages.includes(p) && !memberPages.includes(p));\n}\n\nconsole.log(forgottenPages(["/", "/rankings", "/my-lists", "/statistics"]));', attendu: { tests: [{ expression: 'forgottenPages(["/", "/rankings", "/my-lists", "/statistics"]).join()', vaut: '/statistics', message: 'The /statistics page isn’t classified anywhere.' }, { expression: 'forgottenPages(["/", "/my-lists"]).length', vaut: 0, message: 'Here, every page is classified.' }] } }
   ],
   questions: [
     { id: 'ordre', q: 'Why check the visitor’s pace before reading the database?', choix: ['To avoid working for an abusive request', 'To display it', 'Out of habit'], bonne: 0, explication: 'A quick refusal costs little.' },
     { id: 'oubli', q: 'Someone adds a page and forgets to choose who can see it. What happens?', choix: ['It becomes public', 'A test fails and blocks the deployment', 'Nothing'], bonne: 1, explication: 'The test goes through every page.' },
-    { id: 'ecole', q: 'Why did students block each other?', choix: ['They had the same password', 'The site was down', 'They shared the same address'], bonne: 2, explication: 'A limit per address affects the whole group.' }
+    { id: 'ecole', q: 'Why did students block each other?', choix: ['They had the same password', 'The site was down', 'They shared the same address'], bonne: 2, explication: 'A limit per address affects the whole group.' },
+    { id: 'roles-pures', q: 'Why write the rules as pure functions?', choix: ['To test them without a database or browser', 'To keep them secret', 'To go faster online'], bonne: 0, explication: 'One input, one answer, nothing else.' },
+    { id: 'roles-admin', q: 'What risk does the “one administrator must remain” rule avoid?', choix: ['A slow site', 'Wrong scores', 'Nobody could manage the site anymore'], bonne: 2, explication: 'A misclick mustn’t lock the site.' },
+    { id: 'testeurs-moyenne', q: 'What is a reviewer’s average score for?', choix: ['Ranking them', 'Placing how strict they are', 'Calculating the final score'], bonne: 1, explication: 'A 70 doesn’t mean the same thing for everyone.' }
   ]
 });

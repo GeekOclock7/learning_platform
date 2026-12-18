@@ -17,7 +17,7 @@ COURS.registre.chapitre({
 *.log
 *.pem
 *.key</pre>
-<p>Les réglages secrets, les bases, les journaux et les clés restent hors du dépôt. La ligne avec <code>!</code> fait une exception pour le modèle, qui ne contient aucune valeur. Même un dépôt <b>privé</b> suit cette règle : il peut être partagé ou devenir public un jour.</p>
+<p>Les réglages secrets, les bases, les journaux et les clés restent hors du dépôt. La ligne avec <code>!</code> fait une exception pour le modèle, qui ne contient aucun secret : seuls quelques réglages sans danger, comme le port du serveur d’e-mails, y ont une valeur par défaut. Même un dépôt <b>privé</b> suit cette règle : il peut être partagé ou devenir public un jour.</p>
 <h2>Relire avant d’appliquer</h2>
 <p>Chaque changement se fait sur une branche. Les plus gros sont accompagnés d’un fichier <code>.diff</code> : les lignes retirées, les lignes ajoutées. On relit, on pose des questions, puis on accepte.</p>
 <h2>Écrire le pourquoi</h2>
@@ -28,7 +28,7 @@ COURS.registre.chapitre({
 <p>Le nom d’une console était écrit de deux façons : « Playstation 3 » et « PlayStation 3 ». Une liste de corrections les réunit, une seule fois, au démarrage. Chacune est notée dans la base et peut être <b>annulée</b>.</p>
 <p>Les cas douteux sont listés à part, et jamais corrigés d’office. « Rien n’est deviné », dit un commentaire du projet.</p>
 <h2>Essayer sans risque</h2>
-<p>Pour voir un nouveau style, un double-clic copie la base dans un dossier provisoire et lance le site sur un autre port. On peut tout casser : les vraies données ne sont pas là, et rien n’est en ligne.</p>
+<p>Pour voir un nouveau style, un double-clic copie la base dans un dossier à part, dans les données locales de Windows, et lance le site sur un autre port. On peut tout casser : les vraies données ne sont pas là, et rien n’est en ligne.</p>
 <h2>Ce que tu peux reprendre</h2>
 <ul><li>Séparer les règles de l’affichage, pour les tester seules.</li>
 <li>Mettre les contrôles <b>sur le chemin</b>, pas dans ta mémoire.</li>
