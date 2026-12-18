@@ -1,5 +1,5 @@
 COURS.registre.notion({
-  id: 'validation', titre: 'Vérifier ce qu’envoie un visiteur', synonymes: ['validation', 'liste blanche', 'saisie', 'formulaire'],
+  id: 'validation', titre: 'Vérifier ce qu’envoie un visiteur', synonymes: ['validation', 'liste blanche', 'saisie'],
   theme: 'securite', niveau: 'intermédiaire', duree: '8 min', avant: ['injection', 'expression-reguliere'],
   resume: 'Tu sauras décider ce qu’un serveur accepte, et refuser clairement le reste.',
   html: String.raw`

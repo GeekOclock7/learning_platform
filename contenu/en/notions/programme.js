@@ -1,5 +1,5 @@
 COURS.registre.notion({
-  id: 'programme', titre: 'What is a program?', synonymes: ['program', 'software', 'application', 'process'],
+  id: 'programme', titre: 'What is a program?', synonymes: ['program', 'software', 'application'],
   theme: 'debuter', niveau: 'beginner', duree: '7 min', avant: ['fichier-dossier'],
   resume: 'You will know what a program is, what happens when you launch one, and what Windows or Linux is for.',
   html: String.raw`

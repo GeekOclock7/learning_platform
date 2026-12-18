@@ -1,5 +1,5 @@
 COURS.registre.notion({
-  id: 'programme', titre: 'Qu’est-ce qu’un programme ?', synonymes: ['programme', 'logiciel', 'application', 'processus'],
+  id: 'programme', titre: 'Qu’est-ce qu’un programme ?', synonymes: ['programme', 'logiciel', 'application'],
   theme: 'debuter', niveau: 'débutant', duree: '7 min', avant: ['fichier-dossier'],
   resume: 'Tu sauras ce qu’est un programme, ce qui se passe quand tu le lances, et à quoi sert Windows ou Linux.',
   html: String.raw`
