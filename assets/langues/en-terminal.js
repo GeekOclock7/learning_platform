@@ -240,6 +240,25 @@
     'L’accès au chemin d’accès « {0} » est refusé.': 'Access to the path \'{0}\' is denied.',
     'Impossible de trouver une partie du chemin d’accès « {0} ».': 'Could not find a part of the path \'{0}\'.',
     // Redirection
-    'La cible est un dossier. Il faut un nom de fichier.': 'The target is a folder. A file name is needed.'
+    'La cible est un dossier. Il faut un nom de fichier.': 'The target is a folder. A file name is needed.',
+    // Processus
+    'voit et arrête les programmes qui tournent': 'shows and stops running programs',
+    'Chaque ligne est un processus. Le PID est son numéro : c’est lui qu’on donne à kill.': 'Each line is a process. The PID is its number: it’s what you give to kill.',
+    'Le vrai top se met à jour en direct, et q le quitte. Ici, il montre un seul instant, trié par processeur utilisé.': 'The real top updates live, and q quits it. Here, it shows a single moment, sorted by processor use.',
+    'processus triés par processeur utilisé': 'processes sorted by processor use',
+    'Donne le numéro du processus, son PID. La commande ps le montre.': 'Give the process number, its PID. The ps command shows it.',
+    'Aucun processus ne porte ce numéro. Regarde la liste avec ps.': 'No process has this number. Look at the list with ps.',
+    'Ce processus appartient à « {0} ». Il faut les droits d’administrateur : sudo kill {1}': 'This process belongs to “{0}”. You need administrator rights: sudo kill {1}',
+    'Le simulateur refuse : arrêter ce processus fermerait le système ou ton terminal.': 'The simulator refuses: stopping this process would shut down the system or your terminal.',
+    'Le programme ne répond pas au signal poli. S’il est vraiment bloqué, coupe-le net : kill -9 {0}': 'The program doesn’t respond to the polite signal. If it’s really stuck, cut it off: kill -9 {0}',
+    'Processus coupé net : il n’a pas pu ranger ses fichiers.': 'Process cut off: it couldn’t tidy up its files.',
+    'Arrêté par un signal, relancé par systemd': 'Stopped by a signal, restarted by systemd',
+    'systemd l’a relancé aussitôt : son réglage Restart le demande. Pour l’arrêter vraiment : sudo systemctl stop {0}': 'systemd restarted it right away: its Restart setting asks for it. To really stop it: sudo systemctl stop {0}',
+    'Arrêté net par un signal': 'Cut off by a signal',
+    'Arrêté par un signal': 'Stopped by a signal',
+    '« {0} » ne tourne pas.': '“{0}” isn’t running.',
+    '« {0} » tourne encore.': '“{0}” is still running.',
+    'Un PID est un nombre. La commande ps les montre.': 'A PID is a number. The ps command shows them.',
+    'Les deux signaux à connaître : 15 (TERM), la demande polie envoyée par défaut, et 9 (KILL), le coup net.': 'The two signals to know: 15 (TERM), the polite request sent by default, and 9 (KILL), the hard cut.'
   });
 })(globalThis);

@@ -14,7 +14,9 @@ kill -9 4127    # le coupe net, sans lui laisser le temps de ranger</pre>
 <p>Dans le terminal, <b>Ctrl + C</b> arrête le programme lancé au premier plan.</p>
 <h2>Et un service ?</h2>
 <p>Un programme surveillé par systemd peut être relancé s’il s’arrête : c’est le cas si son réglage <code>Restart</code> le demande. Pour l’arrêter vraiment, on passe par <code>systemctl stop</code>, pas par <code>kill</code>.</p>`,
-  ateliers: [],
+  ateliers: [
+    { id: 'bloque', type: 'terminal', systeme: 'linux', titre: 'Un programme qui s’emballe', consigne: '<p>La machine rame : un programme prend presque tout le processeur. Trouve-le avec <code>top</code>, puis arrête-le. Le site, lui, doit continuer à tourner.</p>', indice: '<code>top</code> montre le coupable en premier, avec son PID. Essaie <code>kill</code> suivi du PID ; s’il ne répond pas, <code>kill -9</code> suivi du PID.', machine: { services: { site: { etat: 'active', port: 3000, reponse: 'Bienvenue', journal: ['Service démarré'], pid: 2000, relance: true } }, processus: [{ pid: 4127, commande: 'bash boucle.sh', cpu: 98, tenace: true }] }, solution: ['top', 'kill 4127', 'kill -9 4127'], attendu: [{ processus: ['boucle.sh', false] }, { service: ['site', 'active'] }], bravo: 'Le signal poli d’abord, le coup net ensuite : c’est le bon ordre.' }
+  ],
   pieges: String.raw`<ul><li><b>Commencer par <code>kill -9</code>.</b> Essaie d’abord <code>kill</code> seul : le programme peut ranger ses affaires.</li>
 <li><b>Tuer un service avec <code>kill</code>.</b> systemd peut le relancer aussitôt. Utilise <code>systemctl stop</code>.</li></ul>`,
   questions: [

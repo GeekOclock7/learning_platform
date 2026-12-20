@@ -19,6 +19,7 @@
       if (c.affiche !== undefined && !t.historique.some(function (h) { return !h.erreur && h.sortie.indexOf(c.affiche) >= 0; })) manque.push(T('Le résultat demandé n’a pas encore été affiché.'));
       if (c.hote !== undefined && t.hote() !== c.hote) manque.push(T('Tu n’es pas sur la bonne machine.'));
       if (c.service && !(t.machine && t.machine.services[c.service[0]] && t.machine.services[c.service[0]].etat === c.service[1])) manque.push(T('Le service « {0} » n’est pas dans l’état demandé.', c.service[0]));
+      if (c.processus && C.listeProcessus(t).some(function (p) { return p.commande.indexOf(c.processus[0]) >= 0; }) !== c.processus[1]) manque.push(c.processus[1] ? T('« {0} » ne tourne pas.', c.processus[0]) : T('« {0} » tourne encore.', c.processus[0]));
       if (c.disque !== undefined && C.disqueOccupe(t) > c.disque) manque.push(T('Le disque est encore trop plein.'));
       if (c.mode && C.modeFichier(t, t.resoudre(c.mode[0], t.maison)) !== c.mode[1]) manque.push(T('Les droits de « {0} » ne sont pas encore les bons.', c.mode[0]));
       if (c.depot && !G) manque.push(T('Le dossier n’est pas encore suivi par Git.'));

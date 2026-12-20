@@ -2,13 +2,15 @@
  * machine: {
  *   services: { site: { etat:'active'|'failed'|'inactive', port:3000, reponse:'…', journal:['…'],
  *                       si:{ fichier, contient }, panne:'ligne écrite si le démarrage échoue' } },
- *   disque: { base, fichiers }, distantes: { serveur: { fichiers, machine } }, modes: { 'cle.txt': '644' } } */
+ *   disque: { base, fichiers }, distantes: { serveur: { fichiers, machine } }, modes: { 'cle.txt': '644' },
+ *   processus: [{ pid: 4127, commande: 'bash boucle.sh', cpu: 98, tenace: true }] }
+ * Un service actif apparaît aussi comme processus (pid, commande, utilisateur, relance : relancé par systemd après kill). */
 (function (g) {
   'use strict';
   var C = g.COURS = g.COURS || {}, T = function () { return C.T.apply(C, arguments); };
 
   C.preparerMachine = function (t, m) {
-    t.machine = { services: {}, disque: m.disque, distantes: m.distantes || {}, modes: {} };
+    t.machine = { services: {}, disque: m.disque, distantes: m.distantes || {}, modes: {}, processus: (m.processus || []).map(function (p) { return Object.assign({}, p); }) };
     Object.keys(m.services || {}).forEach(function (n) { t.machine.services[n] = Object.assign({}, m.services[n], { journal: (m.services[n].journal || []).slice() }); });
     Object.keys(m.modes || {}).forEach(function (c) { t.machine.modes[t.afficher(t.resoudre(c, t.maison))] = m.modes[c]; });
   };
@@ -25,6 +27,20 @@
     if (!n) { x.erreur(T('{0} : il manque le nom du service.', x.nom), T('Écris par exemple : systemctl status site')); return null; }
     if (!s || !Object.prototype.hasOwnProperty.call(s, n)) { x.erreur('Unit ' + n + '.service could not be found.', s && Object.keys(s).length ? T('Aucun service de ce nom sur cette machine. Ici, il y a : {0}.', Object.keys(s).join(', ')) : T('Aucun service de ce nom sur cette machine.')); return null; }
     return s[n];
+  }
+  // Les processus visibles : le système, le terminal, les services actifs et ceux du scénario.
+  C.listeProcessus = function (t) {
+    var m = t.machine || {}, s = m.services || {}, moi = C.sim().user;
+    var l = [{ pid: 1, utilisateur: 'root', cpu: 0, commande: '/sbin/init' }, { pid: 900, utilisateur: moi, cpu: 0, commande: '-bash' }];
+    Object.keys(s).forEach(function (n, i) {
+      if (s[n].etat === 'active') l.push({ pid: s[n].pid || pidLibre(1000 + i * 7), utilisateur: s[n].utilisateur || 'site', cpu: s[n].cpu || 0.5, commande: s[n].commande || 'node ' + n, service: n });
+    });
+    function pidLibre(p) { while ((m.processus || []).some(function (q) { return q.pid === p; })) p++; return p; }
+    (m.processus || []).forEach(function (p) { l.push({ pid: p.pid, utilisateur: p.utilisateur || moi, cpu: p.cpu || 0, commande: p.commande, brut: p }); });
+    return l.sort(function (a, b) { return a.pid - b.pid; });
+  };
+  function tableau(l) {
+    return 'USER       PID  %CPU COMMAND\n' + l.map(function (p) { return p.utilisateur.padEnd(8) + String(p.pid).padStart(6) + String(p.cpu.toFixed(1)).padStart(6) + ' ' + p.commande + '\n'; }).join('');
   }
   function peutDemarrer(t, s) { return !s.si || (s.si.disque ? C.disqueOccupe(t) < s.si.disque : (t.lire(s.si.fichier) || '').split('\n').some(function (l) { return l.trim() === s.si.contient; })); }
 
@@ -44,6 +60,37 @@
       if (ordre === 'stop') { s.etat = 'inactive'; s.journal.push(T('Service arrêté')); return ''; }
       if (peutDemarrer(x.t, s)) { s.etat = 'active'; s.journal.push(T('Service démarré')); }
       else { s.etat = 'failed'; s.journal.push(s.panne); x.erreur('Job for ' + n + '.service failed.', T('Le service n’a pas démarré : la cause est toujours là. Elle est écrite à la fin de son journal.')); }
+      return '';
+    },
+    ps: function (x) {
+      x.note(T('Chaque ligne est un processus. Le PID est son numéro : c’est lui qu’on donne à kill.'));
+      return tableau(C.listeProcessus(x.t));
+    },
+    top: function (x) {
+      x.note(T('Le vrai top se met à jour en direct, et q le quitte. Ici, il montre un seul instant, trié par processeur utilisé.'));
+      return 'top - ' + T('processus triés par processeur utilisé') + '\n' + tableau(C.listeProcessus(x.t).sort(function (a, b) { return b.cpu - a.cpu; }));
+    },
+    kill: function (x, a) {
+      if (a[0] === '-l') { x.note(T('Les deux signaux à connaître : 15 (TERM), la demande polie envoyée par défaut, et 9 (KILL), le coup net.')); return 'HUP INT QUIT ILL TRAP ABRT BUS FPE KILL USR1 SEGV USR2 PIPE ALRM TERM\n'; }
+      var si = a.indexOf('-s'); if (si >= 0) a = a.slice(0, si).concat(['-' + String(a[si + 1] || '').replace(/^SIG/, '')], a.slice(si + 2));
+      var fort = a.some(function (m) { return m === '-9' || m === '-KILL' || m === '-SIGKILL'; }), pids = a.filter(function (m) { return m[0] !== '-'; });
+      if (!pids.length) { x.erreur('kill: usage: kill [-9] pid', T('Donne le numéro du processus, son PID. La commande ps le montre.')); return ''; }
+      pids.forEach(function (n) {
+        var pid = Number(n), p = C.listeProcessus(x.t).find(function (q) { return q.pid === pid; });
+        if (!/^\d+$/.test(n)) { x.erreur('kill: ' + n + ': arguments must be process or job IDs', T('Un PID est un nombre. La commande ps les montre.')); return; }
+        if (!p) { x.erreur('kill: (' + n + ') - No such process', T('Aucun processus ne porte ce numéro. Regarde la liste avec ps.')); return; }
+        if (pid === 1 || pid === 900) { x.erreur('kill: (' + n + ') - Operation not permitted', T('Le simulateur refuse : arrêter ce processus fermerait le système ou ton terminal.')); return; }
+        if (p.utilisateur !== C.sim().user && !x.admin) { x.erreur('kill: (' + n + ') - Operation not permitted', T('Ce processus appartient à « {0} ». Il faut les droits d’administrateur : sudo kill {1}', p.utilisateur, n)); return; }
+        if (p.brut) {
+          if (p.brut.tenace && !fort) { x.note(T('Le programme ne répond pas au signal poli. S’il est vraiment bloqué, coupe-le net : kill -9 {0}', n)); return; }
+          x.t.machine.processus.splice(x.t.machine.processus.indexOf(p.brut), 1);
+          if (fort) x.note(T('Processus coupé net : il n’a pas pu ranger ses fichiers.'));
+          return;
+        }
+        var s = x.t.machine.services[p.service];
+        if (s.relance) { s.pid = pid + 1; s.journal.push(T('Arrêté par un signal, relancé par systemd')); x.note(T('systemd l’a relancé aussitôt : son réglage Restart le demande. Pour l’arrêter vraiment : sudo systemctl stop {0}', p.service)); return; }
+        s.etat = fort ? 'failed' : 'inactive'; s.journal.push(fort ? T('Arrêté net par un signal') : T('Arrêté par un signal'));
+      });
       return '';
     },
     journalctl: function (x, a) {

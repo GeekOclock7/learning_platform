@@ -14,7 +14,9 @@ kill -9 4127    # cuts it off, without giving it time to tidy up</pre>
 <p>In the terminal, <b>Ctrl + C</b> stops the program running in the foreground.</p>
 <h2>And a service?</h2>
 <p>A program watched by systemd can be restarted if it stops: that’s the case if its <code>Restart</code> setting asks for it. To really stop it, you go through <code>systemctl stop</code>, not <code>kill</code>.</p>`,
-  ateliers: [],
+  ateliers: [
+    { id: 'bloque', type: 'terminal', systeme: 'linux', titre: 'A runaway program', consigne: '<p>The machine is sluggish: a program is taking almost all the processor. Find it with <code>top</code>, then stop it. The site must keep running.</p>', indice: '<code>top</code> shows the culprit first, with its PID. Try <code>kill</code> followed by the PID; if it doesn’t respond, <code>kill -9</code> followed by the PID.', machine: { services: { site: { etat: 'active', port: 3000, reponse: 'Welcome', journal: ['Service started'], pid: 2000, relance: true } }, processus: [{ pid: 4127, commande: 'bash loop.sh', cpu: 98, tenace: true }] }, solution: ['top', 'kill 4127', 'kill -9 4127'], attendu: [{ processus: ['loop.sh', false] }, { service: ['site', 'active'] }], bravo: 'The polite signal first, the hard cut second: that’s the right order.' }
+  ],
   pieges: String.raw`<ul><li><b>Starting with <code>kill -9</code>.</b> Try plain <code>kill</code> first: the program can tidy up.</li>
 <li><b>Killing a service with <code>kill</code>.</b> systemd may restart it right away. Use <code>systemctl stop</code>.</li></ul>`,
   questions: [

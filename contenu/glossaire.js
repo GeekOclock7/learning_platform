@@ -261,5 +261,11 @@ COURS.registre.glossaire([
   { mot: 'Clé publique', definition: 'La clé qu’on donne à tout le monde, pour chiffrer ou vérifier une signature.', notion: 'chiffrement' },
   { mot: 'Clé privée', definition: 'La clé qu’on garde secrète, pour déchiffrer ou signer.', notion: 'chiffrement' },
   { mot: 'Hameçonnage', definition: 'Un faux message qui pousse à donner son mot de passe sur une fausse page.', notion: 'se-proteger' },
-  { mot: 'Gestionnaire de mots de passe', definition: 'Un outil qui crée et retient un mot de passe différent pour chaque site.', notion: 'se-proteger' }
+  { mot: 'Gestionnaire de mots de passe', definition: 'Un outil qui crée et retient un mot de passe différent pour chaque site.', notion: 'se-proteger' },
+  { mot: 'Conteneur', definition: 'Un programme emballé avec tout ce dont il a besoin, pour tourner pareil sur toutes les machines.', notion: 'conteneurs' },
+  { mot: 'Image Docker', definition: 'Le modèle figé à partir duquel on lance des conteneurs.', notion: 'conteneurs' },
+  { mot: 'Volume', definition: 'Un dossier gardé en dehors d’un conteneur, pour que ses données survivent.', notion: 'conteneurs' },
+  { mot: 'Langage compilé', definition: 'Un langage traduit d’abord en instructions pour le processeur, avant de tourner.', notion: 'autres-langages' },
+  { mot: 'NoSQL', definition: 'Les bases de données qui ne rangent pas tout en tables.', notion: 'nosql' },
+  { mot: 'Documentation', definition: 'Le texte officiel qui explique comment utiliser un langage ou un outil.', notion: 'chercher-aide' }
 ]);

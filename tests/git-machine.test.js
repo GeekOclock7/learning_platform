@@ -83,3 +83,21 @@ test('points relevés à la deuxième relecture', () => {
   t = faire(disque, ['> v.log', 'df']); assert.equal(t.rs[0].erreur, null); assert.match(t.rs[1].sortie, / 30% /);
   for (const m of ['go-r', 'go=', '0600', 'u=rw,go-rwx']) { const c = faire({ fichiers: { c: 'x' } }, ['chmod ' + m + ' c']); if (m !== 'go=') assert.ok(bon(c, [{ mode: ['c', '600'] }]), m); else assert.ok(c.rs[0].erreur); }
 });
+test('processus : ps, top, kill', () => {
+  const machine = { services: { site: { etat: 'active', port: 3000, reponse: 'ok', journal: [], relance: true, pid: 2000 }, robot: { etat: 'active', port: 4000, reponse: 'r', journal: [], pid: 2100 } }, processus: [{ pid: 4127, commande: 'bash boucle.sh', cpu: 98, tenace: true }, { pid: 4200, commande: 'node essai.js', cpu: 3 }] };
+  const t = faire({ machine }, ['ps aux', 'top', 'ps aux | grep boucle', 'kill 4127', 'kill 4200', 'kill -9 4127', 'kill 2000', 'sudo kill 2000', 'sudo kill 2100', 'kill 99']);
+  assert.match(t.rs[0].sortie, /4127/); assert.match(t.rs[1].sortie.split('\n')[2], /boucle/);
+  assert.match(t.rs[2].sortie, /boucle/); assert.doesNotMatch(t.rs[2].sortie, /essai/);
+  assert.match(t.rs[3].explication, /kill -9/);
+  assert.match(t.rs[6].erreur, /not permitted/);
+  assert.equal(t.machine.services.site.etat, 'active'); assert.equal(t.machine.services.robot.etat, 'inactive');
+  assert.match(t.rs[9].erreur, /No such process/);
+  assert.ok(bon(t, [{ processus: ['boucle', false] }, { processus: ['essai', false] }, { processus: ['node site', true] }]));
+  const u = faire({ machine }, ['kill 4127']); assert.ok(!bon(u, [{ processus: ['boucle', false] }]));
+});
+test('kill : options et cas limites', () => {
+  const t = faire({ machine: { processus: [{ pid: 4127, commande: 'bash boucle.sh', tenace: true }] } }, ['kill -l', 'kill abc', 'kill 1', 'kill -s KILL 4127', 'ps aux | grep -v bash']);
+  assert.match(t.rs[0].sortie, /KILL/); assert.match(t.rs[1].erreur, /process or job IDs/);
+  assert.match(t.rs[2].erreur, /not permitted/); assert.doesNotMatch(t.rs[2].explication || '', /sudo/);
+  assert.ok(bon(t, [{ processus: ['boucle', false] }])); assert.doesNotMatch(t.rs[4].sortie, /bash/);
+});

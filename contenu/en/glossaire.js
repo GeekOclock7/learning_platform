@@ -262,5 +262,11 @@ COURS.registre.glossaire([
   { mot: 'Public key', definition: 'The key given to everyone, to encrypt or check a signature.', notion: 'chiffrement' },
   { mot: 'Private key', definition: 'The key you keep secret, to decrypt or sign.', notion: 'chiffrement' },
   { mot: 'Phishing', definition: 'A fake message that pushes you to give your password on a fake page.', notion: 'se-proteger' },
-  { mot: 'Password manager', definition: 'A tool that creates and remembers a different password for each site.', notion: 'se-proteger' }
+  { mot: 'Password manager', definition: 'A tool that creates and remembers a different password for each site.', notion: 'se-proteger' },
+  { mot: 'Container', definition: 'A program packed with everything it needs, to run the same on every machine.', notion: 'conteneurs' },
+  { mot: 'Docker image', definition: 'The frozen template containers are started from.', notion: 'conteneurs' },
+  { mot: 'Volume', definition: 'A folder kept outside a container, so its data survives.', notion: 'conteneurs' },
+  { mot: 'Compiled language', definition: 'A language first translated into processor instructions, before running.', notion: 'autres-langages' },
+  { mot: 'NoSQL', definition: 'Databases that don’t store everything in tables.', notion: 'nosql' },
+  { mot: 'Documentation', definition: 'The official text explaining how to use a language or a tool.', notion: 'chercher-aide' }
 ]);

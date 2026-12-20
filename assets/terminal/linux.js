@@ -103,7 +103,7 @@
       [T('cp départ arrivée'), T('copie (-r pour un dossier)')], [T('mv départ arrivée'), T('déplace ou renomme')],
       ['rm fichier', T('supprime sans corbeille (-r pour un dossier)')], ['clear', T('vide l’écran')],
       ['git …', T('suit l’historique d’un dossier (tape git seul pour la liste)')], ['chmod 600 fichier', T('change les droits d’un fichier')],
-      ['systemctl, journalctl', T('état et journal d’un service')], ['curl, df, ssh', T('interroge un site, le disque, une autre machine')]
+      ['systemctl, journalctl', T('état et journal d’un service')], ['ps, top, kill', T('voit et arrête les programmes qui tournent')], ['curl, df, ssh', T('interroge un site, le disque, une autre machine')]
     ];
   }
   C.rendreAide = function (l) { return T('Commandes du simulateur :') + '\n' + l.map(function (a) { return '  ' + a[0].padEnd(28) + a[1]; }).join('\n') + '\n'; };
@@ -149,7 +149,7 @@
     head: function (x, a) { return debutFin(x, a, function (l, n) { return l.slice(0, n); }); },
     tail: function (x, a) { return debutFin(x, a, function (l, n) { return n ? l.slice(-n) : []; }); },
     grep: function (x, a) {
-      var o = options(x, a, 'in'); if (!o) return '';
+      var o = options(x, a, 'inv'); if (!o) return '';
       if (!o.noms.length) { x.erreur('Usage: grep [OPTION]... PATTERNS [FILE]...', T('Donne le mot à chercher, puis le fichier : grep Erreur journal.txt')); return ''; }
       var motif = o.noms.shift(), re;
       // Dans grep, les signes + ? | ( ) { } sont des caractères ordinaires.
@@ -157,7 +157,7 @@
       catch (e) { re = new RegExp(motif.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), o.i ? 'i' : ''); }
       var s = lire(x, o.noms), out = [];
       s.forEach(function (d) {
-        lignes(d.texte).forEach(function (l, i) { if (re.test(l)) out.push((s.length > 1 ? d.nom + ':' : '') + (o.n ? i + 1 + ':' : '') + l); });
+        lignes(d.texte).forEach(function (l, i) { if (re.test(l) !== !!o.v) out.push((s.length > 1 ? d.nom + ':' : '') + (o.n ? i + 1 + ':' : '') + l); });
       });
       if (!out.length && s.length) x.note(T('Aucune ligne ne contient « {0} ». grep distingue les majuscules des minuscules, sauf avec -i.', motif));
       return rendre(out);
@@ -247,7 +247,7 @@
   var AILLEURS = {
     'get-childitem': 'ls', dir: 'ls', 'get-content': 'cat', type: 'cat', 'set-location': 'cd', 'select-string': 'grep',
     'remove-item': 'rm', del: 'rm', 'copy-item': 'cp', copy: 'cp', 'move-item': 'mv', move: 'mv', 'get-location': 'pwd',
-    'new-item': K('touch ou mkdir'), cls: 'clear'
+    'new-item': K('touch ou mkdir'), cls: 'clear', 'get-process': 'ps', tasklist: 'ps', 'stop-process': 'kill', taskkill: 'kill'
   };
 
   C.systemes.linux = {
